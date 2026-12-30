@@ -11,7 +11,7 @@
 - 48 of 48 automated checks pass (run `20261230T081259Z`), see [TEST_MATRIX.md](../TEST_MATRIX.md).
 - Two clean builds in different folders give the same jar.
 - No open fault of severity S1 or S2.
-- Played by a person: KuroNeko87 played 7.3.1 in the pack: start, samples and ores, picks, recipes and duplicates, and the datapack guide all work. 7.3.2 differs only in the diamond fix and the build time.
+- Played by a person: KuroNeko87 played 7.3.1 in the pack: start, samples and ores, picks, recipes and duplicates, and the example datapack all work. 7.3.2 differs only in the diamond fix and the build time.
 
 ## Differences from the original, all on purpose
 
@@ -22,7 +22,7 @@
 | At least 3 samples per deposit, more for big ones | BUG-M2-06 |
 | 20 more deposits share the same chunks, so each original deposit is less common than before | D-M1-03 |
 | Autunite places no air pockets; no experience with Silk Touch; faulty deposits are skipped with a clear message | Faults of the original |
-| `raw_materials/yellorium` tag removed | It was empty of anything usable and broke the whole raw materials tag |
+| `raw_materials/yellorium` tag removed | Its entry stopped the whole raw materials tag from loading (BUG-M1-01) |
 | Options without effect removed | D-M4-03 |
 | Vanilla textures no longer restyled | D-R1-02 |
 | Some deposits gain biomes | NeoForge groups biomes differently, see [PORTING.md](../../PORTING.md) |
@@ -30,6 +30,7 @@
 
 ## Not verified
 
+- Writing an own datapack with only the guide: just the example was confirmed
 - A dedicated server from the official installer with a player joining
 - A world moved from 1.20.1
 - Immersive Engineering recipes, and the pages of the Field Manual

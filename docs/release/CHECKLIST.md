@@ -6,7 +6,7 @@
 - [x] Vanilla texture overrides removed (D-R1-02)
 - [ ] Dedicated server started once with the finished jar
 - [ ] Final jar rebuilt from the tagged commit, checksum recorded
-- [x] A person followed the guide unaided (N2)
+- [x] A person installed the example datapack with only the guide (N2)
 - [x] Two builds give the same jar
 - [x] [Comparison with the original](../audits/PARITY_GATE.md) written
 - [ ] KuroNeko87 accepts the comparison

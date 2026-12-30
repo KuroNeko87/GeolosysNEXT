@@ -6,7 +6,7 @@ python scripts/verify.py server client packaged
 
 Needs Java 21. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
-**7.3.2, 48 of 48 pass.** Run `20261230T081259Z`, source `477fb170174c058b4a24e85370b7ef5491c4bb71` from a clean checkout, server checks against the finished jar. Two earlier runs the same day failed: the new tooltip check ran before a world was loaded (fault of the check), and T-VAN-1 found vanilla diamonds (BUG-R1-01, fixed).
+**7.3.2, 48 of 48 pass.** Run `20261230T081259Z`, source `477fb170174c058b4a24e85370b7ef5491c4bb71` from a clean checkout, server checks against the finished jar. One earlier run the same day failed: the new tooltip check ran before a world was loaded (fault of the check), and T-VAN-1 found vanilla diamonds (BUG-R1-01, fixed).
 
 | Test | What | Result |
 |---|---|---|
