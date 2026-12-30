@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "geolosys:palladium_cluster"
+  },
+  "result": {
+    "id": "geolosys:palladium_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

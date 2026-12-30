@@ -9,7 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import java.util.Objects;
 
@@ -23,7 +23,7 @@ public class Utils {
     }
 
     public static String getRegistryName(Block block) {
-        return Objects.requireNonNull(ForgeRegistries.BLOCKS.getKey(block)).toString();
+        return Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(block)).toString();
     }
 
     public static String getRegistryName(BlockState state) {

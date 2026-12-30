@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "#c:nuggets/copper",
+    "#c:nuggets/tin",
+    "#c:nuggets/silver",
+    "#c:nuggets/lead",
+    "#c:nuggets/aluminum",
+    "#c:nuggets/nickel",
+    "#c:nuggets/platinum",
+    "#c:nuggets/zinc",
+    "#c:nuggets/antimony",
+    "#c:nuggets/cerium",
+    "#c:nuggets/chromium",
+    "#c:nuggets/chrome",
+    "#c:nuggets/cobalt",
+    "#c:nuggets/iridium",
+    "#c:nuggets/lithium",
+    "#c:nuggets/magnesium",
+    "#c:nuggets/manganese",
+    "#c:nuggets/molybdenum",
+    "#c:nuggets/palladium",
+    "#c:nuggets/tantalum",
+    "#c:nuggets/thorium",
+    "#c:nuggets/titanium",
+    "#c:nuggets/tungsten",
+    "#c:nuggets/vanadium"
+  ]
+}

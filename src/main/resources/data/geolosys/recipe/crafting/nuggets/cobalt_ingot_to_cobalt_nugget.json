@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:cobalt_ingot"
+    }
+  ],
+  "result": {
+    "id": "geolosys:cobalt_nugget",
+    "count": 9
+  }
+}

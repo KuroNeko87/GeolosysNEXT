@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:nuggets/tin"
+    },
+    "i": {
+      "item": "geolosys:tin_nugget"
+    }
+  },
+  "result": {
+    "id": "geolosys:tin_ingot"
+  }
+}

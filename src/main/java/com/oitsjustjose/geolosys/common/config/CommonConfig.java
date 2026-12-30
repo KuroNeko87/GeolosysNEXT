@@ -1,34 +1,27 @@
 package com.oitsjustjose.geolosys.common.config;
 
-import java.nio.file.Path;
 import java.util.List;
 
-import com.electronwill.nightconfig.core.file.CommentedFileConfig;
-import com.electronwill.nightconfig.core.io.WritingMode;
 import com.google.common.collect.Lists;
 
-import net.minecraftforge.common.ForgeConfigSpec;
-import net.minecraftforge.common.ForgeConfigSpec.Builder;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.neoforge.common.ModConfigSpec;
+import net.neoforged.neoforge.common.ModConfigSpec.Builder;
 
-@Mod.EventBusSubscriber
 public class CommonConfig {
-    public static final ForgeConfigSpec COMMON_CONFIG;
+    public static final ModConfigSpec COMMON_CONFIG;
     private static final Builder COMMON_BUILDER = new Builder();
-    public static ForgeConfigSpec.BooleanValue DEBUG_WORLD_GEN;
-    public static ForgeConfigSpec.BooleanValue ADVANCED_DEBUG_WORLD_GEN;
-    public static ForgeConfigSpec.BooleanValue REMOVE_VEIN_ORES;
-    public static ForgeConfigSpec.DoubleValue CHUNK_SKIP_CHANCE;
-    public static ForgeConfigSpec.IntValue MAX_SAMPLES_PER_CHUNK;
-    public static ForgeConfigSpec.IntValue NUMBER_PLUTONS_PER_CHUNK;
-    public static ForgeConfigSpec.BooleanValue ENABLE_PRO_PICK;
-    public static ForgeConfigSpec.BooleanValue ENABLE_PRO_PICK_DMG;
-    public static ForgeConfigSpec.IntValue PRO_PICK_DURABILITY;
-    public static ForgeConfigSpec.IntValue PRO_PICK_RANGE;
-    public static ForgeConfigSpec.IntValue PRO_PICK_DIAMETER;
-    public static ForgeConfigSpec.ConfigValue<List<? extends String>> PRO_PICK_DETECTION_BLACKLIST;
-    public static ForgeConfigSpec.BooleanValue GIVE_MANUAL_TO_NEW;
-    public static ForgeConfigSpec.ConfigValue<List<? extends String>> DEFAULT_REPLACEMENT_MATS;
+    public static ModConfigSpec.BooleanValue DEBUG_WORLD_GEN;
+    public static ModConfigSpec.BooleanValue ADVANCED_DEBUG_WORLD_GEN;
+    public static ModConfigSpec.BooleanValue REMOVE_VEIN_ORES;
+    public static ModConfigSpec.DoubleValue CHUNK_SKIP_CHANCE;
+    public static ModConfigSpec.IntValue MAX_SAMPLES_PER_CHUNK;
+    public static ModConfigSpec.IntValue NUMBER_PLUTONS_PER_CHUNK;
+    public static ModConfigSpec.BooleanValue ENABLE_PRO_PICK_DMG;
+    public static ModConfigSpec.IntValue PRO_PICK_DURABILITY;
+    public static ModConfigSpec.IntValue PRO_PICK_RANGE;
+    public static ModConfigSpec.IntValue PRO_PICK_DIAMETER;
+    public static ModConfigSpec.ConfigValue<List<? extends String>> PRO_PICK_DETECTION_BLACKLIST;
+    public static ModConfigSpec.ConfigValue<List<? extends String>> DEFAULT_REPLACEMENT_MATS;
     private static final String CATEGORY_FEATURE_CONTROL = "feature control";
     private static final String CATEGORY_PROSPECTING = "prospecting";
 
@@ -36,15 +29,7 @@ public class CommonConfig {
 
     static {
         init();
-        CompatConfig.init(COMMON_BUILDER);
         COMMON_CONFIG = COMMON_BUILDER.build();
-    }
-
-    public static void loadConfig(ForgeConfigSpec spec, Path path) {
-        final CommentedFileConfig configData = CommentedFileConfig.builder(path).sync().autosave().writingMode(WritingMode.REPLACE).build();
-
-        configData.load();
-        spec.setConfig(configData);
     }
 
     private static void init() {
@@ -59,13 +44,11 @@ public class CommonConfig {
         MAX_SAMPLES_PER_CHUNK = COMMON_BUILDER.comment("Maximum samples that can generate with each pluton within a chunk").defineInRange("maxSamplesPerChunk", 10, 1, 256);
         NUMBER_PLUTONS_PER_CHUNK = COMMON_BUILDER.comment("The number of times Geolosys will attempt to place plutons in a given chunk").defineInRange("numPlutonsPerChunk", 2, 1, Integer.MAX_VALUE);
         CHUNK_SKIP_CHANCE = COMMON_BUILDER.comment("The upper limit of RNG for generating any pluton in a given chunk.\nLarger values indicate further distance between plutons.").defineInRange("chunkSkipChance", 0.84, 0.0, 1.0);
-        ENABLE_PRO_PICK = COMMON_BUILDER.comment("Enable the prospector's pickaxe").define("enableProPick", true);
         ENABLE_PRO_PICK_DMG = COMMON_BUILDER.comment("Allow the prospector's pick to get damaged").define("enableProPickDmg", false);
         PRO_PICK_DURABILITY = COMMON_BUILDER.comment("Max durability of a prospector's pick if damage is enabled").defineInRange("proPickDurability", 1024, 1, Integer.MAX_VALUE);
         PRO_PICK_RANGE = COMMON_BUILDER.comment("The range (depth) of the prospector's pick prospecting cycle").defineInRange("proPickRange", 5, 1, Integer.MAX_VALUE);
         PRO_PICK_DIAMETER = COMMON_BUILDER.comment("The diameter of the prospector's pick prospecting cycle").defineInRange("proPickDiameter", 5, 1, Integer.MAX_VALUE);
         PRO_PICK_DETECTION_BLACKLIST = COMMON_BUILDER.comment("A list of blocks to always ignore when prospecting, even if they're in a deposit.").defineList("proPickDetectionBlacklist", stoneIshMaterials, rawName -> rawName instanceof String);
-        GIVE_MANUAL_TO_NEW = COMMON_BUILDER.comment("Give players a Field Manual if they haven't gotten one").define("giveManual", true);
         COMMON_BUILDER.pop();
     }
 }

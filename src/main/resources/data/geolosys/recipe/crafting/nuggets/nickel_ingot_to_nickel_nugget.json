@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:nickel_ingot"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "id": "geolosys:nickel_nugget"
+  }
+}

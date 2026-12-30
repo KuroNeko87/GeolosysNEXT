@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    "#c:ingots/copper",
+    "#c:ingots/tin",
+    "#c:ingots/silver",
+    "#c:ingots/lead",
+    "#c:ingots/aluminum",
+    "#c:ingots/nickel",
+    "#c:ingots/platinum",
+    "#c:ingots/zinc",
+    "#c:ingots/antimony",
+    "#c:ingots/cerium",
+    "#c:ingots/chromium",
+    "#c:ingots/chrome",
+    "#c:ingots/cobalt",
+    "#c:ingots/iridium",
+    "#c:ingots/lithium",
+    "#c:ingots/magnesium",
+    "#c:ingots/manganese",
+    "#c:ingots/molybdenum",
+    "#c:ingots/palladium",
+    "#c:ingots/tantalum",
+    "#c:ingots/thorium",
+    "#c:ingots/titanium",
+    "#c:ingots/tungsten",
+    "#c:ingots/vanadium"
+  ]
+}

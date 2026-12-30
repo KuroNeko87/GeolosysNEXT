@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:chromium_ingot"
+    }
+  ],
+  "result": {
+    "id": "geolosys:chromium_nugget",
+    "count": 9
+  }
+}

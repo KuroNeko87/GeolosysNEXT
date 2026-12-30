@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:smelting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "geolosys:aluminum_ingot"
+    }
+  ],
+  "ingredient": {
+    "item": "geolosys:aluminum_cluster"
+  },
+  "result": {
+    "id": "geolosys:aluminum_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

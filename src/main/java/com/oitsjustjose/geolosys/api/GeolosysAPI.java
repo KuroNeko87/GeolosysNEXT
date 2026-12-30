@@ -2,7 +2,6 @@ package com.oitsjustjose.geolosys.api;
 
 import com.oitsjustjose.geolosys.common.world.PlutonRegistry;
 
-import net.minecraftforge.common.MinecraftForge;
 
 /**
  * The Geolosys API is intended for use by anyone who wants to tap into all the

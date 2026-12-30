@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:tantalum_ingot"
+    }
+  ],
+  "result": {
+    "id": "geolosys:tantalum_nugget",
+    "count": 9
+  }
+}

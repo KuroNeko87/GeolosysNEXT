@@ -1,48 +1,26 @@
 package com.oitsjustjose.geolosys.client.render;
 
-import com.mojang.blaze3d.platform.GlStateManager;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.oitsjustjose.geolosys.common.config.ClientConfig;
 import com.oitsjustjose.geolosys.common.items.ProPickItem;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.contents.TranslatableContents;
-import net.minecraft.world.InteractionHand;
-import net.minecraftforge.client.event.RenderGuiOverlayEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import org.lwjgl.opengl.GL11;
 
 public class ProPickOverlay {
-    @SubscribeEvent
-    public static void onDrawScreen(RenderGuiOverlayEvent.Post event) {
+    public static void render(GuiGraphics graphics, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
-
-        if (mc.player == null || mc.options.renderDebug || mc.options.renderDebugCharts) {
+        if (mc.player == null || mc.options.hideGui || mc.getDebugOverlay().showDebugScreen()) {
             return;
         }
 
-        if (mc.player.getItemInHand(InteractionHand.MAIN_HAND).getItem() instanceof ProPickItem || mc.player.getItemInHand(InteractionHand.OFF_HAND).getItem() instanceof ProPickItem) {
-            GlStateManager._enableBlend();
-            GlStateManager._blendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
-            int seaLvl = mc.player.level().getSeaLevel();
-            int level = (int) (seaLvl - mc.player.getY());
-
-            mc.font.drawInBatch(
-                    getCompForLevel(mc.player, level),
-                    (float) ClientConfig.PROPICK_HUD_X.get(),
-                    (float) ClientConfig.PROPICK_HUD_Y.get(),
-                    0xFFFFFFFF,
-                    false,
-                    event.getGuiGraphics().pose().last().pose(),
-                    event.getGuiGraphics().bufferSource(),
-                    Font.DisplayMode.NORMAL,
-                    0,
-                    15728880
-            );
+        if (mc.player.getMainHandItem().getItem() instanceof ProPickItem || mc.player.getOffhandItem().getItem() instanceof ProPickItem) {
+            int level = (int) (mc.player.level().getSeaLevel() - mc.player.getY());
+            graphics.drawString(mc.font, getCompForLevel(mc.player, level), ClientConfig.PROPICK_HUD_X.get(), ClientConfig.PROPICK_HUD_Y.get(), 0xFFFFFFFF, false);
         }
     }
 

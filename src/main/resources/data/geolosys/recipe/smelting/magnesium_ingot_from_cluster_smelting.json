@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "geolosys:magnesium_cluster"
+  },
+  "result": {
+    "id": "geolosys:magnesium_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

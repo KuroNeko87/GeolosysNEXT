@@ -1,8 +1,9 @@
 {
   "replace": true,
   "values": [
-    "#forge:is_sandy",
-    "#forge:is_hot/overworld",
-    "#forge:is_dry/overworld"
+    "#c:is_sandy",
+    "#c:is_hot/overworld",
+    "#c:is_dry/overworld",
+    "minecraft:mangrove_swamp"
   ]
 }

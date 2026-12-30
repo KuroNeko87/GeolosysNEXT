@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "geolosys:nether_gold_cluster"
+  },
+  "result": {
+    "count": 3,
+    "id": "minecraft:gold_nugget"
+  },
+  "experience": 0.15,
+  "cookingtime": 200
+}

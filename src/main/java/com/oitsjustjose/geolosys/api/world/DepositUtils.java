@@ -6,7 +6,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -47,7 +47,7 @@ public class DepositUtils {
         if (defaultMatchersCached == null) {
             defaultMatchersCached = new HashSet<>();
             CommonConfig.DEFAULT_REPLACEMENT_MATS.get().forEach(s -> {
-                Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(s));
+                Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(s));
                 if (block == null || !addDefaultMatcher(block)) {
                     Geolosys.getInstance().LOGGER.warn("{} is not a valid block. Please verify.", s);
                 }

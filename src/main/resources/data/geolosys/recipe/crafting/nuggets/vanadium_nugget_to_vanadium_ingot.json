@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:nuggets/vanadium"
+    },
+    "i": {
+      "item": "geolosys:vanadium_nugget"
+    }
+  },
+  "result": {
+    "id": "geolosys:vanadium_ingot"
+  }
+}

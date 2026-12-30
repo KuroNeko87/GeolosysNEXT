@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:smelting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "ingredient": {
+    "item": "geolosys:ancient_debris_cluster"
+  },
+  "result": {
+    "id": "minecraft:netherite_scrap"
+  },
+  "experience": 1.0,
+  "cookingtime": 400
+}

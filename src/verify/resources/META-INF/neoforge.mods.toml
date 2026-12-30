@@ -1,0 +1,7 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="GPL-3.0-only"
+[[mods]]
+modId="geolosys_verify"
+version="1"
+displayName="Geolosys verification (development only)"

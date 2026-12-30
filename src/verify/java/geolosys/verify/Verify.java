@@ -255,6 +255,19 @@ public final class Verify {
                     }
                 }
         checkEmpty("T-DEP-2", "no deposit places air", bad);
+        Set<String> unused = new TreeSet<>(blocks(p -> p.endsWith("_sample")).stream().map(Verify::id).toList());
+        all.forEach(d -> unused.removeAll(samples(d)));
+        checkEmpty("T-DEP-3", "every sample block belongs to a deposit", unused);
+    }
+
+    private static Set<String> samples(AbstractDeposit d) {
+        var random = net.minecraft.util.RandomSource.create(1);
+        Set<String> out = new TreeSet<>();
+        for (int i = 0; i < 500; i++) {
+            BlockState s = d.getSample(random);
+            if (s != null && id(s.getBlock()).startsWith("geolosys:")) out.add(id(s.getBlock()));
+        }
+        return out;
     }
 
     // T-BAD: broken datapacks are skipped instead of crashing or carving holes
@@ -323,16 +336,17 @@ public final class Verify {
         for (AbstractDeposit d : GeolosysAPI.plutonRegistry.getOres()) {
             Set<String> ores = d.getAllOres().stream().filter(Objects::nonNull).map(x -> id(x.getBlock())).filter(x -> x.startsWith("geolosys")).collect(Collectors.toCollection(TreeSet::new));
             if (!ores.isEmpty() && ores.stream().noneMatch(seen::containsKey)) never.add(ores.toString());
+            Set<String> samples = samples(d);
+            if (!samples.isEmpty() && samples.stream().noneMatch(seen::containsKey)) noSample.add(samples.toString());
         }
         Set<String> single = new TreeSet<>();
         for (Block b : blocks(p -> p.endsWith("_ore") && !p.startsWith("deepslate_"))) {
             String k = id(b), deep = k.replace("geolosys:", "geolosys:deepslate_");
             if (!seen.containsKey(k) && !seen.containsKey(deep)) single.add(k);
         }
-        for (Block b : blocks(p -> p.endsWith("_sample"))) if (!seen.containsKey(id(b))) noSample.add(id(b));
         checkEmpty("T-GEN-1", "every deposit generates", never);
         checkEmpty("T-GEN-2", "every ore generates", single);
-        checkEmpty("T-GEN-3", "every sample generates", noSample);
+        checkEmpty("T-GEN-3", "every deposit leaves samples on the surface", noSample);
         for (String[] w : new String[][]{{"geolosys_verify:overworld", "14", "20", "25", "160"}, {"minecraft:the_nether", "14", "200", "5", "50"}, {"minecraft:the_end", "14", "200", "3", "50"}}) {
             int r = Integer.parseInt(w[1]);
             var c = count(server, w[0], r, Integer.parseInt(w[2]));

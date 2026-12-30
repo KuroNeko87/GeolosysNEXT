@@ -5,15 +5,9 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
 
 public class ChunkGennedCapability implements IChunkGennedCapability {
     private final ConcurrentHashMap.KeySetView<ChunkPos, Boolean> generatedChunks;
-
-    public static final Capability<IChunkGennedCapability> CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {
-    });
 
     public ChunkGennedCapability() {
         this.generatedChunks = ConcurrentHashMap.newKeySet();

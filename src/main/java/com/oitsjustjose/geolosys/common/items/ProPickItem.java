@@ -1,7 +1,7 @@
 package com.oitsjustjose.geolosys.common.items;
 
-import com.oitsjustjose.geolosys.Geolosys;
 import com.oitsjustjose.geolosys.common.config.CommonConfig;
+import com.oitsjustjose.geolosys.common.network.ProspectingPayload;
 import com.oitsjustjose.geolosys.common.utils.Prospecting;
 import com.oitsjustjose.geolosys.common.utils.Utils;
 import net.minecraft.core.BlockPos;
@@ -10,6 +10,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -17,16 +19,15 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.HashSet;
+import java.util.Optional;
 
 public class ProPickItem extends Item {
-    public static Item.Properties props = CommonConfig.ENABLE_PRO_PICK_DMG.get() ? new Item.Properties().stacksTo(1).durability(CommonConfig.PRO_PICK_DURABILITY.get()) : new Item.Properties().stacksTo(1);
-
     public ProPickItem() {
-        super(props);
-        Geolosys.Proxy.registerClientSubscribeEvent(this);
+        super(CommonConfig.ENABLE_PRO_PICK_DMG.get() ? new Item.Properties().durability(CommonConfig.PRO_PICK_DURABILITY.get()) : new Item.Properties().stacksTo(1));
     }
 
     @Override
@@ -52,7 +53,7 @@ public class ProPickItem extends Item {
             }
 
             if (!player.isCreative()) {
-                stack.hurtAndBreak(1, player, (x) -> x.broadcastBreakEvent(hand));
+                stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             }
 
             int range = CommonConfig.PRO_PICK_RANGE.get();
@@ -90,13 +91,19 @@ public class ProPickItem extends Item {
         }
 
         if (!foundBlocks.isEmpty()) {
-            Geolosys.Proxy.sendProspectingMessage(player, foundBlocks, facing.getOpposite());
+            report(player, foundBlocks, Optional.of(facing.getOpposite()));
             foundBlockPos.forEach((_pos) -> {
                 level.playSound(null, _pos, SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.15F, 2F);
             });
             return;
         }
         prospectChunk(level, pos, player);
+    }
+
+    private void report(Player player, HashSet<BlockState> blocks, Optional<Direction> direction) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            PacketDistributor.sendToPlayer(serverPlayer, new ProspectingPayload(blocks, direction));
+        }
     }
 
     private void prospectChunk(Level level, BlockPos pos, Player player) {
@@ -116,7 +123,7 @@ public class ProPickItem extends Item {
         }
 
         if (!foundBlocks.isEmpty()) {
-            Geolosys.Proxy.sendProspectingMessage(player, foundBlocks, null);
+            report(player, foundBlocks, Optional.empty());
             return;
         }
 

@@ -1,9 +1,0 @@
-{
-  "type": "minecraft:blasting",
-  "ingredient": {
-    "item": "geolosys:titanium_cluster"
-  },
-  "result": "geolosys:titanium_ingot",
-  "experience": 0.7,
-  "cookingtime": 100
-}

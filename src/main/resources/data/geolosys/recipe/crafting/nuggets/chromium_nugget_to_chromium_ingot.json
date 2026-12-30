@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:nuggets/chromium"
+    },
+    "i": {
+      "item": "geolosys:chromium_nugget"
+    }
+  },
+  "result": {
+    "id": "geolosys:chromium_ingot"
+  }
+}

@@ -9,7 +9,7 @@ import com.oitsjustjose.geolosys.common.config.CommonConfig;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 public class Prospecting {
     private static HashSet<BlockState> depositBlocks;
@@ -46,7 +46,7 @@ public class Prospecting {
         detectionBlacklist = new HashSet<>();
 
         CommonConfig.PRO_PICK_DETECTION_BLACKLIST.get().forEach(s -> {
-            Block block = ForgeRegistries.BLOCKS.getValue(new ResourceLocation(s));
+            Block block = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(s));
             if (block != null) {
                 detectionBlacklist.add(block.defaultBlockState());
             } else {

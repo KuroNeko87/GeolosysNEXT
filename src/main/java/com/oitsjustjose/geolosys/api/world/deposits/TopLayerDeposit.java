@@ -43,7 +43,6 @@ public class TopLayerDeposit extends AbstractDeposit {
         }
     }
 
-
     @Override
     public String toString() {
         return "Top Layer deposit with Blocks=" + this.getAllOres() + ", Samples=" + Arrays.toString(this.sampleWeightPair.keySet().toArray()) + ", Radius=" + this.radius + ", Depth=" + this.depth;
@@ -131,7 +130,7 @@ public class TopLayerDeposit extends AbstractDeposit {
             int depth = json.get("depth").getAsInt();
             float sampleChance = json.get("chanceForSample").getAsFloat();
             int genWt = json.get("generationWeight").getAsInt();
-            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, new ResourceLocation(json.get("biomeTag").getAsString().replace("#", "")));
+            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, ResourceLocation.parse(json.get("biomeTag").getAsString().replace("#", "")));
 
             // Block State Matchers
             HashSet<BlockState> blockStateMatchers = DepositUtils.getDefaultMatchers();

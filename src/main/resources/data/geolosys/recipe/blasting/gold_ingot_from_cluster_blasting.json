@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:blasting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:gold_ingot"
+    }
+  ],
+  "ingredient": {
+    "item": "geolosys:gold_cluster"
+  },
+  "result": {
+    "id": "minecraft:gold_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

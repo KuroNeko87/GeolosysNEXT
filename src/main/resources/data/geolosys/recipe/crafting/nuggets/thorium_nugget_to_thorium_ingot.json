@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:nuggets/thorium"
+    },
+    "i": {
+      "item": "geolosys:thorium_nugget"
+    }
+  },
+  "result": {
+    "id": "geolosys:thorium_ingot"
+  }
+}

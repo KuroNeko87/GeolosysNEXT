@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:coke_oven",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "result": {
+    "id": "geolosys:bituminous_coal_coke"
+  },
+  "input": {
+    "item": "geolosys:bituminous_coal"
+  },
+  "creosote": 750,
+  "time": 1500
+}

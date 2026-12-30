@@ -66,11 +66,11 @@ public class SampleBlock extends Block implements SimpleWaterloggedBlock {
         }
     }
 
-    @Nonnull
-    public InteractionResult use(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull InteractionHand handIn, @NotNull BlockHitResult hit) {
+    @Override
+    protected @NotNull InteractionResult useWithoutItem(@NotNull BlockState state, @NotNull Level level, @NotNull BlockPos pos, Player player, @NotNull BlockHitResult hit) {
         if (!player.isCrouching()) {
             level.destroyBlock(pos, true);
-            player.swing(handIn);
+            player.swing(InteractionHand.MAIN_HAND);
             return InteractionResult.SUCCESS;
         }
         return InteractionResult.PASS;

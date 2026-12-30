@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "#c:gems/ruby",
+    "#c:gems/sapphire",
+    "#c:gems/olivine",
+    "#c:gems/peridot",
+    "#c:gems/sodalite"
+  ]
+}

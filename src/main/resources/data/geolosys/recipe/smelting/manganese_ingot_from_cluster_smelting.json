@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:smelting",
+  "ingredient": {
+    "item": "geolosys:manganese_cluster"
+  },
+  "result": {
+    "id": "geolosys:manganese_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

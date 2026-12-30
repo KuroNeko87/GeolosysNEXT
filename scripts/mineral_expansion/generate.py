@@ -91,8 +91,8 @@ DEPOSITS = {
     "tetrahedrite": ("dense", {"size": 45}, 0, 76, 4, G + "bears_tetrahedrite", {"tetrahedrite": 11, "stibnite": 3}),
     "nickel": ("dense", {"size": 40}, -44, 16, 3, G + "bears_nickel", {"garnierite": 6, "nickel": 4, "cobaltite": 3, "pentlandite": 2}),
     "scheelite": ("dense", {"size": 36}, -24, 36, 2, "#minecraft:is_mountain", {"scheelite": 10}),
-    "molybdenum": ("dense", {"size": 30}, -24, 36, 2, "#forge:is_dry/overworld", {"wulfenite": 7, "molybdenite": 6}),
-    "uraninite": ("sparse", {"size": 18, "spread": 16}, -24, -4, 2, "#forge:is_cold/overworld", {"uraninite": 14}),
+    "molybdenum": ("dense", {"size": 30}, -24, 36, 2, "#c:is_dry/overworld", {"wulfenite": 7, "molybdenite": 6}),
+    "uraninite": ("sparse", {"size": 18, "spread": 16}, -24, -4, 2, "#c:is_cold/overworld", {"uraninite": 14}),
     "ruby": ("sparse", {"size": 19, "spread": 16}, -64, 0, 3, G + "bears_ruby", {"ruby": 12}),
     "sapphire": ("sparse", {"size": 19, "spread": 16}, -64, 0, 4, G + "bears_sapphire", {"sapphire": 12}),
     "pyrite_nether": ("dense", {"size": 40}, 10, 64, 3, "#minecraft:is_nether", {"pyrite": 10}),
@@ -104,14 +104,14 @@ DEPOSITS = {
 BIOME_TAGS = {
     "bears_tetrahedrite": ["#minecraft:is_mountain", "#minecraft:is_hill", "#minecraft:is_jungle", "#geolosys:is_marshy"],
     "bears_nickel": ["#minecraft:is_mountain", "#minecraft:is_hill", "minecraft:dark_forest"],
-    "bears_ruby": ["#forge:is_desert", "#minecraft:is_savanna", "#minecraft:is_badlands"],
+    "bears_ruby": ["#c:is_desert", "#minecraft:is_savanna", "#minecraft:is_badlands"],
     "bears_sapphire": ["#minecraft:is_ocean", "#minecraft:is_beach", "minecraft:mangrove_swamp"],
 }
 BIOME_TEXT = {
     OW: "anywhere in the overworld", "#minecraft:is_nether": "in the Nether", "#minecraft:is_end": "in the End",
     G + "bears_tetrahedrite": "under mountains, hills, jungles and swamps",
     G + "bears_nickel": "under mountains, hills and dark forests", "#minecraft:is_mountain": "under mountains",
-    "#forge:is_dry/overworld": "under dry biomes", "#forge:is_cold/overworld": "under cold biomes",
+    "#c:is_dry/overworld": "under dry biomes", "#c:is_cold/overworld": "under cold biomes",
     G + "bears_ruby": "under deserts, savannas and badlands", G + "bears_sapphire": "under oceans, beaches and mangrove swamps",
 }
 HOSTS = {O: [("", "minecraft:block/stone"), ("deepslate_", "minecraft:block/deepslate")],
@@ -265,7 +265,7 @@ def models():
 
 
 # ---------------------------------------------------------------- drops, recipes, tags
-SILK = {"condition": "minecraft:match_tool", "predicate": {"enchantments": [{"enchantment": "minecraft:silk_touch", "levels": {"min": 1}}]}}
+SILK = {"condition": "minecraft:match_tool", "predicate": {"predicates": {"minecraft:enchantments": [{"enchantments": "minecraft:silk_touch", "levels": {"min": 1}}]}}}
 BLAST = {"function": "minecraft:explosion_decay"}
 
 
@@ -279,8 +279,8 @@ def drops():
             for i, by in enumerate(extra):
                 pools.append({"rolls": 1, "conditions": [{"condition": "minecraft:inverted", "term": SILK}, {"condition": "minecraft:table_bonus", "enchantment": "minecraft:fortune", "chances": OTHER_CHANCE if i else MAIN_CHANCE}],
                               "entries": [{"type": "minecraft:item", "functions": [BLAST], "name": by}]})
-            write(DATA / f"loot_tables/blocks/{b}.json", {"type": "minecraft:block", "pools": pools})
-        write(DATA / f"loot_tables/blocks/{ore}_ore_sample.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": main}]}]})
+            write(DATA / f"loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": pools})
+        write(DATA / f"loot_table/blocks/{ore}_ore_sample.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": main}]}]})
 
 
 def recipes():
@@ -288,35 +288,35 @@ def recipes():
         for kind, time in (("smelting", 200), ("blasting", 100)):
             if kind == "smelting" and blast_only:
                 continue
-            write(DATA / f"recipes/{kind}/{m}_ingot_from_cluster_{kind}.json", {"type": "minecraft:" + kind, "ingredient": {"item": c(m)}, "result": f"{G}{m}_ingot", "experience": 0.7, "cookingtime": time})
-        write(DATA / f"recipes/crafting/nuggets/{m}_ingot_to_{m}_nugget.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{G}{m}_ingot"}], "result": {"item": f"{G}{m}_nugget", "count": 9}})
-        write(DATA / f"recipes/crafting/nuggets/{m}_nugget_to_{m}_ingot.json", {"type": "minecraft:crafting_shaped", "pattern": ["sss", "sis", "sss"], "key": {"s": {"tag": "forge:nuggets/" + m}, "i": {"item": f"{G}{m}_nugget"}}, "result": {"item": f"{G}{m}_ingot"}})
+            write(DATA / f"recipe/{kind}/{m}_ingot_from_cluster_{kind}.json", {"type": "minecraft:" + kind, "ingredient": {"item": c(m)}, "result": {"id": f"{G}{m}_ingot"}, "experience": 0.7, "cookingtime": time})
+        write(DATA / f"recipe/crafting/nuggets/{m}_ingot_to_{m}_nugget.json", {"type": "minecraft:crafting_shapeless", "ingredients": [{"item": f"{G}{m}_ingot"}], "result": {"id": f"{G}{m}_nugget", "count": 9}})
+        write(DATA / f"recipe/crafting/nuggets/{m}_nugget_to_{m}_ingot.json", {"type": "minecraft:crafting_shaped", "pattern": ["sss", "sis", "sss"], "key": {"s": {"tag": "c:nuggets/" + m}, "i": {"item": f"{G}{m}_nugget"}}, "result": {"id": f"{G}{m}_ingot"}})
 
 
 def tags():
     for ore, row in ORES.items():
         ids = [G + b for b in blocks(ore)]
-        for kind in ("blocks", "items"):
+        for kind in ("block", "item"):
             for t in [row[8], *ALIASES.get(row[8], [])]:
-                tag(kind, "forge:ores/" + t, ids)
-                tag(kind, "forge:ores", ["#forge:ores/" + t])
-        tag("blocks", "minecraft:mineable/pickaxe", ids)
-        tag("blocks", f"minecraft:needs_{row[5]}_tool", ids)
+                tag(kind, "c:ores/" + t, ids)
+                tag(kind, "c:ores", ["#c:ores/" + t])
+        tag("block", "minecraft:mineable/pickaxe", ids)
+        tag("block", f"minecraft:needs_{row[5]}_tool", ids)
     for m in METALS:
         for name in [m, *ALIASES.get(m, [])]:
             for group, suffix in (("raw_materials", "_cluster"), ("ingots", "_ingot"), ("nuggets", "_nugget")):
-                tag("items", f"forge:{group}/{name}", [G + m + suffix])
-                tag("items", "forge:" + group, [f"#forge:{group}/{name}"])
+                tag("item", f"c:{group}/{name}", [G + m + suffix])
+                tag("item", "c:" + group, [f"#c:{group}/{name}"])
     for gem in GEMS:
         for name in [gem, *ALIASES.get(gem, [])]:
-            tag("items", "forge:gems/" + name, [G + gem])
-            tag("items", "forge:gems", ["#forge:gems/" + name])
-    tag("items", "forge:dusts/sulfur", [G + "sulfur"])
-    tag("items", "forge:dusts", ["#forge:dusts/sulfur"])
+            tag("item", "c:gems/" + name, [G + gem])
+            tag("item", "c:gems", ["#c:gems/" + name])
+    tag("item", "c:dusts/sulfur", [G + "sulfur"])
+    tag("item", "c:dusts", ["#c:dusts/sulfur"])
     for name, values in BIOME_TAGS.items():
         write(DATA / f"tags/worldgen/biome/{name}.json", {"replace": False, "values": values})
     # upstream only allowed samples on overworld ground, so Nether deposits rarely showed any
-    tag("blocks", "geolosys:supports_sample", ["minecraft:netherrack", "#minecraft:nylium", "minecraft:soul_sand", "minecraft:soul_soil", "minecraft:basalt", "minecraft:blackstone", "minecraft:end_stone"])
+    tag("block", "geolosys:supports_sample", ["minecraft:netherrack", "#minecraft:nylium", "minecraft:soul_sand", "minecraft:soul_soil", "minecraft:basalt", "minecraft:blackstone", "minecraft:end_stone"])
 
 
 # ---------------------------------------------------------------- deposits, field manual

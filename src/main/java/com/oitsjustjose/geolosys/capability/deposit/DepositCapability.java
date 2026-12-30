@@ -8,10 +8,6 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.common.capabilities.Capability;
-import net.minecraftforge.common.capabilities.CapabilityManager;
-import net.minecraftforge.common.capabilities.CapabilityToken;
-import net.minecraftforge.registries.ForgeRegistries;
 
 import javax.annotation.Nullable;
 import java.util.concurrent.ConcurrentHashMap;
@@ -21,9 +17,6 @@ import java.util.stream.Collectors;
 public class DepositCapability implements IDepositCapability {
     // Essentially indexed by ChunkPos for ease of use
     private final ConcurrentHashMap<ChunkPos, ConcurrentLinkedQueue<PendingBlock>> pendingBlocks;
-
-    public static final Capability<IDepositCapability> CAPABILITY = CapabilityManager.get(new CapabilityToken<>() {
-    });
 
     public DepositCapability() {
         this.pendingBlocks = new ConcurrentHashMap<>();
@@ -87,7 +80,7 @@ public class DepositCapability implements IDepositCapability {
 
         public CompoundTag serialize() {
             CompoundTag tmp = new CompoundTag();
-            CompoundTag posTag = NbtUtils.writeBlockPos(this.pos);
+            Tag posTag = NbtUtils.writeBlockPos(this.pos);
             CompoundTag stateTag = NbtUtils.writeBlockState(this.state);
             tmp.put("pos", posTag);
             tmp.put("state", stateTag);
@@ -97,7 +90,10 @@ public class DepositCapability implements IDepositCapability {
         @Nullable
         public static PendingBlock deserialize(Tag t) {
             if (t instanceof CompoundTag tag) {
-                BlockPos pos = NbtUtils.readBlockPos(tag.getCompound("pos"));
+                BlockPos pos = NbtUtils.readBlockPos(tag, "pos").orElse(null);
+                if (pos == null) {
+                    return null;
+                }
                 BlockState state = NbtUtils.readBlockState(BuiltInRegistries.BLOCK.asLookup(), tag.getCompound("state"));
                 return new PendingBlock(pos, state);
             }
@@ -106,7 +102,7 @@ public class DepositCapability implements IDepositCapability {
 
         @Override
         public String toString() {
-            return "[" + this.pos.getX() + " " + this.pos.getY() + " " + this.pos.getZ() + "]: " + ForgeRegistries.BLOCKS.getKey(this.state.getBlock());
+            return "[" + this.pos.getX() + " " + this.pos.getY() + " " + this.pos.getZ() + "]: " + BuiltInRegistries.BLOCK.getKey(this.state.getBlock());
         }
     }
 }

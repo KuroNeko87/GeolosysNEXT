@@ -8,7 +8,7 @@ import com.oitsjustjose.geolosys.common.utils.Utils;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import javax.annotation.Nullable;
 import java.util.HashMap;
@@ -23,12 +23,12 @@ public class SerializerUtils {
      */
     @Nullable
     public static BlockState fromString(String string) {
-        ResourceLocation r = new ResourceLocation(string);
-        if (!ForgeRegistries.BLOCKS.containsKey(r)) {
+        ResourceLocation r = ResourceLocation.parse(string);
+        if (!BuiltInRegistries.BLOCK.containsKey(r)) {
             Geolosys.getInstance().LOGGER.warn("Ignoring unknown block {} in a deposit", string);
             return null;
         }
-        return ForgeRegistries.BLOCKS.getValue(r).defaultBlockState();
+        return BuiltInRegistries.BLOCK.get(r).defaultBlockState();
     }
 
     public static String[] toStringArray(JsonArray arr) {

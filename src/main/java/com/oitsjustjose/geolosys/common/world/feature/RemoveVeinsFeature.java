@@ -2,10 +2,9 @@ package com.oitsjustjose.geolosys.common.world.feature;
 
 import com.google.common.collect.Lists;
 import com.mojang.serialization.Codec;
-import com.oitsjustjose.geolosys.capability.deposit.DepositCapability;
 import com.oitsjustjose.geolosys.capability.deposit.IDepositCapability;
-import com.oitsjustjose.geolosys.capability.world.ChunkGennedCapability;
 import com.oitsjustjose.geolosys.capability.world.IChunkGennedCapability;
+import com.oitsjustjose.geolosys.common.Attachments;
 import com.oitsjustjose.geolosys.common.config.CommonConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceLocation;
@@ -18,7 +17,7 @@ import net.minecraft.world.level.levelgen.FlatLevelSource;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraft.core.registries.BuiltInRegistries;
 
 import javax.annotation.ParametersAreNonnullByDefault;
 import java.util.ArrayList;
@@ -41,8 +40,8 @@ public class RemoveVeinsFeature extends Feature<NoneFeatureConfiguration> {
     }
 
     private HashMap<Block, Block> initOreReplacementMap() {
-        Block malachite = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("geolosys:malachite_ore"));
-        Block hematite = ForgeRegistries.BLOCKS.getValue(new ResourceLocation("geolosys:deepslate_hematite_ore"));
+        Block malachite = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geolosys:malachite_ore"));
+        Block hematite = BuiltInRegistries.BLOCK.get(ResourceLocation.parse("geolosys:deepslate_hematite_ore"));
 
         return new HashMap<>() {{
             put(Blocks.COPPER_ORE, CommonConfig.REMOVE_VEIN_ORES.get() ? Blocks.STONE : malachite);
@@ -59,12 +58,8 @@ public class RemoveVeinsFeature extends Feature<NoneFeatureConfiguration> {
 
         WorldGenLevel level = f.level();
         ChunkPos cp = new ChunkPos(f.origin());
-        IDepositCapability deposits = level.getLevel().getCapability(DepositCapability.CAPABILITY)
-                .orElseThrow(() -> new RuntimeException(
-                        "Geolosys detected a null Pluton capability somehow. Are any invasive world gen mods active?"));
-        IChunkGennedCapability chunks = level.getLevel().getCapability(ChunkGennedCapability.CAPABILITY)
-                .orElseThrow(() -> new RuntimeException(
-                        "Geolosys detected a null Pluton capability somehow. Are any invasive world gen mods active?"));
+        IDepositCapability deposits = Attachments.deposits(level.getLevel());
+        IChunkGennedCapability chunks = Attachments.chunks(level.getLevel());
 
         for (int x = cp.getMinBlockX(); x <= cp.getMaxBlockX(); x++) {
             for (int z = cp.getMinBlockZ(); z <= cp.getMaxBlockZ(); z++) {

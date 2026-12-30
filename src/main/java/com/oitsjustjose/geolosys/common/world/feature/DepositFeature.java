@@ -5,8 +5,8 @@ import com.oitsjustjose.geolosys.Geolosys;
 import com.oitsjustjose.geolosys.api.GeolosysAPI;
 import com.oitsjustjose.geolosys.capability.deposit.DepositCapability;
 import com.oitsjustjose.geolosys.capability.deposit.IDepositCapability;
-import com.oitsjustjose.geolosys.capability.world.ChunkGennedCapability;
 import com.oitsjustjose.geolosys.capability.world.IChunkGennedCapability;
+import com.oitsjustjose.geolosys.common.Attachments;
 import com.oitsjustjose.geolosys.common.config.CommonConfig;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
@@ -32,11 +32,9 @@ public class DepositFeature extends Feature<NoneFeatureConfiguration> {
         var level = f.level();
         var pos = f.origin();
 
-        var depCap = level.getLevel().getCapability(DepositCapability.CAPABILITY)
-                .orElseThrow(() -> new RuntimeException("Geolosys Pluton Capability Is Null.."));
+        var depCap = Attachments.deposits(level.getLevel());
 
-        var cgCap = level.getLevel().getCapability(ChunkGennedCapability.CAPABILITY)
-                .orElseThrow(() -> new RuntimeException("Geolosys Pluton Capability Is Null.."));
+        var cgCap = Attachments.chunks(level.getLevel());
 
         boolean placedPluton = false;
         boolean placedPending = placePendingBlocks(level, depCap, cgCap, pos);

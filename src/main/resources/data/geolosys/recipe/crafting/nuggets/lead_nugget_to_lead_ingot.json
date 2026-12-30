@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:nuggets/lead"
+    },
+    "i": {
+      "item": "geolosys:lead_nugget"
+    }
+  },
+  "result": {
+    "id": "geolosys:lead_ingot"
+  }
+}

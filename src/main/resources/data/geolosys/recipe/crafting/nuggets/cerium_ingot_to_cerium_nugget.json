@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:cerium_ingot"
+    }
+  ],
+  "result": {
+    "id": "geolosys:cerium_nugget",
+    "count": 9
+  }
+}

@@ -1,26 +1,12 @@
 package com.oitsjustjose.geolosys.common.items;
 
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
 
-import javax.annotation.Nullable;
-
+/**
+ * Coal and coke. Burn times are in data/neoforge/data_maps/item/furnace_fuels.json, so datapacks can change them.
+ */
 public class FuelItem extends Item {
-
-    private final int smeltCount;
-
-    public FuelItem(int smeltCount) {
-        super(new Item.Properties().fireResistant());
-        this.smeltCount = smeltCount;
-    }
-
-    @Override
-    public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
-        return this.getBurnTime();
-    }
-
-    public int getBurnTime() {
-        return this.smeltCount * 200;
+    public FuelItem() {
+        super(new Properties().fireResistant());
     }
 }

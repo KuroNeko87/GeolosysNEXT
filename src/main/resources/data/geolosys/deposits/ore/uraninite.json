@@ -5,7 +5,7 @@
     "spread": 16,
     "yMin": -24,
     "yMax": -4,
-    "biomeTag": "#forge:is_cold/overworld",
+    "biomeTag": "#c:is_cold/overworld",
     "generationWeight": 2,
     "blocks": {
       "default": [

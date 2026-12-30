@@ -10,6 +10,7 @@ import com.oitsjustjose.geolosys.common.items.ProPickItem;
 import com.oitsjustjose.geolosys.common.utils.Constants;
 import com.oitsjustjose.geolosys.common.world.feature.DepositFeature;
 import com.oitsjustjose.geolosys.common.world.feature.RemoveVeinsFeature;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.BlockItem;
@@ -21,30 +22,29 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.material.MapColor;
-import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.DeferredRegister;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.registries.RegistryObject;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.HashMap;
 import java.util.List;
 
 public class Registry {
-    public final DeferredRegister<Block> BlockRegistry = DeferredRegister.create(ForgeRegistries.BLOCKS, Constants.MOD_ID);
-    public final DeferredRegister<Item> ItemRegistry = DeferredRegister.create(ForgeRegistries.ITEMS, Constants.MOD_ID);
+    public final DeferredRegister<Block> BlockRegistry = DeferredRegister.create(Registries.BLOCK, Constants.MOD_ID);
+    public final DeferredRegister<Item> ItemRegistry = DeferredRegister.create(Registries.ITEM, Constants.MOD_ID);
 
-    public final DeferredRegister<Feature<?>> FeatureRegistry = DeferredRegister.create(ForgeRegistries.FEATURES, Constants.MOD_ID);
+    public final DeferredRegister<Feature<?>> FeatureRegistry = DeferredRegister.create(Registries.FEATURE, Constants.MOD_ID);
     public final DeferredRegister<CreativeModeTab> TabRegistry = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Constants.MOD_ID);
 
     // Here because cutouts and coloring
-    public final RegistryObject<Block> peat = BlockRegistry.register("peat", PeatBlock::new);
-    public final RegistryObject<Block> rhododendron = BlockRegistry.register("rhododendron", () -> new PlantBlock(false, peat));
+    public final DeferredHolder<Block, Block> peat = BlockRegistry.register("peat", PeatBlock::new);
+    public final DeferredHolder<Block, Block> rhododendron = BlockRegistry.register("rhododendron", () -> new PlantBlock());
 
     // Creative tab registry things
-    public RegistryObject<CreativeModeTab> CreativeTab;
-    public final RegistryObject<Item> proPick = ItemRegistry.register("prospectors_pick", ProPickItem::new);
+    public DeferredHolder<CreativeModeTab, CreativeModeTab> CreativeTab;
+    public final DeferredHolder<Item, Item> proPick = ItemRegistry.register("prospectors_pick", ProPickItem::new);
 
-    private final List<RegistryObject<Block>> NeedItemBlocks = Lists.newArrayList();
+    private final List<DeferredHolder<Block, Block>> NeedItemBlocks = Lists.newArrayList();
     private final HashMap<String, Integer> UniversalMaterials = new HashMap<>() {{
         put("anthracite_coal", 2);
         put("autunite", 0);
@@ -83,7 +83,6 @@ public class Registry {
             "iridium", "lithium", "magnesium", "manganese", "molybdenum", "palladium", "tantalum", "thorium",
             "titanium", "tungsten", "vanadium");
 
-
     public Registry() {
         RegisterBlocks();
         RegisterItems();
@@ -91,11 +90,12 @@ public class Registry {
         RegisterCreativeTab();
     }
 
-    public void RegisterAll(FMLJavaModLoadingContext ctx) {
-        BlockRegistry.register(ctx.getModEventBus());
-        ItemRegistry.register(ctx.getModEventBus());
-        FeatureRegistry.register(ctx.getModEventBus());
-        TabRegistry.register(ctx.getModEventBus());
+    public void RegisterAll(IEventBus modBus) {
+        BlockRegistry.register(modBus);
+        ItemRegistry.register(modBus);
+        FeatureRegistry.register(modBus);
+        TabRegistry.register(modBus);
+        Attachments.REGISTRY.register(modBus);
     }
 
     private void RegisterBlocks() {
@@ -141,12 +141,12 @@ public class Registry {
         NeedItemBlocks.forEach(x -> ItemRegistry.register(x.getId().getPath(), () -> new BlockItem(x.get(), new Item.Properties())));
 
         // Coals
-        ItemRegistry.register("anthracite_coal", () -> new FuelItem(20));
-        ItemRegistry.register("bituminous_coal", () -> new FuelItem(16));
-        ItemRegistry.register("lignite_coal", () -> new FuelItem(12));
-        ItemRegistry.register("peat_coal", () -> new FuelItem(6));
-        ItemRegistry.register("bituminous_coal_coke", () -> new FuelItem(32));
-        ItemRegistry.register("lignite_coal_coke", () -> new FuelItem(24));
+        ItemRegistry.register("anthracite_coal", () -> new FuelItem());
+        ItemRegistry.register("bituminous_coal", () -> new FuelItem());
+        ItemRegistry.register("lignite_coal", () -> new FuelItem());
+        ItemRegistry.register("peat_coal", () -> new FuelItem());
+        ItemRegistry.register("bituminous_coal_coke", () -> new FuelItem());
+        ItemRegistry.register("lignite_coal_coke", () -> new FuelItem());
 
         // Ingots
         ItemRegistry.register("aluminum_ingot", () -> new Item(baseProps));
@@ -197,11 +197,11 @@ public class Registry {
 
     public void RegisterCreativeTab() {
         CreativeTab = TabRegistry.register("items", () -> CreativeModeTab.builder().icon(() -> new ItemStack(proPick.get())).title(Component.translatable("itemGroup." + Constants.MOD_ID + ".name")).displayItems((params, output) -> {
-            var items = ForgeRegistries.ITEMS.getKeys().stream().filter(x -> x.getNamespace().equals(Constants.MOD_ID));
+            var items = BuiltInRegistries.ITEM.keySet().stream().filter(x -> x.getNamespace().equals(Constants.MOD_ID));
 
             items.sorted((a, b) -> {
-                var x = ForgeRegistries.ITEMS.getValue(a);
-                var y = ForgeRegistries.ITEMS.getValue(b);
+                var x = BuiltInRegistries.ITEM.get(a);
+                var y = BuiltInRegistries.ITEM.get(b);
 
                 if (x != null && y != null) {
                     return x.getClass().toString().compareTo(y.getClass().toString());
@@ -209,7 +209,7 @@ public class Registry {
 
                 return a.compareTo(b);
             }).forEach(key -> { // Add to tab
-                var item = ForgeRegistries.ITEMS.getValue(key);
+                var item = BuiltInRegistries.ITEM.get(key);
                 if (item != null) {
                     output.accept(new ItemStack(item));
                 }

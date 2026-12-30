@@ -1,0 +1,10 @@
+{
+  "values": {
+    "geolosys:anthracite_coal": { "burn_time": 4000 },
+    "geolosys:bituminous_coal": { "burn_time": 3200 },
+    "geolosys:lignite_coal": { "burn_time": 2400 },
+    "geolosys:peat_coal": { "burn_time": 1200 },
+    "geolosys:bituminous_coal_coke": { "burn_time": 6400 },
+    "geolosys:lignite_coal_coke": { "burn_time": 4800 }
+  }
+}

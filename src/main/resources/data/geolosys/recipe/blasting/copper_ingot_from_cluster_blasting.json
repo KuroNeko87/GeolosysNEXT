@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:blasting",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:item_exists",
+      "item": "minecraft:copper_ingot"
+    }
+  ],
+  "ingredient": {
+    "item": "geolosys:copper_cluster"
+  },
+  "result": {
+    "id": "minecraft:copper_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

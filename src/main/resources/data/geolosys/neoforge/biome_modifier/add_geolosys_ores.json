@@ -1,0 +1,6 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#geolosys:all_dimensions",
+  "features": "geolosys:placed_deposits",
+  "step": "underground_ores"
+}

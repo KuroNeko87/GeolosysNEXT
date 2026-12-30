@@ -1,0 +1,17 @@
+{
+  "type": "immersiveengineering:coke_oven",
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "immersiveengineering"
+    }
+  ],
+  "result": {
+    "id": "geolosys:lignite_coal_coke"
+  },
+  "input": {
+    "item": "geolosys:lignite_coal"
+  },
+  "creosote": 750,
+  "time": 1500
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "c:nuggets/manganese"
+    },
+    "i": {
+      "item": "geolosys:manganese_nugget"
+    }
+  },
+  "result": {
+    "id": "geolosys:manganese_ingot"
+  }
+}

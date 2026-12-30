@@ -5,7 +5,7 @@
     "yMax": 32,
     "size": 32,
     "spread": 32,
-    "biomeTag": "#forge:is_plains",
+    "biomeTag": "#geolosys:is_plains",
     "blocks": {
       "default": [
         {

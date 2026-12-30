@@ -144,7 +144,7 @@ public class LayerDeposit extends AbstractDeposit {
             int radius = json.get("radius").getAsInt();
             int depth = json.get("depth").getAsInt();
             int genWt = json.get("generationWeight").getAsInt();
-            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, new ResourceLocation(json.get("biomeTag").getAsString().replace("#", "")));
+            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, ResourceLocation.parse(json.get("biomeTag").getAsString().replace("#", "")));
             // Block State Matchers
             HashSet<BlockState> blockStateMatchers = DepositUtils.getDefaultMatchers();
             if (json.has("blockStateMatchers")) {

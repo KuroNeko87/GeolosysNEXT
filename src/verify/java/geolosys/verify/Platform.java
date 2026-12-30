@@ -3,53 +3,75 @@ package geolosys.verify;
 import com.mojang.authlib.GameProfile;
 import com.oitsjustjose.geolosys.capability.deposit.DepositCapability;
 import com.oitsjustjose.geolosys.capability.world.ChunkGennedCapability;
-import com.oitsjustjose.geolosys.common.network.PacketStackSurface;
-import com.oitsjustjose.geolosys.common.network.PacketStackUnderground;
+import com.oitsjustjose.geolosys.common.Attachments;
+import com.oitsjustjose.geolosys.common.network.ProspectingPayload;
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.gametest.framework.GameTest;
+import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtAccounter;
+import net.minecraft.nbt.NbtIo;
+import net.minecraft.network.Connection;
+import net.minecraft.network.PacketSendListener;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.server.network.ServerGamePacketListenerImpl;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.LevelResource;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.util.FakePlayerFactory;
-import net.minecraftforge.event.server.ServerStartedEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.ModList;
-import net.minecraftforge.fml.common.Mod;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
+import net.neoforged.fml.common.Mod;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.common.util.FakePlayer;
+import net.neoforged.neoforge.event.RegisterGameTestsEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
+import java.nio.file.Files;
 import java.util.*;
 import java.util.stream.Collectors;
 
-/** Minecraft 1.20.1, Forge. */
+/** Minecraft 1.21.1, NeoForge. */
 @Mod("geolosys_verify")
-@Mod.EventBusSubscriber(modid = "geolosys_verify")
 public class Platform {
-    static final String COMMON = "forge", RECIPES = "recipes";
+    static final String COMMON = "c", RECIPES = "recipe";
     static final List<String> MESSAGES = new ArrayList<>();
 
-    @SubscribeEvent
-    public static void started(ServerStartedEvent e) {
-        Verify.run(e.getServer());
+    public Platform(IEventBus modBus) {
+        modBus.addListener((RegisterGameTestsEvent e) -> e.register(Platform.class));
+        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Verify.run(e.getServer()));
+    }
+
+    /** The test server won't start without a registered test. The real checks run once it has started. */
+    @GameTest(templateNamespace = "geolosys_verify", template = "none")
+    public static void placeholder(GameTestHelper helper) {
+        helper.succeed();
     }
 
     static ResourceLocation rl(String s) {
-        return new ResourceLocation(s);
+        return ResourceLocation.parse(s);
     }
 
     static boolean modLoaded(String id) {
@@ -58,13 +80,12 @@ public class Platform {
 
     static ItemStack enchanted(ServerLevel level, String ench, int lvl) {
         ItemStack s = new ItemStack(Items.NETHERITE_PICKAXE);
-        Enchantment e = BuiltInRegistries.ENCHANTMENT.get(rl(ench));
-        s.enchant(e, lvl);
+        s.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, rl(ench))), lvl);
         return s;
     }
 
     static int experience(ServerLevel level, Block b, ItemStack tool) {
-        return b.defaultBlockState().getExpDrop(level, level.random, BlockPos.ZERO, tool.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE), tool.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH));
+        return EnchantmentHelper.processBlockExperience(level, tool, b.defaultBlockState().getExpDrop(level, BlockPos.ZERO, null, null, tool));
     }
 
     static Set<String> recipeIds(MinecraftServer s) {
@@ -72,53 +93,66 @@ public class Platform {
     }
 
     static String cook(MinecraftServer s, ItemStack in, boolean blast) {
-        var c = new SimpleContainer(in);
-        var r = blast ? s.getRecipeManager().getRecipeFor(RecipeType.BLASTING, c, s.overworld()).map(x -> x.getResultItem(s.registryAccess()))
-                : s.getRecipeManager().getRecipeFor(RecipeType.SMELTING, c, s.overworld()).map(x -> x.getResultItem(s.registryAccess()));
+        var c = new SingleRecipeInput(in);
+        var r = blast ? s.getRecipeManager().getRecipeFor(RecipeType.BLASTING, c, s.overworld()).map(x -> x.value().getResultItem(s.registryAccess()))
+                : s.getRecipeManager().getRecipeFor(RecipeType.SMELTING, c, s.overworld()).map(x -> x.value().getResultItem(s.registryAccess()));
         return r.map(x -> BuiltInRegistries.ITEM.getKey(x.getItem()).toString()).orElse("");
     }
 
     static ServerPlayer player(ServerLevel level) {
-        return FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("verify".getBytes()), "verify"));
+        GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes("verify".getBytes()), "verify");
+        ServerPlayer p = new FakePlayer(level, profile) {
+        };
+        p.connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), p, CommonListenerCookie.createInitial(profile, false)) {
+            @Override
+            public void send(Packet<?> packet) {
+                if (packet instanceof ClientboundCustomPayloadPacket c && c.payload() instanceof ProspectingPayload msg) MESSAGES.add(msg.blocks() + " " + msg.direction());
+            }
+
+            @Override
+            public void send(Packet<?> packet, PacketSendListener listener) {
+                send(packet);
+            }
+        };
+        return p;
     }
 
-    /** Forge gives no hook on outgoing packets, so this checks what the pick reads instead: the deposit set. */
     static boolean sawProspecting(ServerPlayer p, String ore) {
-        BlockState s = BuiltInRegistries.BLOCK.get(rl("geolosys:" + ore)).defaultBlockState();
-        MESSAGES.add("scan ran without error; message content not observable on Forge");
-        return com.oitsjustjose.geolosys.common.utils.Prospecting.getDepositBlocks().contains(s) && com.oitsjustjose.geolosys.common.utils.Prospecting.canDetect(s);
+        return MESSAGES.size() == 1 && MESSAGES.get(0).contains("geolosys:" + ore) && MESSAGES.get(0).contains("down");
     }
 
     static void rightClick(ServerPlayer p, ServerLevel level, BlockPos pos) {
-        level.getBlockState(pos).use(level, p, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
+        p.gameMode.useItemOn(p, level, p.getMainHandItem(), InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(pos), Direction.UP, pos, false));
     }
 
     static void extraChecks(MinecraftServer server) {
-        // T-NET: packets survive the wire format
         HashSet<BlockState> blocks = new HashSet<>(List.of(Blocks.STONE.defaultBlockState(), BuiltInRegistries.BLOCK.get(rl("geolosys:ruby_ore")).defaultBlockState()));
-        var a = new FriendlyByteBuf(Unpooled.buffer());
-        PacketStackSurface.encode(new PacketStackSurface(blocks), a);
-        var b = new FriendlyByteBuf(Unpooled.buffer());
-        PacketStackUnderground.encode(new PacketStackUnderground(blocks, "down"), b);
-        var u = PacketStackUnderground.decode(b);
-        Verify.check("T-NET-1", PacketStackSurface.decode(a).blocks.equals(blocks) && u.blocks.equals(blocks) && u.direction.equals("down"), "prospecting packets round-trip");
-        // T-FUEL
+        var a = new ProspectingPayload(blocks, Optional.empty());
+        var b = new ProspectingPayload(blocks, Optional.of(Direction.DOWN));
+        var buf = Unpooled.buffer();
+        ProspectingPayload.CODEC.encode(buf, a);
+        ProspectingPayload.CODEC.encode(buf, b);
+        Verify.check("T-NET-1", ProspectingPayload.CODEC.decode(buf).equals(a) && ProspectingPayload.CODEC.decode(buf).equals(b) && !buf.isReadable(), "prospecting packets round-trip");
         Map<String, Integer> want = Verify.fuels(), got = new TreeMap<>();
-        want.keySet().forEach(k -> got.put(k, ForgeHooks.getBurnTime(Verify.stack("geolosys:" + k), RecipeType.SMELTING)));
+        want.keySet().forEach(k -> got.put(k, Verify.stack("geolosys:" + k).getBurnTime(RecipeType.SMELTING)));
         Verify.check("T-FUEL-1", want.equals(got), "burn times " + got);
     }
 
-    static void persistence(MinecraftServer server) {
-        ServerLevel level = server.getLevel(net.minecraft.world.level.Level.NETHER);
-        var dep = level.getCapability(DepositCapability.CAPABILITY).orElseThrow(RuntimeException::new);
-        var chunks = level.getCapability(ChunkGennedCapability.CAPABILITY).orElseThrow(RuntimeException::new);
+    static void persistence(MinecraftServer server) throws Exception {
+        ServerLevel level = server.getLevel(Level.NETHER);
         BlockPos far = new BlockPos(100000, 40, 100000);
-        dep.putPendingBlock(far, Blocks.STONE.defaultBlockState());
-        var d2 = new DepositCapability();
-        d2.deserializeNBT(dep.serializeNBT());
-        var c2 = new ChunkGennedCapability();
-        c2.deserializeNBT(chunks.serializeNBT());
-        Verify.check("T-SAVE-1", d2.getPendingBlockCount() == dep.getPendingBlockCount() && d2.getPendingBlocks(new ChunkPos(far)).size() == 1 && c2.hasChunkGenerated(new ChunkPos(0, 0)), dep.getPendingBlockCount() + " pending blocks round-trip");
-        dep.removePendingBlocksForChunk(new ChunkPos(far));
+        Attachments.deposits(level).putPendingBlock(far, Blocks.STONE.defaultBlockState());
+        server.saveEverything(true, true, true);
+        var file = server.getWorldPath(LevelResource.ROOT).resolve("DIM-1/data/neoforge_data_attachments.dat");
+        // written by a background thread
+        for (int i = 0; i < 100 && !Files.exists(file); i++) Thread.sleep(100);
+        level.getDataStorage().save();
+        CompoundTag data = NbtIo.readCompressed(file, NbtAccounter.unlimitedHeap()).getCompound("data");
+        var d = new DepositCapability();
+        d.deserializeNBT(data.getCompound("geolosys:deposits"));
+        var c = new ChunkGennedCapability();
+        c.deserializeNBT(data.getCompound("geolosys:chunks_generated"));
+        Verify.check("T-SAVE-1", d.getPendingBlocks(new ChunkPos(far)).size() == 1 && c.hasChunkGenerated(new ChunkPos(0, 0)), "pending blocks and generated chunks read back from the saved world: " + data.getAllKeys());
+        Attachments.deposits(level).removePendingBlocksForChunk(new ChunkPos(far));
     }
 }

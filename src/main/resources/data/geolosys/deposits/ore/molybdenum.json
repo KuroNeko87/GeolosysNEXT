@@ -4,7 +4,7 @@
     "size": 30,
     "yMin": -24,
     "yMax": 36,
-    "biomeTag": "#forge:is_dry/overworld",
+    "biomeTag": "#c:is_dry/overworld",
     "generationWeight": 2,
     "blocks": {
       "default": [
