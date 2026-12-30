@@ -6,13 +6,15 @@ F-04,Geolosys,Deposits continue across chunk borders,Forge level capabilities,do
 F-05,Geolosys,"Samples: right-click, waterlogging, break without support",Unchanged,done,-,T-USE-2 T-USE-3
 F-06,Geolosys,Prospector's pick close and chunk scan,Forge channel,done,"Changed on purpose in 7.2.0, D-M3-01 to -05",T-USE-1 T-PICK-1..5 T-NET-1 T-CLIENT-3 T-CLIENT-5
 F-07,Geolosys,Depth display,Overlay event,done,-,T-CLIENT-4
-F-08,Geolosys,Vanilla ores and ore veins removed or replaced,Forge biome modifiers,done,-,untested directly; no vanilla ores seen in counts except fossils (7.1.0 run)
+F-08,Geolosys,Vanilla ores and ore veins removed or replaced,Forge biome modifiers,done,-,T-VAN-1
 F-09,Geolosys,Coal and coke burn times,Item method and event,done,-,T-FUEL-1
-F-10,Geolosys,Peat and rhododendron growth,Unchanged,done,-,untested
-F-11,Geolosys,Field Manual (Patchouli),Unchanged,done,-,untested
-F-12,Geolosys,Immersive Engineering coke recipes,Unchanged,done,-,untested
-F-13,Geolosys,Tag names in tooltips (F3+H),Same,done,-,untested
-F-14,Geolosys,"giveManual, compat options, enableProPick, manualFontScale",Still present,no effect upstream,-,-
+F-10,Geolosys,Peat and rhododendron growth,Unchanged,done,-,T-GROW-1; the peat top side by reading the code
+F-11,Geolosys,Field Manual (Patchouli),Unchanged,done,-,files identical to the original except the pick page; not opened
+F-12,Geolosys,Immersive Engineering coke recipes,Unchanged,done,-,files identical to the original; mod not installed
+F-13,Geolosys,Tag names in tooltips (F3+H),Same,done,-,T-CLIENT-6
+F-14,Geolosys,"giveManual, compat options, enableProPick, manualFontScale",Removed,done,"No effect in the original either, D-M4-03",-
+F-15,Geolosys,Drops of the original ores and samples,Unchanged,done,-,T-LOOT-1 to -5; same drops on both versions for all 152 ores and samples (1000 rolls each)
+F-16,Geolosys,Restyled vanilla emerald and diamond textures,Removed,done,D-R1-02,jar contents
 ORE-tetrahedrite,GregTech 4 ore,overworld; iron pickaxe; drops geolosys:copper_cluster; by-products geolosys:antimony_cluster geolosys:zinc_cluster,deposit tetrahedrite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
 ORE-nickel,GregTech 4 ore,overworld; iron pickaxe; drops geolosys:nickel_cluster; by-products geolosys:cobalt_cluster geolosys:platinum_cluster geolosys:iron_cluster,deposit nickel,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
 ORE-iridium,GregTech 4 ore,overworld; diamond pickaxe; drops geolosys:iridium_cluster; by-products geolosys:platinum_cluster geolosys:osmium_cluster,deposit iridium,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2

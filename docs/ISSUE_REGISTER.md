@@ -7,7 +7,6 @@ Severity: S1 crash or data loss, S2 wrong gameplay, S3 minor.
 | ID | Sev. | Problem | Impact | Workaround | Target |
 |---|---|---|---|---|---|
 | BUG-M2-08 | S3 | The same seed doesn't give exactly the same deposits in two game sessions (block maps are iterated in memory order) | Only matters when comparing seeds | None | Unscheduled |
-| BUG-M4-04 | S3 | Two builds of the same source give different checksums, because the jar contains the build time | A download can't be checked against a new build | Compare the contents | R1 |
 
 ## Fixed
 
@@ -25,3 +24,4 @@ Severity: S1 crash or data loss, S2 wrong gameplay, S3 minor.
 | BUG-M4-01 | S1 | A deposit file that isn't a `{...}` block could stop all datapacks from loading (upstream) | 7.3.0 | T-DATA-3 |
 | BUG-M4-02 | S3 | Messages about faulty deposits didn't name the file (upstream) | 7.3.0 | T-DATA-3 |
 | BUG-M4-03 | S3 | Chances such as 0.1 + 0.2 + 0.7 were rejected; `deepslate` without `minecraft:` was silently ignored (upstream) | 7.3.0 | T-DATA-3 |
+| BUG-M4-04 | S3 | Two builds of the same source gave different checksums | 7.3.2 | Two builds compared |
