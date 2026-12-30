@@ -1,5 +1,9 @@
 # Geolosys Unofficial Changelog (1.20.1)
 
+## 7.3.2
+
+Plays exactly like 7.3.1. The jar no longer contains its build time, so the same source always gives an identical file.
+
 ## 7.3.1
 
 ### Removed:
