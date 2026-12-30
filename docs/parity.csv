@@ -4,7 +4,7 @@ F-02,Fork 7.1.0,20 added deposits,Same files,done,"Some gain biomes, see PORTING
 F-03,Geolosys,"Five deposit types: dense, sparse, dike, layer, top_layer",Same code,done,Invalid ranges rejected,T-GEN-1 T-BAD-1
 F-04,Geolosys,Deposits continue across chunk borders,Level data attachments,done,-,T-SAVE-1
 F-05,Geolosys,"Samples: right-click, waterlogging, break without support",useWithoutItem,done,-,T-USE-2 T-USE-3
-F-06,Geolosys,Prospector's pick close and chunk scan,Payload to client,done,-,T-USE-1 T-NET-1 T-CLIENT-3
+F-06,Geolosys,Prospector's pick close and chunk scan,Payload to client,done,"Changed on purpose in 7.2.0, D-M3-01 to -05",T-USE-1 T-PICK-1..5 T-NET-1 T-CLIENT-3 T-CLIENT-5
 F-07,Geolosys,Depth display,GUI layer,done,Drawn once per frame instead of once per vanilla overlay,T-CLIENT-4
 F-08,Geolosys,Vanilla ores and ore veins removed or replaced,NeoForge biome modifiers,done,-,untested directly; no vanilla ores seen in counts except fossils (7.1.0 run)
 F-09,Geolosys,Coal and coke burn times,Data map,done,-,T-FUEL-1

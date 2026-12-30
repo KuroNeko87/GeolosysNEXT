@@ -8,7 +8,7 @@
 | Loading | `common/data/WorldGenDataLoader` | Reads `data/*/deposits/**` on start and `/reload` |
 | Choosing | `common/world/PlutonRegistry` | Weighted pick among deposits whose `biomeTag` matches |
 | Placing | `common/world/feature/DepositFeature`, `FeatureUtils` | Runs in every chunk except superflat |
-| Prospecting | `common/items/ProPickItem`, `common/utils/Prospecting`, `common/network/*` | Server scans, client shows the message |
+| Prospecting | `common/items/ProPickItem`, `ProPickTier`, `common/utils/OreSignal`, `Prospecting`, `common/network/*` | Server scans. Only loaded chunks are read. Peat and other top layers don't count as a signal |
 | Added content | `scripts/mineral_expansion/generate.py` | Writes textures, models, drops, recipes, tags, deposits and manual pages |
 | Checks | `src/verify` | Separate mod, never in the released jar. `Platform` holds everything version-specific |
 
@@ -25,11 +25,11 @@ Block and item ids are fixed by `src/verify/resources/registry-ids.txt`. Removin
 
 ## Network
 
-One message, server to client: the block states found and an optional direction. Nothing is accepted from clients.
+One message, server to client: the block states found and an optional direction. The chunk signal is an ordinary translatable game message. Nothing is accepted from clients.
 
 ## Progression
 
-Stone pickaxe: chalcopyrite, magnetite, pyrolusite, lepidolite, magnesite, pyrite. Diamond: iridium, sheldonite, olivine. Iron: the other added ores. Seven metals need a blast furnace (D-M1-06).
+Prospecting: copper pick, then iron, with gold for surveying. Stone pickaxe: chalcopyrite, magnetite, pyrolusite, lepidolite, magnesite, pyrite. Diamond: iridium, sheldonite, olivine. Iron: the other added ores. Seven metals need a blast furnace (D-M1-06).
 
 ## Public API
 

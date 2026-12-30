@@ -1,13 +1,13 @@
 # Project status: 1.21.1
 
-Updated 2026-12-30 UTC. This branch: `fork/1.21.1`. Version 7.1.1, NeoForge 21.1.248.
+Updated 2026-12-30 UTC. This branch: `fork/1.21.1`. Version 7.2.0, NeoForge 21.1.248.
 
 | | |
 |---|---|
-| Last verified milestone | [N1](milestones/N1.md): the port runs and behaves like 1.20.1 |
+| Last verified milestone | [M3](milestones/M3.md): three prospector's picks |
 | Next milestone | [N2](milestones/N2.md): played in a real pack |
-| Automated checks | 33 of 33 pass on `9e32735bd35a548638d04b22bad8625972ed390d` |
-| Playable now | 47 deposits, 30 of the ores added by this fork, by-products, prospector's pick, samples, Field Manual with Patchouli |
+| Automated checks | 40 of 40 pass on `d827c886617413fc88614f89a53bde1f0a667bcb` |
+| Playable now | 47 deposits, 30 of the ores added by this fork, by-products, copper, iron and gold prospector's picks, samples, Field Manual with Patchouli |
 | Open gates | Hand-played world, dedicated server from the official installer, world upgraded from 1.20.1, Immersive Engineering recipes |
 | Open issues | See [ISSUE_REGISTER.md](ISSUE_REGISTER.md) |
 | Next action | Install the jar in a copy of the 1.21.1 test pack and follow [milestones/N2.md](milestones/N2.md) |

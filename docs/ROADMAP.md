@@ -9,6 +9,6 @@
 | N1 | The same mod on 1.21.1 NeoForge | N0 | Same ids, drops, recipes and deposits as 1.20.1 | verified | BUG-M2-08 | [N1](milestones/N1.md) |
 | N2 | Proven in a real 1.21.1 pack | N1 | Hand-played checklist passes in a copy of the pack | planned | BUG-N1-01 | [N2](milestones/N2.md) |
 | R1 | Published 1.21.1 version | N2 | Release checklist complete, publication approved | planned | - | - |
-| M3 | Prospecting that needs the samples: pick no longer names every ore in the chunk | M2 | To be defined after a decision | deferred | BUG-M2-05, BUG-M2-06, BUG-M2-07 | - |
+| M3 | Three prospector's picks that point the way, while samples tell the ore | N1 | Reach, uses, signal and samples as decided | verified | - | [M3](milestones/M3.md) |
 
-M3 waits for a decision (see D-M2-04). It changes gameplay, so it is kept apart from the port.
+M3 was made on both branches at the same time, after the port.
