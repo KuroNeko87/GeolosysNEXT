@@ -40,6 +40,8 @@ import java.util.stream.Collectors;
 public final class Verify {
     private static final List<String> LINES = new ArrayList<>();
     private static int failed;
+    /** Vanilla ores seen in all generated chunks. */
+    private static final Map<String, Integer> VANILLA = new TreeMap<>();
 
     static void run(MinecraftServer server) {
         try {
@@ -53,6 +55,7 @@ public final class Verify {
             interactions(server.overworld());
             picks(server.overworld());
             Platform.extraChecks(server);
+            growth(server.overworld());
             datapacks(server);
             generation(server);
             Platform.persistence(server);
@@ -158,6 +161,7 @@ public final class Verify {
             table.put(id(b), p);
             if (p.isEmpty()) none.add(id(b));
         }
+        note("DATA drops " + table);
         checkEmpty("T-LOOT-1", table.size() + " ores and samples drop something", none);
         checkEmpty("T-LOOT-2", "Silk Touch gives exactly the ore", silkBad);
         checkEmpty("T-LOOT-3", "Fortune increases drops", fortuneBad);
@@ -533,6 +537,23 @@ public final class Verify {
         return c.getString();
     }
 
+    // T-GROW: rhododendron spreads on peat, and only there
+    private static void growth(ServerLevel level) {
+        BlockPos middle = new BlockPos(2000 * 16 + 8, 200, 8);
+        level.getChunk(middle);
+        BlockState peat = BuiltInRegistries.BLOCK.get(Platform.rl("geolosys:peat")).defaultBlockState();
+        BlockState plant = BuiltInRegistries.BLOCK.get(Platform.rl("geolosys:rhododendron")).defaultBlockState();
+        int[] plants = new int[2];
+        for (int run = 0; run < 2; run++) {
+            for (BlockPos p : BlockPos.betweenClosed(middle.offset(-1, -1, -1), middle.offset(1, -1, 1))) level.setBlock(p, run == 0 ? peat : Blocks.DIRT.defaultBlockState(), 3);
+            level.setBlock(middle, plant, 3);
+            for (int i = 0; i < 400; i++) level.getBlockState(middle).randomTick(level, middle, level.random);
+            for (BlockPos p : BlockPos.betweenClosed(middle.offset(-1, 0, -1), middle.offset(1, 0, 1))) if (level.getBlockState(p).is(plant.getBlock())) plants[run]++;
+            for (BlockPos p : BlockPos.betweenClosed(middle.offset(-1, 0, -1), middle.offset(1, 0, 1))) level.setBlock(p, Blocks.AIR.defaultBlockState(), 3);
+        }
+        check("T-GROW-1", plants[0] == 9 && plants[1] == 1, "rhododendron spreads on peat and not on dirt: " + plants[0] + " and " + plants[1] + " plants");
+    }
+
     // T-GEN: real chunks. Coverage forces a deposit in every chunk; density uses the shipped defaults
     private static void generation(MinecraftServer server) {
         double skip = CommonConfig.CHUNK_SKIP_CHANCE.get();
@@ -570,6 +591,10 @@ public final class Verify {
             check("T-GEN-4", per >= Integer.parseInt(w[3]) && per <= Integer.parseInt(w[4]), String.format(Locale.ROOT, "%s %.1f ore per chunk over %d chunks", w[0], per, chunks));
             note("DATA " + w[0] + " " + c);
         }
+        // fossils contain a few vanilla ores, which Geolosys never touched. Vanilla itself would place tens of thousands
+        Set<String> fossil = Set.of("minecraft:coal_ore", "minecraft:deepslate_diamond_ore");
+        int stray = VANILLA.entrySet().stream().filter(e -> !fossil.contains(e.getKey())).mapToInt(Map.Entry::getValue).sum();
+        check("T-VAN-1", stray == 0 && VANILLA.values().stream().mapToInt(i -> i).sum() < 1000, "no vanilla ores generate, except in fossils: " + VANILLA);
     }
 
     private static Map<String, Integer> count(MinecraftServer server, String dim, int r, int offset) {
@@ -582,6 +607,7 @@ public final class Verify {
                     if (!section.hasOnlyAir()) section.getStates().count((s, n) -> {
                         String k = id(s.getBlock());
                         if (k.startsWith("geolosys")) c.merge(k, n, Integer::sum);
+                        if (k.startsWith("minecraft:") && (k.endsWith("_ore") || k.endsWith("ancient_debris") || k.startsWith("minecraft:raw_"))) VANILLA.merge(k, n, Integer::sum);
                     });
         return c;
     }
