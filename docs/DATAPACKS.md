@@ -14,7 +14,7 @@ Put files in `data/<namespace>/deposits/`. To replace one of the mod's deposits,
 | `spread` | sparse | Scatter in blocks, at least 1 |
 | `baseRadius` | dike | |
 | `radius`, `depth` | layer, top_layer | `radius` at least 2 for top_layer |
-| `chance` | top_layer | See `deposits/other/peat.json` |
+| `chanceForSample` | top_layer | See `deposits/other/peat.json` |
 | `blockStateMatchers` | all | Rocks this deposit may replace. Default: `defaultReplacementMaterials` in the config |
 
 ## Troubleshooting
