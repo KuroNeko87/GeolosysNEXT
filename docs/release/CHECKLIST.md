@@ -1,4 +1,4 @@
-# Release checklist: 1.21.1 7.3.1
+# Release checklist: 1.21.1 7.3.2
 
 - [x] Clean checkout builds and passes the automated checks
 - [x] Licence, credits and changelog are current
@@ -6,7 +6,10 @@
 - [x] Vanilla texture overrides removed (D-R1-02)
 - [ ] Dedicated server started once with the finished jar
 - [ ] Final jar rebuilt from the tagged commit, checksum recorded
-- [ ] A person followed the guide unaided (T-AUTHOR)
+- [x] A person followed the guide unaided (N2)
+- [x] Two builds give the same jar
+- [x] [Comparison with the original](../audits/PARITY_GATE.md) written
+- [ ] KuroNeko87 accepts the comparison
 - [ ] Wiki copy and example ZIP rebuilt with `scripts/package_docs.py`
 - [ ] KuroNeko87 approves tagging and publication
 

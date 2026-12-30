@@ -6,13 +6,15 @@ F-04,Geolosys,Deposits continue across chunk borders,Level data attachments,done
 F-05,Geolosys,"Samples: right-click, waterlogging, break without support",useWithoutItem,done,-,T-USE-2 T-USE-3
 F-06,Geolosys,Prospector's pick close and chunk scan,Payload to client,done,"Changed on purpose in 7.2.0, D-M3-01 to -05",T-USE-1 T-PICK-1..5 T-NET-1 T-CLIENT-3 T-CLIENT-5
 F-07,Geolosys,Depth display,GUI layer,done,Drawn once per frame instead of once per vanilla overlay,T-CLIENT-4
-F-08,Geolosys,Vanilla ores and ore veins removed or replaced,NeoForge biome modifiers,done,-,untested directly; no vanilla ores seen in counts except fossils (7.1.0 run)
+F-08,Geolosys,Vanilla ores and ore veins removed or replaced,NeoForge biome modifiers,done,"ore_diamond_medium added to the list, it exists since 1.20.2",T-VAN-1
 F-09,Geolosys,Coal and coke burn times,Data map,done,-,T-FUEL-1
-F-10,Geolosys,Peat and rhododendron growth,CommonHooks.canCropGrow,done,-,untested
+F-10,Geolosys,Peat and rhododendron growth,CommonHooks.canCropGrow,done,-,T-GROW-1; the peat top side by reading the code
 F-11,Geolosys,Field Manual (Patchouli),Data component in recipe,done,-,T-REC-1 with Patchouli
-F-12,Geolosys,Immersive Engineering coke recipes,Converted,done,-,untested
-F-13,Geolosys,Tag names in tooltips (F3+H),Same,done,-,untested
-F-14,Geolosys,"giveManual, compat options, enableProPick, manualFontScale",Removed,no effect upstream,Not carried over,-
+F-12,Geolosys,Immersive Engineering coke recipes,Converted,done,-,"files converted, same content; mod not installed"
+F-13,Geolosys,Tag names in tooltips (F3+H),Same,done,-,T-CLIENT-6
+F-14,Geolosys,"giveManual, compat options, enableProPick, manualFontScale",Removed,done,"No effect in the original either, D-M4-03",-
+F-15,Geolosys,Drops of the original ores and samples,Loot tables converted,done,-,T-LOOT-1 to -5; same drops on both versions for all 152 ores and samples (1000 rolls each)
+F-16,Geolosys,Restyled vanilla emerald and diamond textures,Removed,done,D-R1-02,jar contents
 U-01,Upstream 8.0.0,"Block tags ignored_by_propick, plant_placeable, default_deposit_matchers",-,not adopted,Candidate for later,-
 U-02,Upstream 8.0.0,"averageSamplesPerChunk, replacerTag in deposits",-,not adopted,"Ignored when present, BUG-N1-02",untested
 U-03,Upstream 8.0.2,Fix: dike deposits; doubled samples on dense deposits,-,not applicable,Bugs of its own refactor; neither occurs here,T-GEN-1

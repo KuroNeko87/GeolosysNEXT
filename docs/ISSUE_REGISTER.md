@@ -27,3 +27,4 @@ Severity: S1 crash or data loss, S2 wrong gameplay, S3 minor.
 | BUG-M4-01 | S1 | A deposit file that isn't a `{...}` block could stop all datapacks from loading (upstream) | 7.3.0 | T-DATA-3 |
 | BUG-M4-02 | S3 | Messages about faulty deposits didn't name the file (upstream) | 7.3.0 | T-DATA-3 |
 | BUG-M4-03 | S3 | Chances such as 0.1 + 0.2 + 0.7 were rejected; `deepslate` without `minecraft:` was silently ignored (upstream) | 7.3.0 | T-DATA-3 |
+| BUG-R1-01 | S2 | Vanilla deepslate diamonds still generated, about 4 per chunk, because Minecraft added a feature after 1.20.1 | 7.3.2 | T-VAN-1 |

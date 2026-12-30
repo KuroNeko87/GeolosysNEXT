@@ -1,16 +1,16 @@
 # Project status: 1.21.1
 
-Updated 2026-12-30 UTC. This branch: `fork/1.21.1`. Version 7.3.1, NeoForge 21.1.248.
+Updated 2026-12-30 UTC. This branch: `fork/1.21.1`. Version 7.3.2, NeoForge 21.1.248.
 
 | | |
 |---|---|
-| Last verified milestone | [M4](milestones/M4.md): deposits can be changed without programming |
-| Next milestone | [N2](milestones/N2.md): played in a real pack |
-| Automated checks | 45 of 45 pass, see [TEST_MATRIX.md](TEST_MATRIX.md) |
+| Last verified milestone | [N2](milestones/N2.md): played in a real pack |
+| Next milestone | R1: release |
+| Automated checks | 48 of 48 pass, see [TEST_MATRIX.md](TEST_MATRIX.md) |
 | Playable now | 47 deposits, 30 of the ores added by this fork, by-products, copper, iron and gold prospector's picks, samples, Field Manual with Patchouli |
-| Open gates | Hand-played world, dedicated server from the official installer, world upgraded from 1.20.1, Immersive Engineering recipes, a pack maker following the guide unaided (T-AUTHOR) |
+| Open gates | Acceptance and publication by KuroNeko87. Untested: dedicated server from the official installer, world upgraded from 1.20.1, Immersive Engineering |
 | Open issues | See [ISSUE_REGISTER.md](ISSUE_REGISTER.md) |
-| Next action | Install the jar in a copy of the 1.21.1 test pack and follow [milestones/N2.md](milestones/N2.md) |
+| Next action | Accept [the comparison](audits/PARITY_GATE.md), then follow [the release checklist](release/CHECKLIST.md) |
 
 ## Where records live
 
@@ -35,6 +35,6 @@ Each branch describes only its own version. `fork/1.21.1` continues from `fork/1
 | Code, data and datapacks | M1, M2, N1, M3, M4 | - |
 | Tests and tools | M2 to M4 | - |
 | Integrations | M4: only shared tags and mod conditions are tested | Patchouli pages, Immersive Engineering, recipe viewers: N2 |
-| Audit | M2 (deposits, drops), M4 (settings, datapacks) | Report on every row of [parity.csv](parity.csv): R1 |
-| Guide | M4 | Walkthrough by a person: N2 |
+| Audit | M2 (deposits, drops), M4 (settings, datapacks) | Acceptance of the [comparison](audits/PARITY_GATE.md) by KuroNeko87 |
+| Guide | M4 | - |
 | Release candidate, publication | - | R1. Needs approval by KuroNeko87 |
