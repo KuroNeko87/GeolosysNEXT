@@ -36,6 +36,18 @@ minecraft {
             }
         }
 
+        // Starts the real client, checks models and names, takes pictures and quits
+        verifyClient {
+            parent runs.client
+            workingDirectory project.file('build/verify-client')
+            args '--width', '1280', '--height', '720'
+            property 'geolosys.verify.client', project.file('build/verify-pictures').absolutePath
+            mods {
+                geolosys { source sourceSets.main }
+                geolosys_verify { source sourceSets.verify }
+            }
+        }
+
         server {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'

@@ -45,7 +45,7 @@ public class Platform {
 
     @SubscribeEvent
     public static void started(ServerStartedEvent e) {
-        Verify.run(e.getServer());
+        if (System.getProperty("geolosys.verify.client") == null) Verify.run(e.getServer());
     }
 
     static ResourceLocation rl(String s) {

@@ -41,6 +41,12 @@ To change the ores themselves, edit the tables in `scripts/mineral_expansion/gen
 
 `./gradlew build` (Java 17). The jar is written to `build/libs`.
 
+## Testing
+
+`python scripts/verify.py` runs the automated checks. See [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md).
+
+To write or change deposits, see [docs/DATAPACKS.md](docs/DATAPACKS.md).
+
 ## Credits and license
 
 GPL-3.0-only, like the original. Geolosys is by oitsjustjose and contributors; this fork is by KuroNeko87. Vein groupings, relative rarity and depths are adapted from the GregTech mods; no GregTech code or textures are included. Made with some help from Claude AI.
