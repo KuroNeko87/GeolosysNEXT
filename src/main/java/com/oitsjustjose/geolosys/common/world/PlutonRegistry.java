@@ -44,6 +44,10 @@ public class PlutonRegistry {
             totalWt += d.getGenerationWeight();
         }
 
+        if (totalWt <= 0) {
+            return null;
+        }
+
         int rng = level.getRandom().nextInt(totalWt);
         for (AbstractDeposit d : choices) {
             int wt = d.getGenerationWeight();

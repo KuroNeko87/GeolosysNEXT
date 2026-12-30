@@ -130,6 +130,15 @@ public abstract class AbstractDeposit {
     }
 
     /**
+     * Rejects ranges the generators can't roll in, which would otherwise crash world generation.
+     */
+    protected static void validateHeight(int yMin, int yMax, int minHeight) {
+        if (yMax - yMin < minHeight) {
+            throw new RuntimeException("yMax must be at least " + minHeight + " above yMin");
+        }
+    }
+
+    /**
      * Handles full-on generation of this type of pluton. Requires 0 arguments as
      * everything is self-contained in this class
      *

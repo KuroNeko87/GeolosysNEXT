@@ -42,6 +42,10 @@ public class SparseDeposit extends AbstractDeposit {
         this.size = size;
         this.spread = spread;
         validate(matcherToOreWeightPair, sampleWeightPair);
+        validateHeight(yMin, yMax, 1);
+        if (spread < 1) {
+            throw new RuntimeException("spread must be at least 1");
+        }
     }
 
     @Override

@@ -7,6 +7,15 @@ version = "${mod_version}"
 base { archivesName = "Geolosys-Unofficial-${game_version}" }
 
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+// Automated checks, see docs/TEST_MATRIX.md. A separate mod that is never part of the released jar.
+sourceSets {
+    verify {
+        compileClasspath += main.output + main.compileClasspath
+        runtimeClasspath += main.output + main.runtimeClasspath
+    }
+}
+
 minecraft {
     mappings channel: 'official', version: "${game_version}"
     copyIdeResources = true
@@ -15,6 +24,16 @@ minecraft {
             workingDirectory project.file('run')
             property 'forge.logging.console.level', 'debug'
             mods { geolosys { source sourceSets.main } }
+        }
+
+        gameTestServer {
+            workingDirectory project.file('build/verify-run')
+            jvmArg '-Xmx3500m'
+            property 'geolosys.verify.report', project.file('build/verify-report.txt').absolutePath
+            mods {
+                geolosys { source sourceSets.main }
+                geolosys_verify { source sourceSets.verify }
+            }
         }
 
         server {

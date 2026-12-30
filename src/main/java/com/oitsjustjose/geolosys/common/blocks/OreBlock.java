@@ -17,6 +17,6 @@ public class OreBlock extends Block {
 
     @Override
     public int getExpDrop(BlockState state, LevelReader level, RandomSource randomSource, BlockPos pos, int fortuneLevel, int silkTouchLevel) {
-        return this.xp;
+        return silkTouchLevel == 0 ? this.xp : 0;
     }
 }

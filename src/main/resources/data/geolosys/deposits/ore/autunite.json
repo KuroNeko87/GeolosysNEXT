@@ -18,7 +18,7 @@
           "chance": 0.85
         },
         {
-          "block": "minecraft:deepslate_granite",
+          "block": "minecraft:granite",
           "chance": 0.15
         }
       ]

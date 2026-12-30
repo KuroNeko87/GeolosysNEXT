@@ -1,0 +1,85 @@
+geolosys:bastnasite_ore geolosys:cerium_cluster=1000
+geolosys:bastnasite_ore_sample geolosys:cerium_cluster=1000
+geolosys:chalcopyrite_ore geolosys:copper_cluster=1000 geolosys:iron_cluster=250 geolosys:cobalt_cluster=100
+geolosys:chalcopyrite_ore_sample geolosys:copper_cluster=1000
+geolosys:chromite_ore geolosys:chromium_cluster=1000 geolosys:iron_cluster=250 geolosys:magnesium_cluster=100
+geolosys:chromite_ore_sample geolosys:chromium_cluster=1000
+geolosys:cobaltite_ore geolosys:cobalt_cluster=1000
+geolosys:cobaltite_ore_sample geolosys:cobalt_cluster=1000
+geolosys:deepslate_bastnasite_ore geolosys:cerium_cluster=1000
+geolosys:deepslate_chalcopyrite_ore geolosys:copper_cluster=1000 geolosys:iron_cluster=250 geolosys:cobalt_cluster=100
+geolosys:deepslate_chromite_ore geolosys:chromium_cluster=1000 geolosys:iron_cluster=250 geolosys:magnesium_cluster=100
+geolosys:deepslate_cobaltite_ore geolosys:cobalt_cluster=1000
+geolosys:deepslate_garnierite_ore geolosys:nickel_cluster=1000
+geolosys:deepslate_ilmenite_ore geolosys:titanium_cluster=1000 geolosys:iron_cluster=250
+geolosys:deepslate_iridium_ore geolosys:iridium_cluster=1000 geolosys:platinum_cluster=250 geolosys:osmium_cluster=100
+geolosys:deepslate_lepidolite_ore geolosys:lithium_cluster=1000
+geolosys:deepslate_magnesite_ore geolosys:magnesium_cluster=1000
+geolosys:deepslate_magnetite_ore geolosys:iron_cluster=1000 geolosys:gold_cluster=250
+geolosys:deepslate_molybdenite_ore geolosys:molybdenum_cluster=1000
+geolosys:deepslate_monazite_ore geolosys:thorium_cluster=1000 geolosys:cerium_cluster=250
+geolosys:deepslate_nickel_ore geolosys:nickel_cluster=1000 geolosys:cobalt_cluster=250 geolosys:platinum_cluster=100 geolosys:iron_cluster=100
+geolosys:deepslate_pentlandite_ore geolosys:nickel_cluster=1000 geolosys:iron_cluster=250 geolosys:sulfur=100 geolosys:cobalt_cluster=100
+geolosys:deepslate_pyrolusite_ore geolosys:manganese_cluster=1000
+geolosys:deepslate_ruby_ore geolosys:ruby=1000 geolosys:chromium_cluster=250
+geolosys:deepslate_sapphire_ore geolosys:sapphire=1000 geolosys:aluminum_cluster=250
+geolosys:deepslate_scheelite_ore geolosys:tungsten_cluster=1000 geolosys:manganese_cluster=250 geolosys:molybdenum_cluster=100
+geolosys:deepslate_spodumene_ore geolosys:lithium_cluster=1000 geolosys:aluminum_cluster=250
+geolosys:deepslate_stibnite_ore geolosys:antimony_cluster=1000
+geolosys:deepslate_tantalite_ore geolosys:tantalum_cluster=1000 geolosys:manganese_cluster=250
+geolosys:deepslate_tetrahedrite_ore geolosys:copper_cluster=1000 geolosys:antimony_cluster=250 geolosys:zinc_cluster=100
+geolosys:deepslate_uraninite_ore geolosys:uranium_cluster=1000 geolosys:thorium_cluster=250
+geolosys:deepslate_vanadium_magnetite_ore geolosys:vanadium_cluster=1000 geolosys:iron_cluster=250
+geolosys:deepslate_wulfenite_ore geolosys:lead_cluster=1000 geolosys:molybdenum_cluster=250
+geolosys:end_olivine_ore geolosys:olivine=1000 geolosys:magnesium_cluster=250 geolosys:chromium_cluster=100
+geolosys:end_sheldonite_ore geolosys:platinum_cluster=1000 geolosys:palladium_cluster=250 geolosys:nickel_cluster=100 geolosys:iridium_cluster=100
+geolosys:end_sodalite_ore geolosys:sodalite=1000 minecraft:lapis_lazuli=250 geolosys:aluminum_cluster=100
+geolosys:end_tungstate_ore geolosys:tungsten_cluster=1000 geolosys:manganese_cluster=250 geolosys:silver_cluster=100 geolosys:lithium_cluster=100
+geolosys:garnierite_ore geolosys:nickel_cluster=1000
+geolosys:garnierite_ore_sample geolosys:nickel_cluster=1000
+geolosys:ilmenite_ore geolosys:titanium_cluster=1000 geolosys:iron_cluster=250
+geolosys:ilmenite_ore_sample geolosys:titanium_cluster=1000
+geolosys:iridium_ore geolosys:iridium_cluster=1000 geolosys:platinum_cluster=250 geolosys:osmium_cluster=100
+geolosys:iridium_ore_sample geolosys:iridium_cluster=1000
+geolosys:lepidolite_ore geolosys:lithium_cluster=1000
+geolosys:lepidolite_ore_sample geolosys:lithium_cluster=1000
+geolosys:magnesite_ore geolosys:magnesium_cluster=1000
+geolosys:magnesite_ore_sample geolosys:magnesium_cluster=1000
+geolosys:magnetite_ore geolosys:iron_cluster=1000 geolosys:gold_cluster=250
+geolosys:magnetite_ore_sample geolosys:iron_cluster=1000
+geolosys:molybdenite_ore geolosys:molybdenum_cluster=1000
+geolosys:molybdenite_ore_sample geolosys:molybdenum_cluster=1000
+geolosys:monazite_ore geolosys:thorium_cluster=1000 geolosys:cerium_cluster=250
+geolosys:monazite_ore_sample geolosys:thorium_cluster=1000
+geolosys:nether_pyrite_ore geolosys:iron_cluster=1000 geolosys:sulfur=250
+geolosys:nickel_ore geolosys:nickel_cluster=1000 geolosys:cobalt_cluster=250 geolosys:platinum_cluster=100 geolosys:iron_cluster=100
+geolosys:nickel_ore_sample geolosys:nickel_cluster=1000
+geolosys:olivine_ore_sample geolosys:olivine=1000
+geolosys:pentlandite_ore geolosys:nickel_cluster=1000 geolosys:iron_cluster=250 geolosys:sulfur=100 geolosys:cobalt_cluster=100
+geolosys:pentlandite_ore_sample geolosys:nickel_cluster=1000
+geolosys:pyrite_ore_sample geolosys:iron_cluster=1000
+geolosys:pyrolusite_ore geolosys:manganese_cluster=1000
+geolosys:pyrolusite_ore_sample geolosys:manganese_cluster=1000
+geolosys:ruby_ore geolosys:ruby=1000 geolosys:chromium_cluster=250
+geolosys:ruby_ore_sample geolosys:ruby=1000
+geolosys:sapphire_ore geolosys:sapphire=1000 geolosys:aluminum_cluster=250
+geolosys:sapphire_ore_sample geolosys:sapphire=1000
+geolosys:scheelite_ore geolosys:tungsten_cluster=1000 geolosys:manganese_cluster=250 geolosys:molybdenum_cluster=100
+geolosys:scheelite_ore_sample geolosys:tungsten_cluster=1000
+geolosys:sheldonite_ore_sample geolosys:platinum_cluster=1000
+geolosys:sodalite_ore_sample geolosys:sodalite=1000
+geolosys:spodumene_ore geolosys:lithium_cluster=1000 geolosys:aluminum_cluster=250
+geolosys:spodumene_ore_sample geolosys:lithium_cluster=1000
+geolosys:stibnite_ore geolosys:antimony_cluster=1000
+geolosys:stibnite_ore_sample geolosys:antimony_cluster=1000
+geolosys:tantalite_ore geolosys:tantalum_cluster=1000 geolosys:manganese_cluster=250
+geolosys:tantalite_ore_sample geolosys:tantalum_cluster=1000
+geolosys:tetrahedrite_ore geolosys:copper_cluster=1000 geolosys:antimony_cluster=250 geolosys:zinc_cluster=100
+geolosys:tetrahedrite_ore_sample geolosys:copper_cluster=1000
+geolosys:tungstate_ore_sample geolosys:tungsten_cluster=1000
+geolosys:uraninite_ore geolosys:uranium_cluster=1000 geolosys:thorium_cluster=250
+geolosys:uraninite_ore_sample geolosys:uranium_cluster=1000
+geolosys:vanadium_magnetite_ore geolosys:vanadium_cluster=1000 geolosys:iron_cluster=250
+geolosys:vanadium_magnetite_ore_sample geolosys:vanadium_cluster=1000
+geolosys:wulfenite_ore geolosys:lead_cluster=1000 geolosys:molybdenum_cluster=250
+geolosys:wulfenite_ore_sample geolosys:lead_cluster=1000

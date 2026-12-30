@@ -40,6 +40,7 @@ public class DenseDeposit extends AbstractDeposit {
         this.yMax = yMax;
         this.size = size;
         validate(matcherToOreWeightPair, sampleWeightPair);
+        validateHeight(yMin, yMax, 1);
     }
 
     @Override

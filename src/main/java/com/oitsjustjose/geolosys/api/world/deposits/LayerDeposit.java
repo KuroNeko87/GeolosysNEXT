@@ -41,6 +41,7 @@ public class LayerDeposit extends AbstractDeposit {
         this.radius = radius;
         this.depth = depth;
         validate(matcherToOreWeightPair, sampleWeightPair);
+        validateHeight(0, Math.abs(yMax - yMin), 1); // reversed ranges are tolerated here
     }
 
     @Override

@@ -38,6 +38,9 @@ public class TopLayerDeposit extends AbstractDeposit {
         this.depth = depth;
         this.sampleChance = sampleChance;
         validate(matcherToOreWeightPair, sampleWeightPair);
+        if (radius < 2) {
+            throw new RuntimeException("radius must be at least 2");
+        }
     }
 
 

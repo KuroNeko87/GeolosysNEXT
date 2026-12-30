@@ -1,5 +1,14 @@
 # Geolosys Unofficial Changelog (1.20.1)
 
+## 7.1.1
+
+### Fixed:
+
+- Deepslate autunite deposits placed pockets of air, because they referenced a block that doesn't exist
+- Geolosys ores dropped experience when mined with Silk Touch
+- A datapack deposit with an invalid height range, spread or radius crashed world generation. It is now skipped with an error in the log
+- Unknown blocks in a datapack deposit were treated as air. They are now ignored with a warning in the log
+
 ## 7.1.0
 
 First release of the unofficial fork, based on Geolosys 7.0.14 plus the later deposit base class commit.

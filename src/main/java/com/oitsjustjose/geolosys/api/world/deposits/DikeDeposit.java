@@ -39,6 +39,7 @@ public class DikeDeposit extends AbstractDeposit {
         this.yMax = yMax;
         this.baseRadius = baseRadius;
         validate(matcherToOreWeightPair, sampleWeightPair);
+        validateHeight(0, Math.abs(yMax - yMin), 4); // reversed ranges are tolerated here
     }
 
     @Override
