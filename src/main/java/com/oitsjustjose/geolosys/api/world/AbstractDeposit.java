@@ -90,6 +90,10 @@ public abstract class AbstractDeposit {
         return this.generationWeight;
     }
 
+    public TagKey<Biome> getBiomeTag() {
+        return this.biomeKey;
+    }
+
     public boolean canPlaceInBiome(Holder<Biome> b) {
         return b.is(this.biomeKey);
     }
@@ -101,7 +105,7 @@ public abstract class AbstractDeposit {
     protected void validate(HashMap<String, HashMap<BlockState, Float>> oreBlocks, HashMap<BlockState, Float> sampleBlocks) {
         // Verify that blocks.default exists.
         if (!oreBlocks.containsKey("default")) {
-            throw new RuntimeException("Pluton blocks should always have a default key");
+            throw new RuntimeException("\"blocks\" needs a \"default\" list");
         }
 
         var cumulOreWtMap = new HashMap<String, Float>();
@@ -115,7 +119,7 @@ public abstract class AbstractDeposit {
             }
 
             if (!DepositUtils.nearlyEquals(cumulOreWtMap.get(i.getKey()), 1.0F)) {
-                throw new RuntimeException("Sum of weights for pluton blocks should equal 1.0");
+                throw new RuntimeException("the chances in \"blocks\" / \"" + i.getKey() + "\" must add up to 1, but add up to " + cumulOreWtMap.get(i.getKey()));
             }
         }
 
@@ -125,7 +129,7 @@ public abstract class AbstractDeposit {
         }
 
         if (sumWtSamples != 0.0F /* (allow empty samples) */ && !DepositUtils.nearlyEquals(sumWtSamples, 1.0F)) {
-            throw new RuntimeException("Sum of weights for pluton samples should equal 1.0");
+            throw new RuntimeException("the chances in \"samples\" must add up to 1, but add up to " + sumWtSamples);
         }
     }
 
@@ -134,7 +138,7 @@ public abstract class AbstractDeposit {
      */
     protected static void validateHeight(int yMin, int yMax, int minHeight) {
         if (yMax - yMin < minHeight) {
-            throw new RuntimeException("yMax must be at least " + minHeight + " above yMin");
+            throw new RuntimeException("\"yMax\" (" + yMax + ") must be at least " + minHeight + " above \"yMin\" (" + yMin + ")");
         }
     }
 

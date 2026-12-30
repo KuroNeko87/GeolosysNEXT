@@ -13,8 +13,6 @@ import com.oitsjustjose.geolosys.common.utils.Utils;
 import com.oitsjustjose.geolosys.common.world.SampleUtils;
 import com.oitsjustjose.geolosys.common.world.feature.FeatureUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
@@ -170,33 +168,39 @@ public class SparseDeposit extends AbstractDeposit {
         }
     }
 
+    /** @return the deposit, or null with an error in the log if something is wrong with it */
     public static SparseDeposit deserialize(JsonObject json) {
         if (json == null) {
             return null;
         }
 
         try {
-            // Plutons 101 -- basics and intro to getting one gen'd
-            HashMap<String, HashMap<BlockState, Float>> oreBlocks = SerializerUtils.buildMultiBlockMatcherMap(json.get("blocks").getAsJsonObject());
-            HashMap<BlockState, Float> sampleBlocks = SerializerUtils.buildMultiBlockMap(json, "samples");
-            int yMin = json.get("yMin").getAsInt();
-            int yMax = json.get("yMax").getAsInt();
-            int spread = json.get("spread").getAsInt();
-            int size = json.get("size").getAsInt();
-            int genWt = json.get("generationWeight").getAsInt();
-            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, new ResourceLocation(json.get("biomeTag").getAsString().replace("#", "")));
-
-            // Block State Matchers
-            HashSet<BlockState> blockStateMatchers = DepositUtils.getDefaultMatchers();
-            if (json.has("blockStateMatchers")) {
-                blockStateMatchers = SerializerUtils.toBlockStateList(json.get("blockStateMatchers").getAsJsonArray());
-            }
-
-            return new SparseDeposit(oreBlocks, sampleBlocks, yMin, yMax, size, spread, genWt, biomeTag, blockStateMatchers);
+            return parse(json);
         } catch (Exception e) {
             Geolosys.getInstance().LOGGER.error("Failed to parse: {}", e.getMessage());
             return null;
         }
+    }
+
+    /** @throws RuntimeException saying what is wrong with the deposit */
+    public static SparseDeposit parse(JsonObject json) {
+        // Plutons 101 -- basics and intro to getting one gen'd
+        HashMap<String, HashMap<BlockState, Float>> oreBlocks = SerializerUtils.buildMultiBlockMatcherMap(SerializerUtils.requireObject(json, "blocks"));
+        HashMap<BlockState, Float> sampleBlocks = SerializerUtils.buildMultiBlockMap(json, "samples");
+        int yMin = SerializerUtils.requireInt(json, "yMin");
+        int yMax = SerializerUtils.requireInt(json, "yMax");
+        int spread = SerializerUtils.requireInt(json, "spread");
+        int size = SerializerUtils.requireInt(json, "size");
+        int genWt = SerializerUtils.requireWeight(json);
+        TagKey<Biome> biomeTag = SerializerUtils.requireBiomeTag(json);
+
+        // Block State Matchers
+        HashSet<BlockState> blockStateMatchers = DepositUtils.getDefaultMatchers();
+        if (json.has("blockStateMatchers")) {
+            blockStateMatchers = SerializerUtils.require(json, "blockStateMatchers", "a list of block ids", e -> SerializerUtils.toBlockStateList(e.getAsJsonArray()));
+        }
+
+        return new SparseDeposit(oreBlocks, sampleBlocks, yMin, yMax, size, spread, genWt, biomeTag, blockStateMatchers);
     }
 
     public JsonElement serialize() {

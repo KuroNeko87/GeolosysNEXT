@@ -37,7 +37,7 @@ public class DepositUtils {
             rng -= wt;
         }
 
-        Geolosys.getInstance().LOGGER.error("Could not reach decision on block to place at Utils#pick");
+        // the chances add up to 1 except for rounding, so this is the rounding error
         return null;
     }
 
@@ -75,10 +75,9 @@ public class DepositUtils {
     }
 
     /**
-     * Returns true if a and b are within epsilon of each other, where epsilon is the minimum
-     * representable value by a 32-bit floating point number.
+     * Returns true if a and b differ by no more than a rounding error, such as in 0.1 + 0.2 + 0.7.
      */
     public static boolean nearlyEquals(float a, float b) {
-        return Math.abs(a - b) <= Float.MIN_VALUE;
+        return Math.abs(a - b) <= 0.0001F;
     }
 }

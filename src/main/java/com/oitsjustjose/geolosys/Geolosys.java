@@ -26,6 +26,7 @@ import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.common.util.LazyOptional;
 import net.minecraftforge.event.AddReloadListenerEvent;
 import net.minecraftforge.event.AttachCapabilitiesEvent;
+import net.minecraftforge.event.TagsUpdatedEvent;
 import net.minecraftforge.event.furnace.FurnaceFuelBurnTimeEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.DistExecutor;
@@ -73,7 +74,14 @@ public class Geolosys {
 
     @SubscribeEvent
     public void onSlashReload(AddReloadListenerEvent evt) {
-        evt.addListener(new WorldGenDataLoader());
+        evt.addListener(new WorldGenDataLoader(evt.getConditionContext()));
+    }
+
+    @SubscribeEvent
+    public void onTagsUpdated(TagsUpdatedEvent evt) {
+        if (evt.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
+            WorldGenDataLoader.warnAboutEmptyBiomeTags(evt.getRegistryAccess());
+        }
     }
 
     @SubscribeEvent

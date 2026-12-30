@@ -4,50 +4,19 @@ An unofficial fork of [Geolosys](https://github.com/oitsjustjose/Geolosys) by oi
 
 It uses the same mod id (`geolosys`), so it replaces the original jar; don't install both. Existing worlds and datapacks keep working, and new deposits appear in newly generated chunks.
 
-## Added ores
+**Minecraft 1.21.1 is on the branch [`fork/1.21.1`](https://github.com/KuroNeko87/GeolosysNEXT/tree/fork/1.21.1).**
 
-| Deposit | Ores | Where | Y |
-|---|---|---|---|
-| Chalcopyrite | Chalcopyrite | Anywhere in the overworld | -54 to 56 |
-| Magnetite | Magnetite, Vanadium Magnetite | Anywhere in the overworld | -4 to 56 |
-| Manganese | Pyrolusite, Tantalite | Anywhere in the overworld | -24 to -4 |
-| Titanium | Ilmenite, Chromite | Anywhere in the overworld | -44 to 16 |
-| Magnesite | Magnesite | Anywhere in the overworld | -44 to 16 |
-| Rare Earth | Bastnäsite, Monazite | Anywhere in the overworld | -24 to 16 |
-| Lithium | Spodumene, Lepidolite | Anywhere in the overworld | 36 to 56 |
-| Iridium | Iridium | Anywhere in the overworld | -62 to -46 |
-| Tetrahedrite | Tetrahedrite, Stibnite | Under mountains, hills, jungles and swamps | 0 to 76 |
-| Nickel | Garnierite, Nickel, Cobaltite, Pentlandite | Under mountains, hills and dark forests | -44 to 16 |
-| Scheelite | Scheelite | Under mountains | -24 to 36 |
-| Molybdenum | Wulfenite, Molybdenite | Under dry biomes | -24 to 36 |
-| Uraninite | Uraninite | Under cold biomes | -24 to -4 |
-| Ruby | Ruby | Under deserts, savannas and badlands | -64 to 0 |
-| Sapphire | Sapphire | Under oceans, beaches and mangrove swamps | -64 to 0 |
-| Pyrite | Pyrite | In the Nether | 10 to 64 |
-| Tungstate | Tungstate | In the End | 16 to 56 |
-| Sheldonite | Sheldonite | In the End | 16 to 56 |
-| Olivine | Olivine | In the End | 16 to 56 |
-| Sodalite | Sodalite | In the End | 16 to 56 |
+## What it does
 
-Chromium, iridium, molybdenum, tantalum, titanium, tungsten and vanadium clusters need a blast furnace.
+- **Ores in big deposits** instead of small veins everywhere: 47 deposits in the Overworld, Nether and End. See [all ores](docs/wiki/Ores.md)
+- **Samples on the ground** tell you which ore is below
+- **Copper, iron and gold prospector's picks** tell you where to dig. See [Prospecting](docs/wiki/Prospecting.md)
+- **30 added ores** from titanium to iridium, with ingots, nuggets, gems and by-products
+- **Deposits are datapack files**: change, add or turn them off without programming. See [Datapacks](docs/wiki/Datapacks.md) and the [example](examples/geolosys-example)
 
-## Prospecting
+## Guide
 
-Samples on the surface tell you which ore is below. Prospector's picks tell you where.
-
-| Pick | Uses | Names ores within | Senses ore in |
-|---|---|---|---|
-| Copper | 190 | 8 blocks, 5x5 area | Its chunk |
-| Iron | 250 | 12 blocks, 5x5 area | Its chunk |
-| Gold | 32 | 12 blocks, 9x9 area | 3x3 chunks, with the direction |
-
-Everything here can be changed in `config/geolosys-common.toml`.
-
-## Changing the generation
-
-Every deposit is a JSON file in `data/geolosys/deposits/ore/`, which a datapack can override. How often deposits appear is `chunkSkipChance` in `config/geolosys-common.toml`.
-
-To change the ores themselves, edit the tables in `scripts/mineral_expansion/generate.py` and run it again.
+Start with [Getting started](docs/wiki/Getting-Started.md), or see the [whole guide](docs/wiki/Home.md). Settings are in [Configuration](docs/wiki/Configuration.md).
 
 ## Building
 
@@ -57,7 +26,7 @@ To change the ores themselves, edit the tables in `scripts/mineral_expansion/gen
 
 `python scripts/verify.py` runs the automated checks. See [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md).
 
-To write or change deposits, see [docs/DATAPACKS.md](docs/DATAPACKS.md).
+The added ores are generated: edit the tables in `scripts/mineral_expansion/generate.py` and run it again. `python scripts/package_docs.py` builds the example datapack and a copy of the guide for the GitHub wiki.
 
 ## Credits and license
 

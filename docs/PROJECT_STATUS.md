@@ -20,7 +20,7 @@ Updated 2026-12-30 UTC. This branch: `fork/1.20.1`. Version 7.2.0, Forge 47.1.10
 | Scope and order | [ROADMAP.md](ROADMAP.md) |
 | Decisions, issues, tests | [DECISION_LOG.md](DECISION_LOG.md), [ISSUE_REGISTER.md](ISSUE_REGISTER.md), [TEST_MATRIX.md](TEST_MATRIX.md) |
 | Inventories | [parity.csv](parity.csv), [config-map.csv](config-map.csv), [dependencies.csv](dependencies.csv), [compat-matrix.csv](compat-matrix.csv) |
-| How it works, datapacks | [ARCHITECTURE.md](ARCHITECTURE.md), [DATAPACKS.md](DATAPACKS.md) |
+| How it works, datapacks | [ARCHITECTURE.md](ARCHITECTURE.md), [wiki/Datapacks.md](wiki/Datapacks.md) |
 | Licensing, release | [LICENSE_AUDIT.md](LICENSE_AUDIT.md), [release/CHECKLIST.md](release/CHECKLIST.md) |
 
 Each branch describes only its own version. `fork/1.21.1` continues from `fork/1.20.1`, so decisions and issues up to N0 are shared history.

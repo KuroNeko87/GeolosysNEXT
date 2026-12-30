@@ -42,6 +42,7 @@ import java.util.stream.Collectors;
 @Mod.EventBusSubscriber(modid = "geolosys_verify")
 public class Platform {
     static final String COMMON = "forge", RECIPES = "recipes";
+    static final int PACK_FORMAT = 15;
     static final List<String> MESSAGES = new ArrayList<>();
 
     @SubscribeEvent

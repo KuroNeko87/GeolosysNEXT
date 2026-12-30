@@ -1,11 +1,13 @@
 modLoader="javafml" #mandatory
 loaderVersion="[47,)" #mandatory
 license="GPL-3.0-only"
+issueTrackerURL="https://github.com/KuroNeko87/GeolosysNEXT/issues"
 
 [[mods]]
 modId="geolosys"
 version="${file.jarVersion}"
 displayName="Geolosys Unofficial"
+displayURL="https://github.com/KuroNeko87/GeolosysNEXT"
 credits="Original Geolosys by oitsjustjose and its contributors. Vein groupings, rarity and depths adapted from the GregTech mods."
 authors="KuroNeko87 (fork), oitsjustjose (original)"
 description='''
