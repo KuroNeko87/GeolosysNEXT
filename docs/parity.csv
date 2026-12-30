@@ -1,0 +1,50 @@
+id,source,behaviour,1.21.1 equivalent,state,deviation,tests
+F-01,Geolosys 7.0.14,27 upstream deposits,Same files,done,"Some gain biomes, see PORTING.md",T-DEP-1 T-GEN-1
+F-02,Fork 7.1.0,20 added deposits,Same files,done,"Some gain biomes, see PORTING.md",T-DEP-1 T-GEN-1
+F-03,Geolosys,"Five deposit types: dense, sparse, dike, layer, top_layer",Same code,done,Invalid ranges rejected,T-GEN-1 T-BAD-1
+F-04,Geolosys,Deposits continue across chunk borders,Level data attachments,done,-,T-SAVE-1
+F-05,Geolosys,"Samples: right-click, waterlogging, break without support",useWithoutItem,done,-,T-USE-2 T-USE-3
+F-06,Geolosys,Prospector's pick close and chunk scan,Payload to client,done,-,T-USE-1 T-NET-1 T-CLIENT-3
+F-07,Geolosys,Depth display,GUI layer,done,Drawn once per frame instead of once per vanilla overlay,T-CLIENT-4
+F-08,Geolosys,Vanilla ores and ore veins removed or replaced,NeoForge biome modifiers,done,-,untested directly; no vanilla ores seen in counts except fossils (7.1.0 run)
+F-09,Geolosys,Coal and coke burn times,Data map,done,-,T-FUEL-1
+F-10,Geolosys,Peat and rhododendron growth,CommonHooks.canCropGrow,done,-,untested
+F-11,Geolosys,Field Manual (Patchouli),Data component in recipe,done,-,T-REC-1 with Patchouli
+F-12,Geolosys,Immersive Engineering coke recipes,Converted,done,-,untested
+F-13,Geolosys,Tag names in tooltips (F3+H),Same,done,-,untested
+F-14,Geolosys,"giveManual, compat options, enableProPick, manualFontScale",Removed,no effect upstream,Not carried over,-
+U-01,Upstream 8.0.0,"Block tags ignored_by_propick, plant_placeable, default_deposit_matchers",-,not adopted,Candidate for later,-
+U-02,Upstream 8.0.0,"averageSamplesPerChunk, replacerTag in deposits",-,not adopted,"Ignored when present, BUG-N1-02",untested
+U-03,Upstream 8.0.2,Fix: dike deposits; doubled samples on dense deposits,-,not applicable,Bugs of its own refactor; neither occurs here,T-GEN-1
+U-04,Upstream 8.0.3,Fix: plains tag,geolosys:is_plains,done,"Own solution, D-N0-03",biome comparison
+U-05,Upstream 8.0.1,"New Nether ore textures, creative tab order",-,not adopted,Not reviewed in detail,-
+ORE-tetrahedrite,GregTech 4 ore,overworld; iron pickaxe; drops geolosys:copper_cluster; by-products geolosys:antimony_cluster geolosys:zinc_cluster,deposit tetrahedrite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-nickel,GregTech 4 ore,overworld; iron pickaxe; drops geolosys:nickel_cluster; by-products geolosys:cobalt_cluster geolosys:platinum_cluster geolosys:iron_cluster,deposit nickel,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-iridium,GregTech 4 ore,overworld; diamond pickaxe; drops geolosys:iridium_cluster; by-products geolosys:platinum_cluster geolosys:osmium_cluster,deposit iridium,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-ruby,GregTech 4 ore,overworld; iron pickaxe; drops geolosys:ruby; by-products geolosys:chromium_cluster,deposit ruby,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-sapphire,GregTech 4 ore,overworld; iron pickaxe; drops geolosys:sapphire; by-products geolosys:aluminum_cluster,deposit sapphire,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-chalcopyrite,GregTech material,overworld; stone pickaxe; drops geolosys:copper_cluster; by-products geolosys:iron_cluster geolosys:cobalt_cluster,deposit chalcopyrite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-magnetite,GregTech material,overworld; stone pickaxe; drops geolosys:iron_cluster; by-products geolosys:gold_cluster,deposit magnetite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-vanadium_magnetite,GregTech material,overworld; iron pickaxe; drops geolosys:vanadium_cluster; by-products geolosys:iron_cluster,deposit magnetite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-ilmenite,GregTech material,overworld; iron pickaxe; drops geolosys:titanium_cluster; by-products geolosys:iron_cluster,deposit titanium,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-chromite,GregTech material,overworld; iron pickaxe; drops geolosys:chromium_cluster; by-products geolosys:iron_cluster geolosys:magnesium_cluster,deposit titanium,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-scheelite,GregTech material,overworld; iron pickaxe; drops geolosys:tungsten_cluster; by-products geolosys:manganese_cluster geolosys:molybdenum_cluster,deposit scheelite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-pentlandite,GregTech material,overworld; iron pickaxe; drops geolosys:nickel_cluster; by-products geolosys:iron_cluster geolosys:sulfur geolosys:cobalt_cluster,deposit nickel,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-garnierite,GregTech material,overworld; iron pickaxe; drops geolosys:nickel_cluster,deposit nickel,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-cobaltite,GregTech material,overworld; iron pickaxe; drops geolosys:cobalt_cluster,deposit nickel,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-pyrolusite,GregTech material,overworld; stone pickaxe; drops geolosys:manganese_cluster,deposit manganese,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-tantalite,GregTech material,overworld; iron pickaxe; drops geolosys:tantalum_cluster; by-products geolosys:manganese_cluster,deposit manganese,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-uraninite,GregTech material,overworld; iron pickaxe; drops geolosys:uranium_cluster; by-products geolosys:thorium_cluster,deposit uraninite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-stibnite,GregTech material,overworld; iron pickaxe; drops geolosys:antimony_cluster,deposit tetrahedrite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-wulfenite,GregTech material,overworld; iron pickaxe; drops geolosys:lead_cluster; by-products geolosys:molybdenum_cluster,deposit molybdenum,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-molybdenite,GregTech material,overworld; iron pickaxe; drops geolosys:molybdenum_cluster,deposit molybdenum,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-bastnasite,GregTech material,overworld; iron pickaxe; drops geolosys:cerium_cluster,deposit rare_earth,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-monazite,GregTech material,overworld; iron pickaxe; drops geolosys:thorium_cluster; by-products geolosys:cerium_cluster,deposit rare_earth,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-spodumene,GregTech material,overworld; iron pickaxe; drops geolosys:lithium_cluster; by-products geolosys:aluminum_cluster,deposit lithium,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-lepidolite,GregTech material,overworld; stone pickaxe; drops geolosys:lithium_cluster,deposit lithium,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-magnesite,GregTech material,overworld; stone pickaxe; drops geolosys:magnesium_cluster,deposit magnesite,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-pyrite,GregTech 4 ore,nether; stone pickaxe; drops geolosys:iron_cluster; by-products geolosys:sulfur,deposit pyrite_nether,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-tungstate,GregTech 4 ore,end; iron pickaxe; drops geolosys:tungsten_cluster; by-products geolosys:manganese_cluster geolosys:silver_cluster geolosys:lithium_cluster,deposit tungstate_end,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-sheldonite,GregTech 4 ore,end; diamond pickaxe; drops geolosys:platinum_cluster; by-products geolosys:palladium_cluster geolosys:nickel_cluster geolosys:iridium_cluster,deposit sheldonite_end,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-olivine,GregTech 4 ore,end; diamond pickaxe; drops geolosys:olivine; by-products geolosys:magnesium_cluster geolosys:chromium_cluster,deposit olivine_end,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2
+ORE-sodalite,GregTech 4 ore,end; iron pickaxe; drops geolosys:sodalite; by-products minecraft:lapis_lazuli geolosys:aluminum_cluster,deposit sodalite_end,done,Not a GregTech recipe chain,T-LOOT-6 T-GEN-2

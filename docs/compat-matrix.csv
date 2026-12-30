@@ -1,0 +1,8 @@
+mod,integration,state,evidence
+Patchouli,Field Manual and its recipe,"recipe tested, pages not opened",T-REC-1
+Immersive Engineering,"Coke oven, crusher, blast furnace fuel",untested,Format compared with its 1.21.1 source
+Any mod using common tags,"Ores, raw materials, ingots, nuggets, gems, sulfur","tags tested, no other mod installed",T-TAG-1
+Mekanism,"Osmium cluster tag, no smelting recipe here",untested,-
+Reactor mods,Autunite in ores/yellorium,tag tested,T-TAG-1
+Original Geolosys,Same mod id,incompatible by design,D-M1-02
+JEI and other recipe viewers,No plugin needed,untested,-

@@ -1,0 +1,50 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 36,
+    "yMin": -44,
+    "yMax": 16,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 4,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:ilmenite_ore",
+          "chance": 0.5625
+        },
+        {
+          "block": "geolosys:chromite_ore",
+          "chance": 0.3125
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_ilmenite_ore",
+          "chance": 0.5625
+        },
+        {
+          "block": "geolosys:deepslate_chromite_ore",
+          "chance": 0.3125
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:ilmenite_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:chromite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

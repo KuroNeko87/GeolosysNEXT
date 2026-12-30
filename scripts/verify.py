@@ -73,7 +73,7 @@ def main():
     java = subprocess.run([str(Path(os.environ["JAVA_HOME"]) / "bin/java") if "JAVA_HOME" in os.environ else "java", "-version"], capture_output=True, text=True).stderr.splitlines()
     lines = [f"# Verification {out.name}", "", f"**{'FAILED' if failed else 'PASSED'}**: {sum(r[1] == 'PASS' for r in rows)} of {len(rows)} checks", "",
              f"- Source: `{sha}`{' with uncommitted changes' if dirty else ', clean'}", f"- Branch: {git('branch', '--show-current') or 'detached'}",
-             f"- Versions: {', '.join(f'{k} {v}' for k, v in props.items() if 'version' in k)}", f"- System: {platform.system()} {platform.machine()}, {java[0] if java else 'unknown Java'}",
+             f"- Versions: {', '.join(f'{k} {v}' for k, v in props.items() if 'version' in k)}", f"- System: {platform.system()} {platform.machine()}, {next((x for x in java if 'version' in x), 'unknown Java')}",
              *[f"- Artifact: {j.name}, SHA-256 `{hashlib.sha256(j.read_bytes()).hexdigest()}`" for j in jars],
              f"- Command: `python scripts/verify.py {' '.join(suites)}`", "", "| Suite | Test | Result | Detail |", "|---|---|---|---|"]
     lines += [f"| {s} | {i} | {r} | {d.replace('|', '/')} |" for s, r, i, d in rows]

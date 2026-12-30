@@ -1,0 +1,7 @@
+name,version built and tested,accepted range,kind,licence,bundled
+Minecraft,1.21.1,[1.21.1],required,proprietary,no
+NeoForge,21.1.248,"[21.1,)",required,LGPL-2.1,no
+ModDevGradle,2.0.152,-,build,LGPL-2.1,no
+Gradle,8.9,-,build,Apache-2.0,wrapper
+Java,21,-,build and runtime,-,no
+Patchouli,1.21.1-93-NEOFORGE,"[1.21.1,)",optional,see project,no
