@@ -25,3 +25,4 @@
 | D-N0-05 | `geolosys-common.toml` is a STARTUP config | COMMON | The pick's durability is needed before items are registered | Same file name and options |
 | D-N0-06 | Options without any effect are not carried over | Keep them | They mislead. They never did anything on 1.20.1 | config-map.csv lists them |
 | D-N0-07 | Class names from 1.20.1 are kept, including `DepositCapability` | Rename for the new system | Fixes can be moved between branches easily | |
+| D-R1-01 | All commits of this fork carry the owner's GitHub no-reply address with its number | Correct only new commits | Nothing had been pushed yet, so history could be corrected safely | Commit ids changed, contents didn't. Test logs name the old ids: 9e32735b is now 2f29bbe8; d827c886 is now cebe3dcb |

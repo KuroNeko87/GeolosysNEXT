@@ -6,7 +6,7 @@ python scripts/verify.py server client packaged
 
 Needs Java 21. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
-Recorded run: `20261230T063431Z`, source `d827c886617413fc88614f89a53bde1f0a667bcb` from a clean checkout, Linux x86_64, NeoForge 21.1.248, 3.5 GB heap, software rendering. Result: **40 of 40 pass** (server checks ran against the finished jar with only the verification mod installed).
+Recorded run: `20261230T063431Z`, source `cebe3dcb83fee9f52bb165ab7b39d54352ab804d` from a clean checkout, Linux x86_64, NeoForge 21.1.248, 3.5 GB heap, software rendering. Result: **40 of 40 pass** (server checks ran against the finished jar with only the verification mod installed).
 
 | Test | What | Result |
 |---|---|---|
