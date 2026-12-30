@@ -1,13 +1,13 @@
 # Project status: 1.20.1
 
-Updated 2026-12-30 UTC. This branch: `fork/1.20.1`. Version 7.1.1, Forge 47.1.106.
+Updated 2026-12-30 UTC. This branch: `fork/1.20.1`. Version 7.2.0, Forge 47.1.106.
 
 | | |
 |---|---|
-| Last verified milestone | [M2](milestones/M2.md): bug fixes and automated checks |
+| Last verified milestone | [M3](milestones/M3.md): three prospector's picks |
 | Next milestone | [R1](milestones/R1.md): release check of the finished jar |
-| Automated checks | 33 of 33 pass on `d94f3d51a725e0c94abf89865a764798d90d7e51` |
-| Playable now | 47 deposits, 30 of the ores added by this fork, by-products, prospector's pick, samples, Field Manual with Patchouli |
+| Automated checks | 40 of 40 pass on `fa87d62cc14391ef1711d9c752730764fa0da008` |
+| Playable now | 47 deposits, 30 of the ores added by this fork, by-products, copper, iron and gold prospector's picks, samples, Field Manual with Patchouli |
 | Open gates | The finished jar in a normal game install, dedicated server from the official installer |
 | Open issues | See [ISSUE_REGISTER.md](ISSUE_REGISTER.md) |
 | Next action | Install the jar in a normal instance and follow [milestones/R1.md](milestones/R1.md) |

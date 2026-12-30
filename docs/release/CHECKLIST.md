@@ -1,4 +1,4 @@
-# Release checklist: 1.20.1 7.1.1
+# Release checklist: 1.20.1 7.2.0
 
 - [x] Clean checkout builds and passes the automated checks
 - [x] Licence, credits and changelog are current
@@ -17,4 +17,4 @@
 
 ## Upgrading from the original Geolosys
 
-Replace the jar. Existing config files keep `chunkSkipChance = 0.9`; set 0.84 for the intended amount of ore.
+Replace the jar. Existing config files keep `chunkSkipChance = 0.9`; set 0.84 for the intended amount of ore. Picks from older worlds start wearing out.

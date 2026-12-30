@@ -17,6 +17,8 @@ Put files in `data/<namespace>/deposits/`. To replace one of the mod's deposits,
 | `chanceForSample` | top_layer | See `deposits/other/peat.json` |
 | `blockStateMatchers` | all | Rocks this deposit may replace. Default: `defaultReplacementMaterials` in the config |
 
+Each deposit leaves about one sample per 5 `size`, or one per block of `radius` or `baseRadius`: at least 3, at most `maxSamplesPerChunk`. Sparse deposits with a `spread` above 16 leave more.
+
 ## Troubleshooting
 
 - `Failed to parse: ...` in the log: the deposit was skipped, the message says why.

@@ -12,4 +12,9 @@
 | D-M2-01 | Unknown blocks in a deposit are ignored with a warning | Treat as air (upstream), or reject the deposit | Air carves holes; rejecting would disable whole deposits when an optional mod is missing | Deposit becomes slightly sparser |
 | D-M2-02 | Impossible height, spread or radius: skip the deposit with an error | Crash (upstream) | A datapack mistake must not crash world generation | |
 | D-M2-03 | The generator script is the source of the added ores | Edit JSON by hand | One table per ore, drops, deposits and textures stay consistent | Re-run it after changing a table |
-| D-M2-04 | Prospecting stays as upstream for now | Weaker chunk scan, longer close scan, cooldown, sample counts by size | Proposed to KuroNeko87 on 2026-12-30, not decided | Tracked as M3 |
+| D-M2-04 | Prospecting stays as upstream for now | Weaker chunk scan, longer close scan, cooldown, sample counts by size | Kept apart from the bug fixes and the port | Replaced by D-M3-01 to -05 |
+| D-M3-01 | Copper, iron and gold picks. Gold covers more, copper comes before iron | One pick | Proposed by KuroNeko87. The old pick keeps its id and becomes the iron one | |
+| D-M3-02 | Uses like Minecraft's own tools: copper 190, iron 250, gold 32 | 100, 250, 50 | KuroNeko87: vanilla values, 32 for gold | |
+| D-M3-03 | The chunk scan tells strength and depth, not the ore; gold also the direction within 3x3 chunks | Name every ore, as upstream | Samples stay worth looking for | `chunkScanNamesOres` restores the names |
+| D-M3-04 | No cooldown; no Mending on gold | Cooldown | Wear is cost enough. Mending would remove gold's only drawback | |
+| D-M3-05 | New names for the pick options | Keep the names | Old config files would keep the old values, such as picks that never wear out | Old pick options are dropped from the file |
