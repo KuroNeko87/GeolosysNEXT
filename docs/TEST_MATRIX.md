@@ -6,7 +6,7 @@ python scripts/verify.py server client
 
 Needs Java 17. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
-Recorded run: `20261230T062830Z`, source `99705266c7897e73cccbe921171f92daab7d3c66` from a clean checkout, Linux x86_64, Forge 47.1.106, 3.5 GB heap, software rendering. Result: **40 of 40 pass** (server checks ran against compiled classes, not the finished jar).
+**7.3.0, 45 of 45 pass.** Tested source `9b8a96b1bb2e04689e30bce63907de39d8524166` from a clean checkout. Server checks: run `20261230T072807Z`, 40 of 40. Client checks: run `20261230T072013Z` on `075eda69`, 5 of 5; the two commits differ only in one line of test code. One earlier attempt on 1.20.1 failed because a new check counted debug messages and the machine ran out of memory; neither was a fault of the mod.
 
 | Test | What | Result |
 |---|---|---|
@@ -21,6 +21,11 @@ Recorded run: `20261230T062830Z`, source `99705266c7897e73cccbe921171f92daab7d3c
 | T-TAG-1 | Common tags and sample ground | Pass |
 | T-DEP-1 to -4 | 47 deposits load, none places air, no unused sample, sample counts | Pass |
 | T-BAD-1 | Malformed deposits: height, weights, missing keys, spread, unknown block | Pass |
+| T-DATA-1 | The example ZIP: titanium changed, diorite off, new deposit loaded, Create deposit skipped without Create | Pass |
+| T-DATA-2 | The new deposit generates in the world with its samples | Pass |
+| T-DATA-3 | 11 typical mistakes are named with file and field; the other deposits stay | Pass |
+| T-DATA-4 | Without the datapacks everything is back to the defaults | Pass |
+| T-DOC-1 | Links, headings, JSON, settings and the ore list in the docs match the code; the ZIP matches its source | Pass |
 | T-USE-1 | Pick finds an ore 3 blocks down (server side only checks that the scan runs; the message is covered by T-CLIENT-3) | Pass |
 | T-PICK-1 to -5 | Uses (gold breaks on use 32), exact reach of the close scan, chunk signal without ore names, repair, Unbreaking, Mending | Pass |
 | T-USE-2, -3 | Samples: right-click, lost support | Pass |
@@ -33,7 +38,7 @@ Recorded run: `20261230T062830Z`, source `99705266c7897e73cccbe921171f92daab7d3c
 | T-CLIENT-3, -4 | Real client: "Found Ruby Ore down from you", depth display | Pass |
 | T-CLIENT-5 | Real client: "Strong signal to the east, above you" from a gold pick | Pass |
 
-Measured ore per chunk: Overworld 72.2, Nether 28.3, End 7.6 (other runs: Overworld up to 99). These vary a lot with the seed because a few deposit types hold over 1,000 blocks.
+Measured ore per chunk: Overworld 80.9, Nether 27.3, End 9.8 (other runs: Overworld up to 99). These vary a lot with the seed because a few deposit types hold over 1,000 blocks.
 
 **Control run:** on 7.1.0 T-LOOT-4 and T-DEP-2 fail and T-BAD-1 stops with an error, so they do detect the bugs fixed in 7.1.1.
 
@@ -49,3 +54,5 @@ Measured ore per chunk: Overworld 72.2, Nether 28.3, End 7.6 (other runs: Overwo
 | Forge versions other than 47.1.106 | One version tested | R1 |
 | Field Manual with Patchouli | Not installed in the test run | R1 |
 | Languages other than English | Added ores show English names there | Unscheduled |
+| T-AUTHOR: a person installs, changes and repairs a datapack with only the guide | Needs a person who hasn't seen the code | R1 |
+| A deposit for another mod with that mod installed | Only the case without the mod is tested | R1 |

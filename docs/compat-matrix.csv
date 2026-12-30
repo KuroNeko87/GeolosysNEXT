@@ -1,8 +1,9 @@
-mod,integration,state,evidence
-Patchouli,Field Manual and its recipe,untested,-
-Immersive Engineering,"Coke oven, crusher, blast furnace fuel",untested,-
-Any mod using common tags,"Ores, raw materials, ingots, nuggets, gems, sulfur","tags tested, no other mod installed",T-TAG-1
-Mekanism,"Osmium cluster tag, no smelting recipe here",untested,-
-Reactor mods,Autunite in ores/yellorium,tag tested,T-TAG-1
-Original Geolosys,Same mod id,incompatible by design,D-M1-02
-JEI and other recipe viewers,No plugin needed,untested,-
+mod,integration,state,evidence,claim,provider missing,open check
+Patchouli,Field Manual and its recipe,untested,-,none yet,no effect,R1
+Immersive Engineering,"Coke oven, crusher, blast furnace fuel",untested,-,none yet,no effect,R1
+Any mod using common tags,"Ores, raw materials, ingots, nuggets, gems, sulfur","tags tested, no other mod installed",T-TAG-1,integration (tags only),no effect,"another mod installed, R1"
+Mekanism,"Osmium cluster tag, no smelting recipe here",untested,-,none yet,no effect,R1
+Reactor mods,Autunite in ores/yellorium,tag tested,T-TAG-1,none yet,no effect,R1
+Original Geolosys,Same mod id,incompatible by design,D-M1-02,incompatible,-,-
+JEI and other recipe viewers,No plugin needed,untested,-,none yet,no effect,R1
+Any mod with ores,Deposit with a mod condition,condition tested without the mod,T-DATA-1,integration (condition only),deposit is off,"Create or another ore mod installed, R1"
