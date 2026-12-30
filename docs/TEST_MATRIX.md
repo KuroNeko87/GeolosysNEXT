@@ -49,7 +49,7 @@ Measured ore per chunk: Overworld 81.5, Nether 20.9, End 11.4 (other runs: Overw
 
 | What | Why | Where it is tracked |
 |---|---|---|
-| The finished jar in a normal install | Development runs use differently named classes on this version | R1 |
+| The finished jar in a normal install | Works, reported by KuroNeko87 with 7.3.2 | done |
 | Dedicated server from the official installer | Needs acceptance of the Minecraft EULA by the owner | R1 |
 | Two clients on one server | No shared state between players: the pick answers only its user | R1 |
 | Full modpack | Needs the pack | R1 |

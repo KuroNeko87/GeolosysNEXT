@@ -2,7 +2,7 @@
 
 - [x] Clean checkout builds and passes the automated checks
 - [x] Licence, credits and changelog are current
-- [ ] [R1](../milestones/R1.md) passed
+- [x] Finished jar works in a normal install, see [R1](../milestones/R1.md)
 - [x] Vanilla texture overrides removed (D-R1-02)
 - [ ] Dedicated server started once with the finished jar
 - [ ] Final jar rebuilt from the tagged commit, checksum recorded

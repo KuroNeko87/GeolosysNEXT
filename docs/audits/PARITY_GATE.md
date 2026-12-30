@@ -2,7 +2,7 @@
 
 2026-12-30 UTC · original `b701f0e4` · candidate 7.3.2 `d488fbcd` · jar SHA-256 `9d8b26af3515f13a93c52297ca12c819691df1327f45a7e3f15e0b9fbfa31078`
 
-**Recommendation: accept after the jar has run once in a normal install.** Not accepted by KuroNeko87 yet.
+**Recommendation: accept.** Not accepted by KuroNeko87 yet.
 
 ## Result
 
@@ -11,7 +11,7 @@
 - 48 of 48 automated checks pass (run `20261230T080709Z`), see [TEST_MATRIX.md](../TEST_MATRIX.md).
 - Two clean builds in different folders give the same jar.
 - No open fault of severity S1 or S2.
-- Played by a person: Not done yet for 1.20.1, see [R1](../milestones/R1.md).
+- Played by a person: KuroNeko87 played the finished 7.3.2 jar and reported that it works, see [R1](../milestones/R1.md).
 
 ## Differences from the original, all on purpose
 
@@ -29,6 +29,5 @@
 ## Not verified
 
 - A dedicated server from the official installer with a player joining
-- The jar in a normal install
 - Immersive Engineering recipes, and the pages of the Field Manual
 - Other loader versions than the one tested
