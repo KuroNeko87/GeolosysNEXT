@@ -1,5 +1,11 @@
 # Geolosys Unofficial Changelog (1.21.1)
 
+## 7.3.1
+
+### Removed:
+
+- The restyled emerald, block of emerald and block of diamond. They look like vanilla again, or like your resource pack
+
 ## 7.3.0
 
 ### Added:

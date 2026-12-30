@@ -1,6 +1,6 @@
 # Project status: 1.21.1
 
-Updated 2026-12-30 UTC. This branch: `fork/1.21.1`. Version 7.3.0, NeoForge 21.1.248.
+Updated 2026-12-30 UTC. This branch: `fork/1.21.1`. Version 7.3.1, NeoForge 21.1.248.
 
 | | |
 |---|---|
