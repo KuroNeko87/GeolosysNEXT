@@ -369,7 +369,8 @@ public final class Verify {
         var appender = new org.apache.logging.log4j.core.appender.AbstractAppender("verify", null, null, true, org.apache.logging.log4j.core.config.Property.EMPTY_ARRAY) {
             @Override
             public void append(org.apache.logging.log4j.core.LogEvent e) {
-                if (e.getLoggerName().contains("geolosys")) lines.add(e.getMessage().getFormattedMessage());
+                // what a pack maker sees in latest.log, not the debug messages of a development run
+                if (e.getLoggerName().contains("geolosys") && e.getLevel().isMoreSpecificThan(org.apache.logging.log4j.Level.INFO)) lines.add(e.getMessage().getFormattedMessage());
             }
         };
         appender.start();
