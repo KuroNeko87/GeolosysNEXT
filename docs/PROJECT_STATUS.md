@@ -8,9 +8,9 @@ Updated 2026-12-30 UTC. This branch: `fork/1.20.1`. Version 7.3.2, Forge 47.1.10
 | Next milestone | [R1](milestones/R1.md): release check of the finished jar |
 | Automated checks | 48 of 48 pass, see [TEST_MATRIX.md](TEST_MATRIX.md) |
 | Playable now | 47 deposits, 30 of the ores added by this fork, by-products, copper, iron and gold prospector's picks, samples, Field Manual with Patchouli |
-| Open gates | Acceptance and publication by KuroNeko87. Untested: dedicated server from the official installer, a pack maker following the guide unaided (T-AUTHOR) |
+| Open gates | None for 7.3.2. Untested: dedicated server from the official installer, a pack maker following the guide unaided (T-AUTHOR) |
 | Open issues | See [ISSUE_REGISTER.md](ISSUE_REGISTER.md) |
-| Next action | Accept [the comparison](audits/PARITY_GATE.md), then follow [the release checklist](release/CHECKLIST.md) |
+| Next action | 7.3.2 is released as `1.20.1-7.3.2`. Reports of players first, then [MODERNIZATION_BACKLOG.md](MODERNIZATION_BACKLOG.md) |
 
 ## Where records live
 
