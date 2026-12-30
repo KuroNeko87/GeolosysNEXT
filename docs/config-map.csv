@@ -1,0 +1,22 @@
+file,option,default,effect,state on this version
+geolosys-common.toml,debugWorldgen,false,Logs each deposit,same
+geolosys-common.toml,advancedDebugWorldGen,false,None found,same
+geolosys-common.toml,removeVeinOres,false,Large vanilla ore veins become stone instead of Geolosys ore,same
+geolosys-common.toml,defaultReplacementMaterials,10 rocks,Rocks a deposit may replace when it names none,same
+geolosys-common.toml,maxSamplesPerChunk,10,Upper limit of samples per deposit,same
+geolosys-common.toml,numPlutonsPerChunk,2,Deposits tried in a chosen chunk,same
+geolosys-common.toml,chunkSkipChance,0.84,Share of chunks without deposits,same
+geolosys-common.toml,enableProPickDmg,false,Pick wears out,same
+geolosys-common.toml,proPickDurability,1024,"Uses, if it wears out",same
+geolosys-common.toml,proPickRange,5,Close scan depth,same
+geolosys-common.toml,proPickDiameter,5,Close scan width,same
+geolosys-common.toml,proPickDetectionBlacklist,10 rocks,Blocks the pick ignores,same
+geolosys-client.toml,propickHUDX / propickHUDY,2,Position of the depth display,same
+geolosys-client.toml,enableTagDebug,true,Tag names in advanced tooltips,same
+geolosys-common.toml,enableProPick,true,"None, not read by any code","present, no effect"
+geolosys-common.toml,giveManual,true,"None, not read by any code","present, no effect"
+geolosys-common.toml,enableOsmium,true,"None, not read by any code","present, no effect"
+geolosys-common.toml,enableOsmiumExclusively,true,"None, not read by any code","present, no effect"
+geolosys-common.toml,enableYellorium,true,"None, not read by any code","present, no effect"
+geolosys-common.toml,enableSulfur,true,"None, not read by any code","present, no effect"
+geolosys-client.toml,manualFontScale,0.75,"None, not read by any code","present, no effect"
