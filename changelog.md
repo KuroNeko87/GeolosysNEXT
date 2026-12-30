@@ -1,4 +1,17 @@
-# Geolosys Unofficial Changelog (1.20.1)
+# Geolosys Unofficial Changelog (1.21.1)
+
+## 7.1.1 for 1.21.1
+
+First version for Minecraft 1.21.1 on NeoForge, with the same ores, deposits, drops and recipes as 7.1.1 for 1.20.1.
+
+### Changed:
+
+- Coal and coke burn times moved to the `neoforge:furnace_fuels` data map, so datapacks can change them
+- Common tags use `c:` instead of `forge:`
+- NeoForge's biome groups are slightly different, so some deposits also appear in a few more biomes. None lost a biome
+- Config options that did nothing on 1.20.1 are gone
+
+# 1.20.1 releases
 
 ## 7.1.1
 

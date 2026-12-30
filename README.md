@@ -1,8 +1,8 @@
 # Geolosys Unofficial
 
-An unofficial fork of [Geolosys](https://github.com/oitsjustjose/Geolosys) by oitsjustjose for Minecraft 1.20.1 (Forge). It keeps everything in the original and adds 30 ores. Please don't report problems with this fork to the original author.
+An unofficial fork of [Geolosys](https://github.com/oitsjustjose/Geolosys) by oitsjustjose for Minecraft 1.21.1 (NeoForge). It keeps everything in the original and adds 30 ores. Please don't report problems with this fork to the original author.
 
-It uses the same mod id (`geolosys`), so it replaces the original jar; don't install both. Existing worlds and datapacks keep working, and new deposits appear in newly generated chunks.
+It uses the same mod id (`geolosys`), so it replaces the original jar; don't install both. New deposits appear in newly generated chunks. Datapacks made for 1.20.1 need the changes listed in [PORTING.md](PORTING.md).
 
 ## Added ores
 
@@ -39,7 +39,13 @@ To change the ores themselves, edit the tables in `scripts/mineral_expansion/gen
 
 ## Building
 
-`./gradlew build` (Java 17). The jar is written to `build/libs`.
+`./gradlew build` (Java 21). The jar is written to `build/libs`.
+
+## Testing
+
+`python scripts/verify.py` runs the automated checks. See [docs/TEST_MATRIX.md](docs/TEST_MATRIX.md).
+
+To write or change deposits, see [docs/DATAPACKS.md](docs/DATAPACKS.md).
 
 ## Credits and license
 

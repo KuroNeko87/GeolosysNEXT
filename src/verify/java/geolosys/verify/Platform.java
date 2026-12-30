@@ -61,7 +61,7 @@ public class Platform {
 
     public Platform(IEventBus modBus) {
         modBus.addListener((RegisterGameTestsEvent e) -> e.register(Platform.class));
-        NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Verify.run(e.getServer()));
+        if (System.getProperty("geolosys.verify.client") == null) NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> Verify.run(e.getServer()));
     }
 
     /** The test server won't start without a registered test. The real checks run once it has started. */

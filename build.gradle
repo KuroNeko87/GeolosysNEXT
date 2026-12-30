@@ -20,7 +20,8 @@ repositories {
 sourceSets {
     verify {
         compileClasspath += main.output
-        runtimeClasspath += main.output
+        // with -PpackagedJar the mod must come from the jar only
+        if (!project.hasProperty('packagedJar')) runtimeClasspath += main.output
     }
 }
 
@@ -57,6 +58,15 @@ neoForge {
             systemProperty 'geolosys.verify.report', file('build/verify-report.txt').absolutePath
             // -PpackagedJar tests the built jar from the run's mods folder instead of the compiled classes
             loadedMods = project.hasProperty('packagedJar') ? [mods.geolosys_verify] : [mods.geolosys, mods.geolosys_verify]
+            sourceSet = sourceSets.verify
+        }
+        // Starts the real client, checks models and names, takes pictures and quits
+        verifyClient {
+            type = 'client'
+            gameDirectory = file('build/verify-client')
+            programArguments.addAll('--width', '1280', '--height', '720')
+            systemProperty 'geolosys.verify.client', file('build/verify-pictures').absolutePath
+            loadedMods = [mods.geolosys, mods.geolosys_verify]
             sourceSet = sourceSets.verify
         }
     }
