@@ -203,6 +203,7 @@ item geolosys:cobaltite_ore
 item geolosys:cobaltite_ore_sample
 item geolosys:copper_cluster
 item geolosys:copper_nugget
+item geolosys:copper_prospectors_pick
 item geolosys:deepslate_anthracite_coal_ore
 item geolosys:deepslate_autunite_ore
 item geolosys:deepslate_azurite_ore
@@ -260,6 +261,7 @@ item geolosys:garnierite_ore_sample
 item geolosys:gold_cluster
 item geolosys:gold_ore
 item geolosys:gold_ore_sample
+item geolosys:golden_prospectors_pick
 item geolosys:hematite_ore
 item geolosys:hematite_ore_sample
 item geolosys:ilmenite_ore

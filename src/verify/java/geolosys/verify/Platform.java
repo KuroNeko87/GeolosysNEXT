@@ -10,6 +10,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +28,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeHooks;
-import net.minecraftforge.common.util.FakePlayerFactory;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModList;
@@ -67,6 +68,10 @@ public class Platform {
         return b.defaultBlockState().getExpDrop(level, level.random, BlockPos.ZERO, tool.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.BLOCK_FORTUNE), tool.getEnchantmentLevel(net.minecraft.world.item.enchantment.Enchantments.SILK_TOUCH));
     }
 
+    static boolean canEnchant(ServerLevel level, ItemStack s, String ench) {
+        return BuiltInRegistries.ENCHANTMENT.get(rl(ench)).canEnchant(s);
+    }
+
     static Set<String> recipeIds(MinecraftServer s) {
         return s.getRecipeManager().getRecipeIds().map(Object::toString).collect(Collectors.toSet());
     }
@@ -79,7 +84,12 @@ public class Platform {
     }
 
     static ServerPlayer player(ServerLevel level) {
-        return FakePlayerFactory.get(level, new GameProfile(UUID.nameUUIDFromBytes("verify".getBytes()), "verify"));
+        return new FakePlayer(level, new GameProfile(UUID.nameUUIDFromBytes("verify".getBytes()), "verify")) {
+            @Override
+            public void displayClientMessage(Component message, boolean actionBar) {
+                MESSAGES.add(Verify.keys(message));
+            }
+        };
     }
 
     /** Forge gives no hook on outgoing packets, so this checks what the pick reads instead: the deposit set. */

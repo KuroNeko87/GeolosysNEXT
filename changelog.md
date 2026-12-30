@@ -1,5 +1,25 @@
 # Geolosys Unofficial Changelog (1.20.1)
 
+## 7.2.0
+
+### Added:
+
+- Copper and golden prospector's picks. Copper works before you have iron. Gold looks at a wider area and senses 3x3 chunks with the direction, but breaks after 32 uses and doesn't take Mending
+- Picks show their reach in the tooltip and can be repaired in an anvil
+
+### Changed:
+
+- The existing pick is now the iron one. It keeps its id
+- Picks wear out: copper 190, iron 250, gold 32 uses
+- When a pick finds nothing nearby, it only tells how strong and deep the ore in the chunk is, and no longer which ore. `chunkScanNamesOres` brings the names back
+- The close scan reaches 8 blocks with copper and 12 with iron and gold (was 5)
+- Every deposit now leaves at least 3 samples, and bigger deposits leave more
+- The pick settings in the config have new names, so old config files don't keep the old values
+
+### Fixed:
+
+- The pick played one sound per ore block found
+
 ## 7.1.1
 
 ### Fixed:

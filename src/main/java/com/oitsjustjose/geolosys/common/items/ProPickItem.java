@@ -2,124 +2,131 @@ package com.oitsjustjose.geolosys.common.items;
 
 import com.oitsjustjose.geolosys.Geolosys;
 import com.oitsjustjose.geolosys.common.config.CommonConfig;
+import com.oitsjustjose.geolosys.common.utils.OreSignal;
 import com.oitsjustjose.geolosys.common.utils.Prospecting;
 import com.oitsjustjose.geolosys.common.utils.Utils;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.InteractionHand;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
+import javax.annotation.Nullable;
 import java.util.HashSet;
+import java.util.List;
 
+/**
+ * Names the ores right behind the clicked block. If there are none, tells roughly how much ore the surrounding chunk
+ * holds and how deep, without naming it: the samples on the surface are for that.
+ */
 public class ProPickItem extends Item {
-    public static Item.Properties props = CommonConfig.ENABLE_PRO_PICK_DMG.get() ? new Item.Properties().stacksTo(1).durability(CommonConfig.PRO_PICK_DURABILITY.get()) : new Item.Properties().stacksTo(1);
+    private final ProPickTier tier;
 
-    public ProPickItem() {
-        super(props);
-        Geolosys.Proxy.registerClientSubscribeEvent(this);
+    public ProPickItem(ProPickTier tier) {
+        super(CommonConfig.PICKS_WEAR_OUT.get() ? new Item.Properties().durability(tier.durability()) : new Item.Properties().stacksTo(1));
+        this.tier = tier;
     }
 
     @Override
     public @NotNull InteractionResult useOn(UseOnContext context) {
         Player player = context.getPlayer();
-        InteractionHand hand = context.getHand();
-        Level worldIn = context.getLevel();
-        BlockPos pos = context.getClickedPos();
-        Direction facing = context.getClickedFace();
-
         if (player == null) {
             return InteractionResult.PASS;
         }
 
         if (player.isCrouching()) {
             return InteractionResult.CONSUME;
-        } else {
-            ItemStack stack = player.getItemInHand(hand);
+        }
 
-            if (worldIn.isClientSide) {
-                player.swing(hand);
-                return InteractionResult.CONSUME;
+        player.swing(context.getHand());
+        if (context.getLevel() instanceof ServerLevel level && player instanceof ServerPlayer serverPlayer) {
+            BlockPos pos = context.getClickedPos();
+            Direction inward = context.getClickedFace().getOpposite();
+            HashSet<BlockState> found = scanClose(level, pos, inward);
+            if (!found.isEmpty()) {
+                Geolosys.Proxy.sendProspectingMessage(player, found, inward);
+                level.playSound(null, pos, SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.15F, 2F);
+            } else {
+                scanChunks(level, pos, serverPlayer);
             }
 
             if (!player.isCreative()) {
-                stack.hurtAndBreak(1, player, (x) -> x.broadcastBreakEvent(hand));
+                context.getItemInHand().hurtAndBreak(1, player, x -> x.broadcastBreakEvent(context.getHand()));
             }
-
-            int range = CommonConfig.PRO_PICK_RANGE.get();
-            int diam = CommonConfig.PRO_PICK_DIAMETER.get();
-
-            int zStart = facing == Direction.NORTH ? 0 : facing == Direction.SOUTH ? -range : -(diam / 2);
-            int zEnd = facing == Direction.NORTH ? range : facing == Direction.SOUTH ? 0 : diam / 2;
-            int xStart = facing == Direction.EAST ? -range : facing == Direction.WEST ? 0 : -(diam / 2);
-            int xEnd = facing == Direction.EAST ? 0 : facing == Direction.WEST ? range : diam / 2;
-            int yStart = facing == Direction.UP ? -range : facing == Direction.DOWN ? 0 : -(diam / 2);
-            int yEnd = facing == Direction.UP ? 0 : facing == Direction.DOWN ? range : diam / 2;
-
-            prospect(player, stack, worldIn, pos, facing, xStart, xEnd, yStart, yEnd, zStart, zEnd);
-            player.swing(hand);
         }
         return InteractionResult.CONSUME;
     }
 
-    private void prospect(Player player, ItemStack stack, Level level, BlockPos pos, Direction facing, int xStart, int xEnd, int yStart, int yEnd, int zStart, int zEnd) {
-        HashSet<BlockState> foundBlocks = new HashSet<>();
-        HashSet<BlockPos> foundBlockPos = new HashSet<>();
+    private HashSet<BlockState> scanClose(Level level, BlockPos pos, Direction inward) {
+        HashSet<BlockState> found = new HashSet<>();
         HashSet<BlockState> depositBlocks = Prospecting.getDepositBlocks();
+        int side = this.tier.width() / 2;
+        // A box reaching inward from the clicked block and to every side of it
+        BlockPos far = pos.relative(inward, this.tier.range());
+        int x = inward.getAxis() == Direction.Axis.X ? 0 : side;
+        int y = inward.getAxis() == Direction.Axis.Y ? 0 : side;
+        int z = inward.getAxis() == Direction.Axis.Z ? 0 : side;
 
-        for (int x = xStart; x <= xEnd; x++) {
-            for (int y = yStart; y <= yEnd; y++) {
-                for (int z = zStart; z <= zEnd; z++) {
-                    BlockPos tmpPos = pos.offset(x, y, z);
-                    BlockState state = level.getBlockState(tmpPos);
-                    if (depositBlocks.contains(state) && Prospecting.canDetect(state)) {
-                        foundBlocks.add(state);
-                        foundBlockPos.add(tmpPos);
-                    }
-                }
+        BlockPos.betweenClosedStream(
+                Math.min(pos.getX(), far.getX()) - x, Math.min(pos.getY(), far.getY()) - y, Math.min(pos.getZ(), far.getZ()) - z,
+                Math.max(pos.getX(), far.getX()) + x, Math.max(pos.getY(), far.getY()) + y, Math.max(pos.getZ(), far.getZ()) + z
+        ).filter(level::isLoaded).forEach(p -> {
+            BlockState state = level.getBlockState(p);
+            if (depositBlocks.contains(state) && Prospecting.canDetect(state)) {
+                found.add(state);
             }
-        }
-
-        if (!foundBlocks.isEmpty()) {
-            Geolosys.Proxy.sendProspectingMessage(player, foundBlocks, facing.getOpposite());
-            foundBlockPos.forEach((_pos) -> {
-                level.playSound(null, _pos, SoundEvents.ANVIL_PLACE, SoundSource.PLAYERS, 0.15F, 2F);
-            });
-            return;
-        }
-        prospectChunk(level, pos, player);
+        });
+        return found;
     }
 
-    private void prospectChunk(Level level, BlockPos pos, Player player) {
-        HashSet<BlockState> foundBlocks = new HashSet<BlockState>();
-        HashSet<BlockState> depositBlocks = Prospecting.getDepositBlocks();
-        ChunkPos tempPos = new ChunkPos(pos);
-
-        for (int x = tempPos.getMinBlockX(); x <= tempPos.getMaxBlockX(); x++) {
-            for (int z = tempPos.getMinBlockZ(); z <= tempPos.getMaxBlockZ(); z++) {
-                for (int y = level.getMinBuildHeight(); y < level.getMaxBuildHeight(); y++) {
-                    BlockState state = level.getBlockState(new BlockPos(x, y, z));
-                    if (depositBlocks.contains(state) && Prospecting.canDetect(state)) {
-                        foundBlocks.add(state);
-                    }
-                }
-            }
+    private void scanChunks(ServerLevel level, BlockPos pos, ServerPlayer player) {
+        OreSignal signal = OreSignal.strongest(level, pos, this.tier.chunkRadius());
+        if (signal == null) {
+            player.displayClientMessage(Utils.tryTranslate("geolosys.pro_pick.tooltip.nonefound_surface"), true);
+        } else if (CommonConfig.CHUNK_SCAN_NAMES_ORES.get()) {
+            Geolosys.Proxy.sendProspectingMessage(player, signal.ores(), null);
+        } else {
+            player.displayClientMessage(signal.describe(pos), true);
         }
+    }
 
-        if (!foundBlocks.isEmpty()) {
-            Geolosys.Proxy.sendProspectingMessage(player, foundBlocks, null);
-            return;
-        }
+    @Override
+    public void appendHoverText(@NotNull ItemStack stack, @Nullable Level level, @NotNull List<Component> tooltip, @NotNull TooltipFlag flag) {
+        int chunks = this.tier.chunkRadius() * 2 + 1;
+        tooltip.add(Component.translatable("geolosys.pro_pick.tooltip.close", this.tier.range(), this.tier.width(), this.tier.width()).withStyle(ChatFormatting.GRAY));
+        tooltip.add(Component.translatable("geolosys.pro_pick.tooltip.chunks", chunks, chunks).withStyle(ChatFormatting.GRAY));
+    }
 
-        player.displayClientMessage(Utils.tryTranslate("geolosys.pro_pick.tooltip.nonefound_surface"), true);
+    @Override
+    public boolean isValidRepairItem(@NotNull ItemStack stack, @NotNull ItemStack repair) {
+        return repair.is(TagKey.create(Registries.ITEM, new ResourceLocation("forge", "ingots/" + this.tier.metal)));
+    }
+
+    @Override
+    public int getEnchantmentValue() {
+        return this.tier.enchantability;
+    }
+
+    @Override
+    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+        // Mending would remove the only drawback of the gold pick
+        return (this.tier != ProPickTier.GOLD || enchantment != Enchantments.MENDING) && super.canApplyAtEnchantingTable(stack, enchantment);
     }
 }

@@ -67,6 +67,14 @@ public class DepositUtils {
     }
 
     /**
+     * @param wanted how many samples a deposit's size calls for
+     * @return that number, but at least 3 and at most the configured maximum
+     */
+    public static int sampleCount(float wanted) {
+        return Math.min(CommonConfig.MAX_SAMPLES_PER_CHUNK.get(), Math.max(3, Math.round(wanted)));
+    }
+
+    /**
      * Returns true if a and b are within epsilon of each other, where epsilon is the minimum
      * representable value by a 32-bit floating point number.
      */

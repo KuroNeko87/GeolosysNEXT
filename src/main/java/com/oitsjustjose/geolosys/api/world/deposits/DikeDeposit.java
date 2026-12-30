@@ -117,6 +117,11 @@ public class DikeDeposit extends AbstractDeposit {
         return totlPlaced;
     }
 
+    /** How many samples to place. */
+    public int getSampleCount() {
+        return DepositUtils.sampleCount(this.baseRadius);
+    }
+
     @Override
     public void afterGen(WorldGenLevel level, BlockPos pos, IDepositCapability deposits, IChunkGennedCapability chunksGenerated) {
         // Debug the pluton
@@ -125,9 +130,7 @@ public class DikeDeposit extends AbstractDeposit {
         }
 
         ChunkPos thisChunk = new ChunkPos(pos);
-        int maxSampleCnt = Math.min(CommonConfig.MAX_SAMPLES_PER_CHUNK.get(), (this.baseRadius / CommonConfig.MAX_SAMPLES_PER_CHUNK.get()) + (this.baseRadius % CommonConfig.MAX_SAMPLES_PER_CHUNK.get()));
-        maxSampleCnt = Math.max(maxSampleCnt, 1);
-        for (int i = 0; i < maxSampleCnt; i++) {
+        for (int i = 0; i < this.getSampleCount(); i++) {
             BlockState tmp = this.getSample(level.getRandom());
             if (tmp == null) {
                 continue;
