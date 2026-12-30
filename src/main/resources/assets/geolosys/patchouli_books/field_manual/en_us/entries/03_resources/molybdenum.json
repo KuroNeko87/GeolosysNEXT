@@ -1,0 +1,14 @@
+{
+  "name": "Molybdenum",
+  "icon": "geolosys:wulfenite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Molybdenum",
+      "item": "geolosys:wulfenite_ore,geolosys:molybdenite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found under dry biomes, between Y=-24 and Y=36. Contains Wulfenite and Molybdenite."
+    }
+  ]
+}

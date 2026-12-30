@@ -1,0 +1,7 @@
+{
+  "parent": "geolosys:block/layered_ore",
+  "textures": {
+    "base": "minecraft:block/end_stone",
+    "ore": "geolosys:block/overlay/olivine"
+  }
+}

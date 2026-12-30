@@ -1,0 +1,14 @@
+{
+  "name": "Sapphire",
+  "icon": "geolosys:sapphire_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Sapphire",
+      "item": "geolosys:sapphire_ore",
+      "link_recipe": false,
+      "text": "This sparse deposit is found under oceans, beaches and mangrove swamps, between Y=-64 and Y=0."
+    }
+  ]
+}

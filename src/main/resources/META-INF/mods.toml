@@ -1,19 +1,17 @@
 modLoader="javafml" #mandatory
 loaderVersion="[47,)" #mandatory
-issueTrackerURL="http://github.com/oitsjustjose/geolosys/issues"
-license="GNU GPLv3"
+license="GPL-3.0-only"
 
 [[mods]]
 modId="geolosys"
 version="${file.jarVersion}"
-displayName="Geolosys"
-displayURL="https://mods.oitsjustjose.com/Geolosys/"
-credits="Contributors on GitHub"
-authors="oitsjustjose"
+displayName="Geolosys Unofficial"
+credits="Original Geolosys by oitsjustjose and its contributors. Vein groupings, rarity and depths adapted from the GregTech mods."
+authors="KuroNeko87 (fork), oitsjustjose (original)"
 description='''
 A highly configurable terrafirmacraft-style ore generation mod which permits users to configure almost everything, add their own entries, and many compatibility integrations for other mods.
 
-Support me on Patreon at https://patreon.com/oitsjustjose
+Unofficial fork with 30 additional ores. Not affiliated with or supported by the original author.
 '''
 [[dependencies.geolosys]] #optional
     modId="forge" #mandatory

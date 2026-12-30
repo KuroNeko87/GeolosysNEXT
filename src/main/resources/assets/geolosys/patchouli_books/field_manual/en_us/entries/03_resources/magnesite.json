@@ -1,0 +1,14 @@
+{
+  "name": "Magnesite",
+  "icon": "geolosys:magnesite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Magnesite",
+      "item": "geolosys:magnesite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found anywhere in the overworld, between Y=-44 and Y=16."
+    }
+  ]
+}

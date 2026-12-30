@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "geolosys:block/pyrite_ore_sample"
+    }
+  }
+}

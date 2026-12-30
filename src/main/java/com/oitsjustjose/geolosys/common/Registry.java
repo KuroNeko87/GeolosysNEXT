@@ -67,7 +67,21 @@ public class Registry {
         put("quartz", 5);
         put("sphalerite", 0);
         put("teallite", 0);
+
+        // Mineral expansion: data and assets come from scripts/mineral_expansion/generate.py
+        for (String name : List.of("tetrahedrite", "nickel", "iridium", "chalcopyrite", "magnetite",
+                "vanadium_magnetite", "ilmenite", "chromite", "scheelite", "pentlandite", "uraninite", "garnierite",
+                "cobaltite", "pyrolusite", "molybdenite", "stibnite", "bastnasite", "tantalite", "magnesite",
+                "wulfenite", "lepidolite", "monazite", "spodumene")) {
+            put(name, 0);
+        }
+        put("ruby", 5);
+        put("sapphire", 5);
     }};
+
+    private static final List<String> EXPANSION_METALS = List.of("antimony", "cerium", "chromium", "cobalt",
+            "iridium", "lithium", "magnesium", "manganese", "molybdenum", "palladium", "tantalum", "thorium",
+            "titanium", "tungsten", "vanadium");
 
 
     public Registry() {
@@ -99,11 +113,25 @@ public class Registry {
         NeedItemBlocks.add(BlockRegistry.register("nether_gold_ore", () -> new OreBlock(netherProps.sound(SoundType.NETHER_GOLD_ORE), 1)));
         NeedItemBlocks.add(BlockRegistry.register("nether_gold_ore_sample", SampleBlock::new));
 
+        var endProps = Block.Properties.of().strength(6.0F, 10F).sound(SoundType.STONE).mapColor(MapColor.SAND).requiresCorrectToolForDrops();
+        var pyriteProps = Block.Properties.of().strength(5.0F, 10F).sound(SoundType.NETHER_ORE).mapColor(MapColor.NETHER).requiresCorrectToolForDrops();
+        registerHostedOre("nether_", "pyrite", pyriteProps, 0);
+        registerHostedOre("end_", "tungstate", endProps, 0);
+        registerHostedOre("end_", "sheldonite", endProps, 0);
+        registerHostedOre("end_", "olivine", endProps, 5);
+        registerHostedOre("end_", "sodalite", endProps, 3);
+
         UniversalMaterials.forEach((name, xp) -> {
             NeedItemBlocks.add(BlockRegistry.register(name + "_ore", () -> new OreBlock(baseProps, xp)));
             NeedItemBlocks.add(BlockRegistry.register("deepslate_" + name + "_ore", () -> new OreBlock(dsProps, xp)));
             NeedItemBlocks.add(BlockRegistry.register(name + "_ore_sample", SampleBlock::new));
         });
+    }
+
+    /** An ore that only occurs in one host rock, named {@code <host><name>_ore}. */
+    private void registerHostedOre(String host, String name, Block.Properties props, int xp) {
+        NeedItemBlocks.add(BlockRegistry.register(host + name + "_ore", () -> new OreBlock(props, xp)));
+        NeedItemBlocks.add(BlockRegistry.register(name + "_ore_sample", SampleBlock::new));
     }
 
     private void RegisterItems() {
@@ -154,6 +182,12 @@ public class Registry {
         ItemRegistry.register("tin_cluster", () -> new Item(baseProps));
         ItemRegistry.register("uranium_cluster", () -> new Item(baseProps));
         ItemRegistry.register("zinc_cluster", () -> new Item(baseProps));
+
+        // Mineral expansion
+        EXPANSION_METALS.forEach(metal -> List.of("_cluster", "_ingot", "_nugget")
+                .forEach(form -> ItemRegistry.register(metal + form, () -> new Item(baseProps))));
+        List.of("ruby", "sapphire", "olivine", "sodalite", "sulfur")
+                .forEach(name -> ItemRegistry.register(name, () -> new Item(baseProps)));
     }
 
     public void RegisterWorldGen() {

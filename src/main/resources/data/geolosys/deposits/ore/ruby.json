@@ -1,0 +1,39 @@
+{
+  "type": "geolosys:deposit_sparse",
+  "config": {
+    "size": 19,
+    "spread": 16,
+    "yMin": -64,
+    "yMax": 0,
+    "biomeTag": "#geolosys:bears_ruby",
+    "generationWeight": 3,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:ruby_ore",
+          "chance": 0.75
+        },
+        {
+          "block": null,
+          "chance": 0.25
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_ruby_ore",
+          "chance": 0.75
+        },
+        {
+          "block": null,
+          "chance": 0.25
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:ruby_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

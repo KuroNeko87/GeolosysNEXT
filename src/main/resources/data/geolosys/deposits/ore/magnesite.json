@@ -1,0 +1,38 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 32,
+    "yMin": -44,
+    "yMax": 16,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 1,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:magnesite_ore",
+          "chance": 0.8125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_magnesite_ore",
+          "chance": 0.8125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:magnesite_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

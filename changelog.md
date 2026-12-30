@@ -1,4 +1,23 @@
-# Geolosys Changelog (1.20.1)
+# Geolosys Unofficial Changelog (1.20.1)
+
+## 7.1.0
+
+First release of the unofficial fork, based on Geolosys 7.0.14 plus the later deposit base class commit.
+
+### Added:
+
+- 30 ores in 20 deposits, with samples and Field Manual pages: 25 in the Overworld (stone and deepslate), pyrite in the Nether, and tungstate, sheldonite, olivine and sodalite in the End
+- Clusters, ingots and nuggets for 15 metals, 4 gems and sulfur
+- By-product drops on the new ores, improved by Fortune
+
+### Changed:
+
+- `chunkSkipChance` now defaults to 0.84 (was 0.9), which makes room for the new deposits and makes deposits more common overall. Existing config files keep their value
+
+### Fixed:
+
+- Samples can now generate on Nether and End ground
+- `forge:raw_materials` failed to load for every mod in the pack, because it still referenced the removed Yellorium cluster
 
 ## 7.0.14
 

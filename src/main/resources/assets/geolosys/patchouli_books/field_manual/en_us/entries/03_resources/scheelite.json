@@ -1,0 +1,14 @@
+{
+  "name": "Scheelite",
+  "icon": "geolosys:scheelite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Scheelite",
+      "item": "geolosys:scheelite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found under mountains, between Y=-24 and Y=36."
+    }
+  ]
+}

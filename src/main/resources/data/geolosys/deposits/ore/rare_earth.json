@@ -1,0 +1,43 @@
+{
+  "type": "geolosys:deposit_sparse",
+  "config": {
+    "size": 23,
+    "spread": 16,
+    "yMin": -24,
+    "yMax": 16,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 1,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:bastnasite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": "geolosys:monazite_ore",
+          "chance": 0.375
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_bastnasite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": "geolosys:deepslate_monazite_ore",
+          "chance": 0.375
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:bastnasite_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:monazite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

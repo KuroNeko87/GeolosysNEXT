@@ -4,6 +4,10 @@
     "geolosys:malachite_ore",
     "geolosys:azurite_ore",
     "geolosys:deepslate_malachite_ore",
-    "geolosys:deepslate_azurite_ore"
+    "geolosys:deepslate_azurite_ore",
+    "geolosys:tetrahedrite_ore",
+    "geolosys:deepslate_tetrahedrite_ore",
+    "geolosys:chalcopyrite_ore",
+    "geolosys:deepslate_chalcopyrite_ore"
   ]
 }

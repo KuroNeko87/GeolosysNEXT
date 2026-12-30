@@ -1,0 +1,14 @@
+{
+  "name": "Uraninite",
+  "icon": "geolosys:uraninite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Uraninite",
+      "item": "geolosys:uraninite_ore",
+      "link_recipe": false,
+      "text": "This sparse deposit is found under cold biomes, between Y=-24 and Y=-4."
+    }
+  ]
+}

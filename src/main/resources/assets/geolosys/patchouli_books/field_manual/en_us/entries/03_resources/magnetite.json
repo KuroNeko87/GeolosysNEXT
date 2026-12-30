@@ -1,0 +1,14 @@
+{
+  "name": "Magnetite",
+  "icon": "geolosys:magnetite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Magnetite",
+      "item": "geolosys:magnetite_ore,geolosys:vanadium_magnetite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found anywhere in the overworld, between Y=-4 and Y=56. Contains Magnetite and Vanadium Magnetite."
+    }
+  ]
+}

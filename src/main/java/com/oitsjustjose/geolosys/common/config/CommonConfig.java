@@ -58,7 +58,7 @@ public class CommonConfig {
         COMMON_BUILDER.comment("Prospecting Options").push(CATEGORY_PROSPECTING);
         MAX_SAMPLES_PER_CHUNK = COMMON_BUILDER.comment("Maximum samples that can generate with each pluton within a chunk").defineInRange("maxSamplesPerChunk", 10, 1, 256);
         NUMBER_PLUTONS_PER_CHUNK = COMMON_BUILDER.comment("The number of times Geolosys will attempt to place plutons in a given chunk").defineInRange("numPlutonsPerChunk", 2, 1, Integer.MAX_VALUE);
-        CHUNK_SKIP_CHANCE = COMMON_BUILDER.comment("The upper limit of RNG for generating any pluton in a given chunk.\nLarger values indicate further distance between plutons.").defineInRange("chunkSkipChance", 0.9, 0.0, 1.0);
+        CHUNK_SKIP_CHANCE = COMMON_BUILDER.comment("The upper limit of RNG for generating any pluton in a given chunk.\nLarger values indicate further distance between plutons.").defineInRange("chunkSkipChance", 0.84, 0.0, 1.0);
         ENABLE_PRO_PICK = COMMON_BUILDER.comment("Enable the prospector's pickaxe").define("enableProPick", true);
         ENABLE_PRO_PICK_DMG = COMMON_BUILDER.comment("Allow the prospector's pick to get damaged").define("enableProPickDmg", false);
         PRO_PICK_DURABILITY = COMMON_BUILDER.comment("Max durability of a prospector's pick if damage is enabled").defineInRange("proPickDurability", 1024, 1, Integer.MAX_VALUE);

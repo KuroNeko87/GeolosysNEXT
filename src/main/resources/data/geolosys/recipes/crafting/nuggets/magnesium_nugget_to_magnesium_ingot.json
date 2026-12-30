@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "forge:nuggets/magnesium"
+    },
+    "i": {
+      "item": "geolosys:magnesium_nugget"
+    }
+  },
+  "result": {
+    "item": "geolosys:magnesium_ingot"
+  }
+}

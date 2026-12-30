@@ -1,0 +1,9 @@
+{
+  "parent": "geolosys:block/layered_ore_sample",
+  "textures": {
+    "particle": "minecraft:block/netherrack",
+    "stone": "minecraft:block/netherrack",
+    "base": "minecraft:block/netherrack",
+    "ore": "geolosys:block/overlay/pyrite"
+  }
+}

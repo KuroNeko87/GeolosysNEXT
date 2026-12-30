@@ -1,0 +1,74 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 40,
+    "yMin": -44,
+    "yMax": 16,
+    "biomeTag": "#geolosys:bears_nickel",
+    "generationWeight": 3,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:garnierite_ore",
+          "chance": 0.375
+        },
+        {
+          "block": "geolosys:nickel_ore",
+          "chance": 0.25
+        },
+        {
+          "block": "geolosys:cobaltite_ore",
+          "chance": 0.1875
+        },
+        {
+          "block": "geolosys:pentlandite_ore",
+          "chance": 0.125
+        },
+        {
+          "block": null,
+          "chance": 0.0625
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_garnierite_ore",
+          "chance": 0.375
+        },
+        {
+          "block": "geolosys:deepslate_nickel_ore",
+          "chance": 0.25
+        },
+        {
+          "block": "geolosys:deepslate_cobaltite_ore",
+          "chance": 0.1875
+        },
+        {
+          "block": "geolosys:deepslate_pentlandite_ore",
+          "chance": 0.125
+        },
+        {
+          "block": null,
+          "chance": 0.0625
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:garnierite_ore_sample",
+        "chance": 0.375
+      },
+      {
+        "block": "geolosys:nickel_ore_sample",
+        "chance": 0.25
+      },
+      {
+        "block": "geolosys:cobaltite_ore_sample",
+        "chance": 0.25
+      },
+      {
+        "block": "geolosys:pentlandite_ore_sample",
+        "chance": 0.125
+      }
+    ]
+  }
+}

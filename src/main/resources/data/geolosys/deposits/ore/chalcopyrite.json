@@ -1,0 +1,38 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 45,
+    "yMin": -54,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 2,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:chalcopyrite_ore",
+          "chance": 0.8125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_chalcopyrite_ore",
+          "chance": 0.8125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:chalcopyrite_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

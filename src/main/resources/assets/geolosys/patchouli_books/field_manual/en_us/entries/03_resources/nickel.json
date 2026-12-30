@@ -1,0 +1,14 @@
+{
+  "name": "Nickel",
+  "icon": "geolosys:garnierite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Nickel",
+      "item": "geolosys:garnierite_ore,geolosys:nickel_ore,geolosys:cobaltite_ore,geolosys:pentlandite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found under mountains, hills and dark forests, between Y=-44 and Y=16. Contains Garnierite, Nickel Ore, Cobaltite and Pentlandite."
+    }
+  ]
+}

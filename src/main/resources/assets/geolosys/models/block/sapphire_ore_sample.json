@@ -1,0 +1,9 @@
+{
+  "parent": "geolosys:block/layered_ore_sample",
+  "textures": {
+    "particle": "minecraft:block/stone",
+    "stone": "minecraft:block/gravel",
+    "base": "minecraft:block/stone",
+    "ore": "geolosys:block/overlay/sapphire"
+  }
+}

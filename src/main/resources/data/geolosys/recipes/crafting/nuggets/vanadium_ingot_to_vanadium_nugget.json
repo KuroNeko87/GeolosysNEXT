@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:vanadium_ingot"
+    }
+  ],
+  "result": {
+    "item": "geolosys:vanadium_nugget",
+    "count": 9
+  }
+}

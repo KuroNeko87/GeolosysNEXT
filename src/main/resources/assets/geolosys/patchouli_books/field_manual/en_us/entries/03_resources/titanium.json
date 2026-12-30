@@ -1,0 +1,14 @@
+{
+  "name": "Titanium",
+  "icon": "geolosys:ilmenite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Titanium",
+      "item": "geolosys:ilmenite_ore,geolosys:chromite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found anywhere in the overworld, between Y=-44 and Y=16. Contains Ilmenite and Chromite."
+    }
+  ]
+}

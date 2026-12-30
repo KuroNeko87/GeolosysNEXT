@@ -1,0 +1,14 @@
+{
+  "name": "Tungstate",
+  "icon": "geolosys:end_tungstate_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Tungstate",
+      "item": "geolosys:end_tungstate_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found in the End, between Y=16 and Y=56."
+    }
+  ]
+}

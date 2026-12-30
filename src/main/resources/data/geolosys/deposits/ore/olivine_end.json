@@ -1,0 +1,32 @@
+{
+  "type": "geolosys:deposit_sparse",
+  "config": {
+    "size": 19,
+    "spread": 16,
+    "yMin": 16,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_end",
+    "generationWeight": 5,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:end_olivine_ore",
+          "chance": 0.8125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:olivine_ore_sample",
+        "chance": 1.0
+      }
+    ],
+    "blockStateMatchers": [
+      "minecraft:end_stone"
+    ]
+  }
+}

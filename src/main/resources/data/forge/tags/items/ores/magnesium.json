@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "geolosys:magnesite_ore",
+    "geolosys:deepslate_magnesite_ore"
+  ]
+}

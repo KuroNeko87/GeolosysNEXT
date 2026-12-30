@@ -1,0 +1,31 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 36,
+    "yMin": 16,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_end",
+    "generationWeight": 5,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:end_sodalite_ore",
+          "chance": 0.6875
+        },
+        {
+          "block": null,
+          "chance": 0.3125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:sodalite_ore_sample",
+        "chance": 1.0
+      }
+    ],
+    "blockStateMatchers": [
+      "minecraft:end_stone"
+    ]
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "geolosys:vanadium_cluster"
+  },
+  "result": "geolosys:vanadium_ingot",
+  "experience": 0.7,
+  "cookingtime": 100
+}

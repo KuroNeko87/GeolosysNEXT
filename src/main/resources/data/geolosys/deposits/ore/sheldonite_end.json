@@ -1,0 +1,31 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 20,
+    "yMin": 16,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_end",
+    "generationWeight": 1,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:end_sheldonite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": null,
+          "chance": 0.375
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:sheldonite_ore_sample",
+        "chance": 1.0
+      }
+    ],
+    "blockStateMatchers": [
+      "minecraft:end_stone"
+    ]
+  }
+}

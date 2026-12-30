@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "geolosys:chromite_ore",
+    "geolosys:deepslate_chromite_ore"
+  ]
+}

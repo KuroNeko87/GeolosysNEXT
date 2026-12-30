@@ -1,0 +1,31 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 32,
+    "yMin": 16,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_end",
+    "generationWeight": 4,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:end_tungstate_ore",
+          "chance": 0.6875
+        },
+        {
+          "block": null,
+          "chance": 0.3125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:tungstate_ore_sample",
+        "chance": 1.0
+      }
+    ],
+    "blockStateMatchers": [
+      "minecraft:end_stone"
+    ]
+  }
+}

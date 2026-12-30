@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "geolosys:spodumene_ore",
+    "geolosys:deepslate_spodumene_ore",
+    "geolosys:lepidolite_ore",
+    "geolosys:deepslate_lepidolite_ore"
+  ]
+}

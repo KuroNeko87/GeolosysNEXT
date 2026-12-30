@@ -12,7 +12,22 @@
     "#forge:raw_materials/silver",
     "#forge:raw_materials/tin",
     "#forge:raw_materials/uranium",
-    "#forge:raw_materials/yellorium",
-    "#forge:raw_materials/zinc"
+    "#forge:raw_materials/zinc",
+    "#forge:raw_materials/antimony",
+    "#forge:raw_materials/cerium",
+    "#forge:raw_materials/chromium",
+    "#forge:raw_materials/chrome",
+    "#forge:raw_materials/cobalt",
+    "#forge:raw_materials/iridium",
+    "#forge:raw_materials/lithium",
+    "#forge:raw_materials/magnesium",
+    "#forge:raw_materials/manganese",
+    "#forge:raw_materials/molybdenum",
+    "#forge:raw_materials/palladium",
+    "#forge:raw_materials/tantalum",
+    "#forge:raw_materials/thorium",
+    "#forge:raw_materials/titanium",
+    "#forge:raw_materials/tungsten",
+    "#forge:raw_materials/vanadium"
   ]
 }

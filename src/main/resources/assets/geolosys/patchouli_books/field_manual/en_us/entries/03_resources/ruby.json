@@ -1,0 +1,14 @@
+{
+  "name": "Ruby",
+  "icon": "geolosys:ruby_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Ruby",
+      "item": "geolosys:ruby_ore",
+      "link_recipe": false,
+      "text": "This sparse deposit is found under deserts, savannas and badlands, between Y=-64 and Y=0."
+    }
+  ]
+}

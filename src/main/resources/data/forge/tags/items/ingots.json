@@ -8,6 +8,22 @@
     "#forge:ingots/aluminum",
     "#forge:ingots/nickel",
     "#forge:ingots/platinum",
-    "#forge:ingots/zinc"
+    "#forge:ingots/zinc",
+    "#forge:ingots/antimony",
+    "#forge:ingots/cerium",
+    "#forge:ingots/chromium",
+    "#forge:ingots/chrome",
+    "#forge:ingots/cobalt",
+    "#forge:ingots/iridium",
+    "#forge:ingots/lithium",
+    "#forge:ingots/magnesium",
+    "#forge:ingots/manganese",
+    "#forge:ingots/molybdenum",
+    "#forge:ingots/palladium",
+    "#forge:ingots/tantalum",
+    "#forge:ingots/thorium",
+    "#forge:ingots/titanium",
+    "#forge:ingots/tungsten",
+    "#forge:ingots/vanadium"
   ]
 }

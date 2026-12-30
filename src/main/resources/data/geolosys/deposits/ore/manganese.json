@@ -1,0 +1,50 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 32,
+    "yMin": -24,
+    "yMax": -4,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 1,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:pyrolusite_ore",
+          "chance": 0.5625
+        },
+        {
+          "block": "geolosys:tantalite_ore",
+          "chance": 0.3125
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_pyrolusite_ore",
+          "chance": 0.5625
+        },
+        {
+          "block": "geolosys:deepslate_tantalite_ore",
+          "chance": 0.3125
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:pyrolusite_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:tantalite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Chalcopyrite",
+  "icon": "geolosys:chalcopyrite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Chalcopyrite",
+      "item": "geolosys:chalcopyrite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found anywhere in the overworld, between Y=-54 and Y=56."
+    }
+  ]
+}

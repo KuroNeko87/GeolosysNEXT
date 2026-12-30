@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "geolosys:vanadium_magnetite_ore",
+    "geolosys:deepslate_vanadium_magnetite_ore"
+  ]
+}

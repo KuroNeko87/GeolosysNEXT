@@ -1,0 +1,14 @@
+{
+  "name": "Manganese",
+  "icon": "geolosys:pyrolusite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Manganese",
+      "item": "geolosys:pyrolusite_ore,geolosys:tantalite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found anywhere in the overworld, between Y=-24 and Y=-4. Contains Pyrolusite and Tantalite."
+    }
+  ]
+}

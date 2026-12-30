@@ -1,0 +1,14 @@
+{
+  "name": "Rare Earth",
+  "icon": "geolosys:bastnasite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Rare Earth",
+      "item": "geolosys:bastnasite_ore,geolosys:monazite_ore",
+      "link_recipe": false,
+      "text": "This sparse deposit is found anywhere in the overworld, between Y=-24 and Y=16. Contains Bastnäsite and Monazite."
+    }
+  ]
+}

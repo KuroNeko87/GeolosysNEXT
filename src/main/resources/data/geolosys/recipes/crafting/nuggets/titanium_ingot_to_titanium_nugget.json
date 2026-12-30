@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:titanium_ingot"
+    }
+  ],
+  "result": {
+    "item": "geolosys:titanium_nugget",
+    "count": 9
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "Olivine",
+  "icon": "geolosys:end_olivine_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Olivine",
+      "item": "geolosys:end_olivine_ore",
+      "link_recipe": false,
+      "text": "This sparse deposit is found in the End, between Y=16 and Y=56."
+    }
+  ]
+}

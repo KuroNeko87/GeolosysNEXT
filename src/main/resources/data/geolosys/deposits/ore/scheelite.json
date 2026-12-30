@@ -1,0 +1,38 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 36,
+    "yMin": -24,
+    "yMax": 36,
+    "biomeTag": "#minecraft:is_mountain",
+    "generationWeight": 2,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:scheelite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": null,
+          "chance": 0.375
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_scheelite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": null,
+          "chance": 0.375
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:scheelite_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

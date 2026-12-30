@@ -1,0 +1,51 @@
+{
+  "type": "geolosys:deposit_layer",
+  "config": {
+    "radius": 5,
+    "depth": 4,
+    "yMin": 36,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 1,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:spodumene_ore",
+          "chance": 0.5
+        },
+        {
+          "block": "geolosys:lepidolite_ore",
+          "chance": 0.3125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_spodumene_ore",
+          "chance": 0.5
+        },
+        {
+          "block": "geolosys:deepslate_lepidolite_ore",
+          "chance": 0.3125
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:spodumene_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:lepidolite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

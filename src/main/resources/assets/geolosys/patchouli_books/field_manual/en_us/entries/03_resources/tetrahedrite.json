@@ -1,0 +1,14 @@
+{
+  "name": "Tetrahedrite",
+  "icon": "geolosys:tetrahedrite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Tetrahedrite",
+      "item": "geolosys:tetrahedrite_ore,geolosys:stibnite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found under mountains, hills, jungles and swamps, between Y=0 and Y=76. Contains Tetrahedrite and Stibnite."
+    }
+  ]
+}

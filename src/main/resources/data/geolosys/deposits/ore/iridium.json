@@ -1,0 +1,38 @@
+{
+  "type": "geolosys:deposit_dike",
+  "config": {
+    "baseRadius": 2,
+    "yMin": -62,
+    "yMax": -46,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 1,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:iridium_ore",
+          "chance": 0.375
+        },
+        {
+          "block": null,
+          "chance": 0.625
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_iridium_ore",
+          "chance": 0.375
+        },
+        {
+          "block": null,
+          "chance": 0.625
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:iridium_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

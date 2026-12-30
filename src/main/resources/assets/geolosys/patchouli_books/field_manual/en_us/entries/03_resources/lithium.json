@@ -1,0 +1,14 @@
+{
+  "name": "Lithium",
+  "icon": "geolosys:spodumene_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Lithium",
+      "item": "geolosys:spodumene_ore,geolosys:lepidolite_ore",
+      "link_recipe": false,
+      "text": "This layer deposit is found anywhere in the overworld, between Y=36 and Y=56. Contains Spodumene and Lepidolite."
+    }
+  ]
+}

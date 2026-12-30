@@ -1,0 +1,50 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 44,
+    "yMin": -4,
+    "yMax": 56,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 2,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:magnetite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": "geolosys:vanadium_magnetite_ore",
+          "chance": 0.25
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_magnetite_ore",
+          "chance": 0.625
+        },
+        {
+          "block": "geolosys:deepslate_vanadium_magnetite_ore",
+          "chance": 0.25
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:magnetite_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:vanadium_magnetite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

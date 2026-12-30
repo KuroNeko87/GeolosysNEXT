@@ -1,0 +1,14 @@
+{
+  "name": "Iridium",
+  "icon": "geolosys:iridium_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Iridium",
+      "item": "geolosys:iridium_ore",
+      "link_recipe": false,
+      "text": "This dike deposit is found anywhere in the overworld, between Y=-62 and Y=-46."
+    }
+  ]
+}

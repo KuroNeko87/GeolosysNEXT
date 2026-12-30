@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": ["geolosys:galena_ore", "geolosys:deepslate_galena_ore"]
+  "values": [
+    "geolosys:galena_ore",
+    "geolosys:deepslate_galena_ore",
+    "geolosys:wulfenite_ore",
+    "geolosys:deepslate_wulfenite_ore"
+  ]
 }

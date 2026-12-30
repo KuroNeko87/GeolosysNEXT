@@ -1,4 +1,10 @@
 {
   "replace": false,
-  "values": ["geolosys:ancient_debris_ore"]
+  "values": [
+    "geolosys:ancient_debris_ore",
+    "geolosys:iridium_ore",
+    "geolosys:deepslate_iridium_ore",
+    "geolosys:end_sheldonite_ore",
+    "geolosys:end_olivine_ore"
+  ]
 }

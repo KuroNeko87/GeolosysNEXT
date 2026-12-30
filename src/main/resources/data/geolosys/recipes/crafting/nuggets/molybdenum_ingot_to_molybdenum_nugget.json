@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "geolosys:molybdenum_ingot"
+    }
+  ],
+  "result": {
+    "item": "geolosys:molybdenum_nugget",
+    "count": 9
+  }
+}

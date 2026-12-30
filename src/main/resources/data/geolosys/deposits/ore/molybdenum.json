@@ -1,0 +1,50 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 30,
+    "yMin": -24,
+    "yMax": 36,
+    "biomeTag": "#forge:is_dry/overworld",
+    "generationWeight": 2,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:wulfenite_ore",
+          "chance": 0.4375
+        },
+        {
+          "block": "geolosys:molybdenite_ore",
+          "chance": 0.375
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_wulfenite_ore",
+          "chance": 0.4375
+        },
+        {
+          "block": "geolosys:deepslate_molybdenite_ore",
+          "chance": 0.375
+        },
+        {
+          "block": null,
+          "chance": 0.1875
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:wulfenite_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:molybdenite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "sss",
+    "sis",
+    "sss"
+  ],
+  "key": {
+    "s": {
+      "tag": "forge:nuggets/cerium"
+    },
+    "i": {
+      "item": "geolosys:cerium_nugget"
+    }
+  },
+  "result": {
+    "item": "geolosys:cerium_ingot"
+  }
+}

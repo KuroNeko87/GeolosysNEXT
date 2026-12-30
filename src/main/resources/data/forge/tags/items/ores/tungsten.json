@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "geolosys:scheelite_ore",
+    "geolosys:deepslate_scheelite_ore",
+    "geolosys:end_tungstate_ore"
+  ]
+}

@@ -1,4 +1,13 @@
 {
   "replace": false,
-  "values": ["geolosys:limonite_ore", "geolosys:deepslate_limonite_ore"]
+  "values": [
+    "geolosys:limonite_ore",
+    "geolosys:deepslate_limonite_ore",
+    "geolosys:nickel_ore",
+    "geolosys:deepslate_nickel_ore",
+    "geolosys:pentlandite_ore",
+    "geolosys:deepslate_pentlandite_ore",
+    "geolosys:garnierite_ore",
+    "geolosys:deepslate_garnierite_ore"
+  ]
 }

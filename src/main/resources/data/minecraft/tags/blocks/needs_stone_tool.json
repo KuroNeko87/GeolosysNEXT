@@ -9,6 +9,17 @@
     "geolosys:malachite_ore",
     "geolosys:nether_gold_ore",
     "geolosys:quartz_ore",
-    "geolosys:sphalerite_ore"
+    "geolosys:sphalerite_ore",
+    "geolosys:chalcopyrite_ore",
+    "geolosys:deepslate_chalcopyrite_ore",
+    "geolosys:magnetite_ore",
+    "geolosys:deepslate_magnetite_ore",
+    "geolosys:pyrolusite_ore",
+    "geolosys:deepslate_pyrolusite_ore",
+    "geolosys:lepidolite_ore",
+    "geolosys:deepslate_lepidolite_ore",
+    "geolosys:magnesite_ore",
+    "geolosys:deepslate_magnesite_ore",
+    "geolosys:nether_pyrite_ore"
   ]
 }

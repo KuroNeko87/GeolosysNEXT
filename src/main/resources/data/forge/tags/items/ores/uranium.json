@@ -1,4 +1,9 @@
 {
   "replace": false,
-  "values": ["geolosys:autunite_ore", "geolosys:deepslate_autunite_ore"]
+  "values": [
+    "geolosys:autunite_ore",
+    "geolosys:deepslate_autunite_ore",
+    "geolosys:uraninite_ore",
+    "geolosys:deepslate_uraninite_ore"
+  ]
 }

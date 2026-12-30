@@ -4,6 +4,9 @@
     "geolosys:hematite_ore",
     "geolosys:limonite_ore",
     "geolosys:deepslate_hematite_ore",
-    "geolosys:deepslate_limonite_ore"
+    "geolosys:deepslate_limonite_ore",
+    "geolosys:magnetite_ore",
+    "geolosys:deepslate_magnetite_ore",
+    "geolosys:nether_pyrite_ore"
   ]
 }

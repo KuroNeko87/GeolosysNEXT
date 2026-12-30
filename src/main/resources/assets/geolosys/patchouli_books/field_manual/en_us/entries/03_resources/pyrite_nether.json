@@ -1,0 +1,14 @@
+{
+  "name": "Pyrite",
+  "icon": "geolosys:nether_pyrite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Pyrite",
+      "item": "geolosys:nether_pyrite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found in the Nether, between Y=10 and Y=64."
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:blasting",
+  "ingredient": {
+    "item": "geolosys:cobalt_cluster"
+  },
+  "result": "geolosys:cobalt_ingot",
+  "experience": 0.7,
+  "cookingtime": 100
+}

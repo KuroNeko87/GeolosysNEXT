@@ -1,0 +1,7 @@
+{
+  "parent": "geolosys:block/layered_ore",
+  "textures": {
+    "base": "minecraft:block/deepslate",
+    "ore": "geolosys:block/overlay/spodumene"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "geolosys:block/chromite_ore_sample"
+    }
+  }
+}

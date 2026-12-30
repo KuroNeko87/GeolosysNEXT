@@ -1,0 +1,7 @@
+{
+  "parent": "geolosys:block/layered_ore",
+  "textures": {
+    "base": "minecraft:block/stone",
+    "ore": "geolosys:block/overlay/chalcopyrite"
+  }
+}

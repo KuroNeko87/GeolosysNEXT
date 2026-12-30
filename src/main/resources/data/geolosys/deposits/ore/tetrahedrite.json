@@ -1,0 +1,50 @@
+{
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 45,
+    "yMin": 0,
+    "yMax": 76,
+    "biomeTag": "#geolosys:bears_tetrahedrite",
+    "generationWeight": 4,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:tetrahedrite_ore",
+          "chance": 0.6875
+        },
+        {
+          "block": "geolosys:stibnite_ore",
+          "chance": 0.1875
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_tetrahedrite_ore",
+          "chance": 0.6875
+        },
+        {
+          "block": "geolosys:deepslate_stibnite_ore",
+          "chance": 0.1875
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:tetrahedrite_ore_sample",
+        "chance": 0.625
+      },
+      {
+        "block": "geolosys:stibnite_ore_sample",
+        "chance": 0.375
+      }
+    ]
+  }
+}

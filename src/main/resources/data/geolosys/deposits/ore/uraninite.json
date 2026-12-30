@@ -1,0 +1,39 @@
+{
+  "type": "geolosys:deposit_sparse",
+  "config": {
+    "size": 18,
+    "spread": 16,
+    "yMin": -24,
+    "yMax": -4,
+    "biomeTag": "#forge:is_cold/overworld",
+    "generationWeight": 2,
+    "blocks": {
+      "default": [
+        {
+          "block": "geolosys:uraninite_ore",
+          "chance": 0.875
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "geolosys:deepslate_uraninite_ore",
+          "chance": 0.875
+        },
+        {
+          "block": null,
+          "chance": 0.125
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:uraninite_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

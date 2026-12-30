@@ -1,0 +1,14 @@
+{
+  "name": "Sheldonite",
+  "icon": "geolosys:end_sheldonite_ore",
+  "category": "geolosys:03_resources",
+  "pages": [
+    {
+      "type": "spotlight",
+      "title": "Sheldonite",
+      "item": "geolosys:end_sheldonite_ore",
+      "link_recipe": false,
+      "text": "This dense deposit is found in the End, between Y=16 and Y=56."
+    }
+  ]
+}
