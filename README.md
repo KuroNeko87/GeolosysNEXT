@@ -31,6 +31,18 @@ It uses the same mod id (`geolosys`), so it replaces the original jar; don't ins
 
 Chromium, iridium, molybdenum, tantalum, titanium, tungsten and vanadium clusters need a blast furnace.
 
+## Prospecting
+
+Samples on the surface tell you which ore is below. Prospector's picks tell you where.
+
+| Pick | Uses | Names ores within | Senses ore in |
+|---|---|---|---|
+| Copper | 190 | 8 blocks, 5x5 area | Its chunk |
+| Iron | 250 | 12 blocks, 5x5 area | Its chunk |
+| Gold | 32 | 12 blocks, 9x9 area | 3x3 chunks, with the direction |
+
+Everything here can be changed in `config/geolosys-common.toml`.
+
 ## Changing the generation
 
 Every deposit is a JSON file in `data/geolosys/deposits/ore/`, which a datapack can override. How often deposits appear is `chunkSkipChance` in `config/geolosys-common.toml`.

@@ -9,7 +9,7 @@
 | Tag, recipe and loot folders | `tags/items`, `recipes`, `loot_tables` | `tags/item`, `recipe`, `loot_table` |
 | Biome tags in `biomeTag` | `#forge:is_...` | `#c:is_...` |
 | Burn times | Fixed | Data map `neoforge:furnace_fuels` |
-| Config | `geolosys-common.toml` | Same file; seven options without effect are gone, see docs/config-map.csv |
+| Config | `geolosys-common.toml` | Same file; options without effect are gone, see docs/config-map.csv |
 
 **Datapacks written for the original Geolosys 8.x** use the same deposit format and should load. Its extra fields `averageSamplesPerChunk` and `replacerTag` are ignored. This was checked by reading its files, not by a test.
 
