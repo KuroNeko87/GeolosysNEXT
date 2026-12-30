@@ -1,4 +1,4 @@
-# Release checklist: 1.21.1 7.2.0
+# Release checklist: 1.21.1 7.3.0
 
 - [x] Clean checkout builds and passes the automated checks
 - [x] Licence, credits and changelog are current
@@ -6,6 +6,8 @@
 - [ ] Decide on the vanilla texture overrides, see LICENSE_AUDIT.md
 - [ ] Dedicated server started once with the finished jar
 - [ ] Final jar rebuilt from the tagged commit, checksum recorded
+- [ ] A person followed the guide unaided (T-AUTHOR)
+- [ ] Wiki copy and example ZIP rebuilt with `scripts/package_docs.py`
 - [ ] KuroNeko87 approves tagging and publication
 
 ## Known limitations for the release page

@@ -24,3 +24,6 @@ Severity: S1 crash or data loss, S2 wrong gameplay, S3 minor.
 | BUG-M2-06 | S3 | Sample count didn't follow deposit size: size 40 gave 4, size 39 gave 10 (upstream) | 7.2.0 | T-DEP-4 |
 | BUG-M2-07 | S3 | One anvil sound per ore block found (upstream) | 7.2.0 | By reading the code only |
 | BUG-N0-01 | S2 | Galena missing from meadows and snowy plains after the tag change (found during the port, never shipped) | 7.1.1 for 1.21.1 | Biome comparison in N1 |
+| BUG-M4-01 | S1 | A deposit file that isn't a `{...}` block could stop all datapacks from loading (upstream) | 7.3.0 | T-DATA-3 |
+| BUG-M4-02 | S3 | Messages about faulty deposits didn't name the file (upstream) | 7.3.0 | T-DATA-3 |
+| BUG-M4-03 | S3 | Chances such as 0.1 + 0.2 + 0.7 were rejected; `deepslate` without `minecraft:` was silently ignored (upstream) | 7.3.0 | T-DATA-3 |

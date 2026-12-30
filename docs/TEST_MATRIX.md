@@ -6,7 +6,7 @@ python scripts/verify.py server client packaged
 
 Needs Java 21. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
-Recorded run: `20261230T063431Z`, source `cebe3dcb83fee9f52bb165ab7b39d54352ab804d` from a clean checkout, Linux x86_64, NeoForge 21.1.248, 3.5 GB heap, software rendering. Result: **40 of 40 pass** (server checks ran against the finished jar with only the verification mod installed).
+**7.3.0, 45 of 45 pass.** Tested source `4b74d4b542a3e153f34ed382a2b00ef9ca0aac82` from a clean checkout. Run `20261230T072011Z`, 45 of 45, server checks against the finished jar. Later commits change one line of test code and the records.
 
 | Test | What | Result |
 |---|---|---|
@@ -21,6 +21,11 @@ Recorded run: `20261230T063431Z`, source `cebe3dcb83fee9f52bb165ab7b39d54352ab80
 | T-TAG-1 | Common tags and sample ground | Pass |
 | T-DEP-1 to -4 | 47 deposits load, none places air, no unused sample, sample counts | Pass |
 | T-BAD-1 | Malformed deposits: height, weights, missing keys, spread, unknown block | Pass |
+| T-DATA-1 | The example ZIP: titanium changed, diorite off, new deposit loaded, Create deposit skipped without Create | Pass |
+| T-DATA-2 | The new deposit generates in the world with its samples | Pass |
+| T-DATA-3 | 11 typical mistakes are named with file and field; the other deposits stay | Pass |
+| T-DATA-4 | Without the datapacks everything is back to the defaults | Pass |
+| T-DOC-1 | Links, headings, JSON, settings and the ore list in the docs match the code; the ZIP matches its source | Pass |
 | T-USE-1 | Pick finds an ore 3 blocks down | Pass |
 | T-PICK-1 to -5 | Uses (gold breaks on use 32), exact reach of the close scan, chunk signal without ore names, repair, Unbreaking, Mending | Pass |
 | T-USE-2, -3 | Samples: right-click, lost support | Pass |
@@ -33,7 +38,7 @@ Recorded run: `20261230T063431Z`, source `cebe3dcb83fee9f52bb165ab7b39d54352ab80
 | T-CLIENT-3, -4 | Real client: "Found Ruby Ore down from you", depth display | Pass |
 | T-CLIENT-5 | Real client: "Strong signal to the east, above you" from a gold pick | Pass |
 
-Measured ore per chunk: Overworld 109.5, Nether 23.8, End 7.8. These vary a lot with the seed because a few deposit types hold over 1,000 blocks.
+Measured ore per chunk: Overworld 100.6, Nether 24.5, End 8.0 These vary a lot with the seed because a few deposit types hold over 1,000 blocks.
 
 **Control run:** on 7.1.0 T-LOOT-4 and T-DEP-2 fail and T-BAD-1 stops with an error, so they do detect the bugs fixed in 7.1.1.
 **Patchouli:** tested with 7.1.1 only: the finished jar with Patchouli 1.21.1-93 passed all server checks, including the Field Manual recipe. The rewritten pick page of 7.2.0 has not been opened in game.
@@ -49,3 +54,5 @@ Measured ore per chunk: Overworld 109.5, Nether 23.8, End 7.8. These vary a lot 
 | World upgraded from 1.20.1 | No sample world | N2 |
 | NeoForge versions other than 21.1.248 | One version tested | N2 |
 | Languages other than English | Added ores show English names there | Unscheduled |
+| T-AUTHOR: a person installs, changes and repairs a datapack with only the guide | Needs a person who hasn't seen the code | N2 |
+| A deposit for another mod with that mod installed | Only the case without the mod is tested | N2 |

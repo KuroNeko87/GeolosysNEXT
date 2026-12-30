@@ -10,5 +10,6 @@
 | N2 | Proven in a real 1.21.1 pack | N1 | Hand-played checklist passes in a copy of the pack | planned | BUG-N1-01 | [N2](milestones/N2.md) |
 | R1 | Published 1.21.1 version | N2 | Release checklist complete, publication approved | planned | - | - |
 | M3 | Three prospector's picks that point the way, while samples tell the ore | N1 | Reach, uses, signal and samples as decided | verified | - | [M3](milestones/M3.md) |
+| M4 | Change, add or turn off deposits with a datapack, and find mistakes from the log | M3 | Example pack and 11 typical mistakes behave as the guide says | verified | T-AUTHOR | [M4](milestones/M4.md) |
 
-M3 was made on both branches at the same time, after the port.
+M3 and M4 were made on both branches at the same time, after the port.

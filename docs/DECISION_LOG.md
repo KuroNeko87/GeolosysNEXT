@@ -26,3 +26,8 @@
 | D-N0-06 | Options without any effect are not carried over | Keep them | They mislead. They never did anything on 1.20.1 | config-map.csv lists them |
 | D-N0-07 | Class names from 1.20.1 are kept, including `DepositCapability` | Rename for the new system | Fixes can be moved between branches easily | |
 | D-R1-01 | All commits of this fork carry the owner's GitHub no-reply address with its number | Correct only new commits | Nothing had been pushed yet, so history could be corrected safely | Commit ids changed, contents didn't. Test logs name the old ids: 9e32735b is now 2f29bbe8; d827c886 is now cebe3dcb |
+| D-M4-01 | A deposit is turned off with `"enabled": false`; an empty file `{}` still works | Only `{}`, as the code happened to allow | Readable, and existing datapacks keep working | |
+| D-M4-02 | Conditions use the loader's own keys, as in recipes | Own field for the mod id | Pack makers already know them, and every condition type works | Key: `neoforge:conditions` |
+| D-M4-03 | Options that nothing reads are removed | Keep them, or make them work | A setting without effect misleads. Making them work would change the game | Old lines disappear from the config file |
+| D-M4-04 | The guide lives in `docs/wiki`, the same text on both branches, and is exported to the GitHub wiki | Write in the GitHub wiki | Readable without the wiki and checked by T-DOC-1 | Change it on both branches |
+| D-M4-05 | The home of the fork is `KuroNeko87/GeolosysNEXT`. The mod is still called Geolosys Unofficial | Rename the mod | Repository chosen by KuroNeko87 | Links in the mod and the guide point there |

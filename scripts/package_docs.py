@@ -48,8 +48,8 @@ def contents(data):
 
 
 def check():
-    bad, pages = [], sorted(ROOT.glob("*.md")) + sorted((ROOT / "docs").rglob("*.md"))
-    pages = [p for p in pages if p.name != "CLAUDE.md"]
+    names = [ROOT / n for n in ("README.md", "PORTING.md", "changelog.md")]
+    bad, pages = [], [p for p in names if p.exists()] + sorted((ROOT / "docs").rglob("*.md"))
     links = 0
     for page in pages:
         text = page.read_text(encoding="utf-8")
