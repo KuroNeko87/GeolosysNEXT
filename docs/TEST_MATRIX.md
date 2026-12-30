@@ -6,6 +6,8 @@ python scripts/verify.py server client
 
 Needs Java 17. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
+**7.3.1:** build, docs and client checks pass, 7 of 7 (run `20261230T074228Z`, source `6d016b1c`). Apart from the version, the jar differs from 7.3.0 only in the removed vanilla textures, so the server checks below still apply.
+
 **7.3.0, 45 of 45 pass.** Tested source `9b8a96b1bb2e04689e30bce63907de39d8524166` from a clean checkout. Server checks: run `20261230T072807Z`, 40 of 40. Client checks: run `20261230T072013Z` on `075eda69`, 5 of 5; the two commits differ only in one line of test code. One earlier attempt on 1.20.1 failed because a new check counted debug messages and the machine ran out of memory; neither was a fault of the mod.
 
 | Test | What | Result |
