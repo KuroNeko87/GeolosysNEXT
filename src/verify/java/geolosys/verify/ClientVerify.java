@@ -94,6 +94,12 @@ public class ClientVerify {
             String text = msg == null ? "" : msg.getString();
             Verify.check("T-CLIENT-3", text.contains("Ruby") && text.contains("down"), "client shows: " + text);
             Verify.check("T-CLIENT-4", mc.player.getMainHandItem().getItem() instanceof ProPickItem, "pick in hand for the depth display picture");
+            // tags only exist once a world is loaded
+            boolean before = mc.options.advancedItemTooltips;
+            mc.options.advancedItemTooltips = true;
+            String tip = new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.get(Platform.rl("geolosys:tin_ingot"))).getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.Default.ADVANCED).stream().map(net.minecraft.network.chat.Component::getString).toList().toString();
+            mc.options.advancedItemTooltips = before;
+            Verify.check("T-CLIENT-6", tip.contains("#c:ingots/tin"), "advanced tooltip lists tags: " + tip);
             shot(mc, "pick");
         }
         if (ticks == 230) mc.getSingleplayerServer().execute(() -> {
@@ -163,11 +169,6 @@ public class ClientVerify {
             }
         Verify.checkEmpty("T-CLIENT-1", n + " block states and items have a model and textures", bad);
         Verify.checkEmpty("T-CLIENT-2", "every block and item has an English name", names);
-        boolean before = mc.options.advancedItemTooltips;
-        mc.options.advancedItemTooltips = true;
-        String tip = new net.minecraft.world.item.ItemStack(BuiltInRegistries.ITEM.get(Platform.rl("geolosys:tin_ingot"))).getTooltipLines(Item.TooltipContext.of(mc.level), mc.player, net.minecraft.world.item.TooltipFlag.Default.ADVANCED).stream().map(net.minecraft.network.chat.Component::getString).toList().toString();
-        mc.options.advancedItemTooltips = before;
-        Verify.check("T-CLIENT-6", tip.contains("#c:ingots/tin"), "advanced tooltip lists tags: " + tip);
     }
 
     private static boolean broken(BakedModel m, BlockState s, RandomSource random) {

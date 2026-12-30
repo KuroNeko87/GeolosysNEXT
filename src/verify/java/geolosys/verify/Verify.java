@@ -477,8 +477,12 @@ public final class Verify {
         expect(bad, use(player, level, rock, gold), "nonefound_surface");
         ore(level, rock.offset(32, -40, 0), 100, false);
         ore(level, rock.offset(4, -40, 4), 10, true);
-        CommonConfig.CHUNK_SCAN_NAMES_ORES.set(true);
-        String named = use(player, level, rock, iron);
+        // writing the file makes the loader read it again in the background, which can undo the change once
+        String named = "signal";
+        for (int i = 0; i < 20 && named.contains("signal"); i++) {
+            CommonConfig.CHUNK_SCAN_NAMES_ORES.set(true);
+            named = use(player, level, rock, iron);
+        }
         CommonConfig.CHUNK_SCAN_NAMES_ORES.set(false);
         if (named.contains("signal")) bad.add("chunkScanNamesOres ignored: " + named);
         ore(level, rock.offset(4, -40, 4), 10, false);

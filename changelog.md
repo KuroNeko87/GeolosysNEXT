@@ -2,7 +2,13 @@
 
 ## 7.3.2
 
-Plays exactly like 7.3.1. The jar no longer contains its build time, so the same source always gives an identical file.
+### Fixed:
+
+- Vanilla deepslate diamonds still generated, about 4 per chunk. Minecraft got a new diamond feature after 1.20.1, which the original's list doesn't contain
+
+### Changed:
+
+- The same source always gives an identical jar
 
 ## 7.3.1
 
