@@ -45,6 +45,9 @@ def main():
     build_ok = "BUILD SUCCESSFUL" in gradle("build", "build")
     jars = sorted((ROOT / "build/libs").glob("*.jar")) if build_ok else []
     rows, failed = [("build", "PASS" if build_ok else "FAIL", "BUILD", "gradlew build")], not build_ok
+    docs = subprocess.run([sys.executable, str(ROOT / "scripts/package_docs.py"), "--check"], capture_output=True, text=True, encoding="utf-8")
+    rows.append(("docs", "FAIL" if docs.returncode else "PASS", "T-DOC-1", (docs.stdout or docs.stderr).strip().replace("\n", "; ")))
+    failed |= bool(docs.returncode)
     for s in suites:
         if s == "client":
             run = ROOT / "build/verify-client"

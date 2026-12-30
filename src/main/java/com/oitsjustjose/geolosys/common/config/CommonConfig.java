@@ -14,7 +14,6 @@ public class CommonConfig {
     public static final ModConfigSpec COMMON_CONFIG;
     private static final Builder COMMON_BUILDER = new Builder();
     public static ModConfigSpec.BooleanValue DEBUG_WORLD_GEN;
-    public static ModConfigSpec.BooleanValue ADVANCED_DEBUG_WORLD_GEN;
     public static ModConfigSpec.BooleanValue REMOVE_VEIN_ORES;
     public static ModConfigSpec.DoubleValue CHUNK_SKIP_CHANCE;
     public static ModConfigSpec.IntValue MAX_SAMPLES_PER_CHUNK;
@@ -37,7 +36,6 @@ public class CommonConfig {
     private static void init() {
         COMMON_BUILDER.comment("Feature Control").push(CATEGORY_FEATURE_CONTROL);
         DEBUG_WORLD_GEN = COMMON_BUILDER.comment("Output info into the logs when generating Geolosys deposits").define("debugWorldgen", false);
-        ADVANCED_DEBUG_WORLD_GEN = COMMON_BUILDER.comment("Outputs really advanced info when generating deposits.").define("advancedDebugWorldGen", false);
         REMOVE_VEIN_ORES = COMMON_BUILDER.comment("Setting this to true will flat out replace all Vein blocks (Copper + Granite Veins and Iron + Tuff Veins)\n Otherwise, setting to false will allow you to replace vanilla ores associated with ore veins with geolosys equivalents.").define("removeVeinOres", false);
         DEFAULT_REPLACEMENT_MATS = COMMON_BUILDER.comment("The fallback materials which a Deposit can replace if they're not specified by the deposit itself\n" + "Format: Comma-delimited set of <modid:block> (see default for example)").defineList("defaultReplacementMaterials", stoneIshMaterials, rawName -> rawName instanceof String);
         COMMON_BUILDER.pop();

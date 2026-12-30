@@ -1,6 +1,6 @@
 file,option,default,effect,state on this version
 geolosys-common.toml,debugWorldgen,false,Logs each deposit,same
-geolosys-common.toml,advancedDebugWorldGen,false,None found,same
+geolosys-common.toml,advancedDebugWorldGen,false,"None, not read by any code",removed in 7.3.0
 geolosys-common.toml,removeVeinOres,false,Large vanilla ore veins become stone instead of Geolosys ore,same
 geolosys-common.toml,defaultReplacementMaterials,10 rocks,Rocks a deposit may replace when it names none,same
 geolosys-common.toml,maxSamplesPerChunk,10,Upper limit of samples per deposit,same

@@ -1,0 +1,44 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    }
+  ],
+  "type": "geolosys:deposit_dense",
+  "config": {
+    "size": 30,
+    "yMin": -20,
+    "yMax": 40,
+    "biomeTag": "#minecraft:is_overworld",
+    "generationWeight": 2,
+    "blocks": {
+      "default": [
+        {
+          "block": "create:zinc_ore",
+          "chance": 0.75
+        },
+        {
+          "block": null,
+          "chance": 0.25
+        }
+      ],
+      "minecraft:deepslate": [
+        {
+          "block": "create:deepslate_zinc_ore",
+          "chance": 0.75
+        },
+        {
+          "block": null,
+          "chance": 0.25
+        }
+      ]
+    },
+    "samples": [
+      {
+        "block": "geolosys:sphalerite_ore_sample",
+        "chance": 1.0
+      }
+    ]
+  }
+}

@@ -11,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
+import net.neoforged.neoforge.event.TagsUpdatedEvent;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -30,6 +31,11 @@ public class Geolosys {
         REGISTRY.RegisterAll(modBus);
         modBus.addListener(ProspectingPayload::register);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent evt) -> evt.addListener(new WorldGenDataLoader()));
+        NeoForge.EVENT_BUS.addListener((TagsUpdatedEvent evt) -> {
+            if (evt.getUpdateCause() == TagsUpdatedEvent.UpdateCause.SERVER_DATA_LOAD) {
+                WorldGenDataLoader.warnAboutEmptyBiomeTags(evt.getRegistryAccess());
+            }
+        });
     }
 
     public static Geolosys getInstance() {

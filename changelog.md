@@ -1,5 +1,29 @@
 # Geolosys Unofficial Changelog (1.21.1)
 
+## 7.3.0
+
+### Added:
+
+- Datapacks can turn a deposit off with `"enabled": false`, or load it only if another mod is installed
+- A guide for players, servers and pack makers in `docs/wiki`, and an example datapack that changes, adds and turns off deposits
+- The log warns when no biome has the tag of a deposit, so it would never generate
+
+### Changed:
+
+- Messages about faulty deposits name the file, the field and what is wrong
+- One line in the log sums up the loaded deposits, instead of two lines per deposit
+- `scripts/convert.py` writes a converted copy instead of changing your files, and also converts from 1.20.1 to 1.21.1
+
+### Fixed:
+
+- A deposit file that wasn't a `{...}` block, or had the wrong kind of value in some places, could stop all datapacks from loading
+- Chances such as 0.1 + 0.2 + 0.7 were rejected because of rounding
+- `deepslate` as a rock name in `blocks` was silently ignored. It now means `minecraft:deepslate`
+
+### Removed:
+
+- Options that never did anything: `advancedDebugWorldGen`
+
 ## 7.2.0
 
 ### Added:

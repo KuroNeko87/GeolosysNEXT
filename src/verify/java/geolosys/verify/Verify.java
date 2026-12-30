@@ -5,6 +5,7 @@ import com.oitsjustjose.geolosys.api.GeolosysAPI;
 import com.oitsjustjose.geolosys.api.world.AbstractDeposit;
 import com.oitsjustjose.geolosys.api.world.deposits.*;
 import com.oitsjustjose.geolosys.common.config.CommonConfig;
+import com.oitsjustjose.geolosys.common.data.WorldGenDataLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -52,6 +53,7 @@ public final class Verify {
             interactions(server.overworld());
             picks(server.overworld());
             Platform.extraChecks(server);
+            datapacks(server);
             generation(server);
             Platform.persistence(server);
         } catch (Throwable t) {
@@ -293,6 +295,98 @@ public final class Verify {
         AbstractDeposit unknown = dense(ok.replace("geolosys:ruby_ore", "nomod:missing"));
         if (unknown == null || unknown.getAllOres().stream().anyMatch(Objects::nonNull)) bad.add("unknown block not ignored");
         checkEmpty("T-BAD-1", "malformed deposits", bad);
+    }
+
+    // T-DATA: what a pack maker does: install the example, make mistakes, take everything out again
+    private static void datapacks(MinecraftServer server) throws Exception {
+        Path packs = server.getWorldPath(net.minecraft.world.level.storage.LevelResource.DATAPACK_DIR);
+        Files.createDirectories(packs);
+        Path example;
+        try (var list = Files.list(Path.of("../../examples"))) {
+            example = list.filter(p -> p.toString().endsWith(".zip")).findFirst().orElseThrow();
+        }
+        String zip = example.getFileName().toString();
+        Files.copy(example, packs.resolve(zip), StandardCopyOption.REPLACE_EXISTING);
+        List<String> bad = new ArrayList<>();
+
+        String log = reload(server, zip);
+        var loaded = WorldGenDataLoader.getLoaded();
+        if (loaded.size() != 47) bad.add(loaded.size() + " deposits, expected 47 - 1 + 1");
+        if (!loaded.containsKey(Platform.rl("example:frozen_sapphire"))) bad.add("new deposit missing");
+        if (loaded.containsKey(Platform.rl("geolosys:stone/diorite"))) bad.add("diorite not turned off");
+        if (loaded.containsKey(Platform.rl("example:create_zinc"))) bad.add("deposit for a missing mod loaded");
+        if (loaded.get(Platform.rl("geolosys:ore/titanium")).getGenerationWeight() != 4) bad.add("titanium not changed");
+        if (!log.contains("Loaded 47 deposits, 2 turned off, 0 skipped")) bad.add("summary missing in " + log);
+        if (log.contains("never generates") || log.contains("Skipped deposit")) bad.add("unexpected warning: " + log);
+        checkEmpty("T-DATA-1", "example pack: change, add, turn off, optional mod", bad);
+
+        double skip = CommonConfig.CHUNK_SKIP_CHANCE.get();
+        CommonConfig.CHUNK_SKIP_CHANCE.set(0.0);
+        Map<String, Integer> cold = count(server, "geolosys_verify:snowy_taiga", 6, 300);
+        CommonConfig.CHUNK_SKIP_CHANCE.set(skip);
+        check("T-DATA-2", cold.getOrDefault("geolosys:sapphire_ore", 0) + cold.getOrDefault("geolosys:deepslate_sapphire_ore", 0) > 0 && cold.containsKey("geolosys:sapphire_ore_sample"), "the example's new deposit generates with samples in snowy taiga");
+
+        bad.clear();
+        String ok = "{'type':'geolosys:deposit_dense','config':{'blocks':{'default':[{'block':'geolosys:ruby_ore','chance':1.0}]},'samples':[],'yMin':0,'yMax':20,'size':10,'generationWeight':1,'biomeTag':'#minecraft:is_overworld'}}";
+        // file name, content, what the log must say next to the file name
+        String[][] files = {
+                {"no_size", ok.replace("'size':10,", ""), "\"size\" is missing"},
+                {"word_size", ok.replace("'size':10", "'size':'big'"), "\"size\" must be a whole number, but is \"big\""},
+                {"chances", ok.replace("1.0", "0.7"), "must add up to 1, but add up to 0.7"},
+                {"height", ok.replace("'yMax':20", "'yMax':0"), "\"yMax\" (0) must be at least 1 above \"yMin\" (0)"},
+                {"weight", ok.replace("'generationWeight':1", "'generationWeight':-1"), "\"generationWeight\" must be 0 or more"},
+                {"type", ok.replace("deposit_dense", "deposit_big"), "unknown \"type\" geolosys:deposit_big"},
+                {"list", "[1]", "must be one {...} block"},
+                {"no_config", "{'type':'geolosys:deposit_dense'}", "\"config\" is missing"},
+                {"enabled", "{'enabled':'nope'}", "\"enabled\" must be true or false"},
+                {"unknown_block", ok.replace("ruby_ore", "rubby_ore"), "Ignoring unknown block geolosys:rubby_ore in deposit broken:unknown_block"},
+                {"biome", ok.replace("is_overworld", "is_overwold"), "never generates: no biome has the tag #minecraft:is_overwold"},
+                {"rounding", ok.replace("[{'block':'geolosys:ruby_ore','chance':1.0}]", "[{'block':'geolosys:ruby_ore','chance':0.1},{'block':'geolosys:topaz_x','chance':0.2},{'block':null,'chance':0.7}]").replace("geolosys:topaz_x", "geolosys:sapphire_ore"), null},
+                {"short_key", ok.replace("'default'", "'deepslate':[{'block':'geolosys:sapphire_ore','chance':1.0}],'default'"), null}};
+        Path broken = packs.resolve("broken");
+        Files.createDirectories(broken.resolve("data/broken/deposits"));
+        Files.writeString(broken.resolve("pack.mcmeta"), "{\"pack\":{\"description\":\"broken\",\"pack_format\":" + Platform.PACK_FORMAT + "}}");
+        for (String[] f : files) Files.writeString(broken.resolve("data/broken/deposits/" + f[0] + ".json"), f[1].replace('\'', '"'));
+        log = reload(server, "broken");
+        loaded = WorldGenDataLoader.getLoaded();
+        for (String[] f : files) {
+            if (f[2] == null ? log.contains("broken:" + f[0]) : log.lines().noneMatch(l -> l.contains("broken:" + f[0]) && l.contains(f[2]))) bad.add(f[0]);
+        }
+        if (loaded.size() != 47 + 4) bad.add(loaded.size() + " deposits, expected 47 + 4 usable ones");
+        AbstractDeposit key = loaded.get(Platform.rl("broken:short_key"));
+        if (key == null || !id(key.getOre(Blocks.DEEPSLATE.defaultBlockState(), net.minecraft.util.RandomSource.create(1)).getBlock()).endsWith("sapphire_ore")) bad.add("short rock name ignored");
+        checkEmpty("T-DATA-3", files.length - 2 + " mistakes are named with file and field, nothing else is affected", bad.isEmpty() ? bad : List.of(bad, log));
+
+        log = reload(server);
+        loaded = WorldGenDataLoader.getLoaded();
+        check("T-DATA-4", loaded.size() == 47 && loaded.get(Platform.rl("geolosys:ore/titanium")).getGenerationWeight() == 1 && log.contains("Loaded 47 deposits, 0 turned off, 0 skipped"), "removing the packs restores the defaults");
+    }
+
+    /** Does what /reload does with exactly these packs added, and returns this mod's log lines. */
+    private static String reload(MinecraftServer server, String... packs) {
+        List<String> lines = Collections.synchronizedList(new ArrayList<>());
+        var logger = (org.apache.logging.log4j.core.Logger) org.apache.logging.log4j.LogManager.getRootLogger();
+        var appender = new org.apache.logging.log4j.core.appender.AbstractAppender("verify", null, null, true, org.apache.logging.log4j.core.config.Property.EMPTY_ARRAY) {
+            @Override
+            public void append(org.apache.logging.log4j.core.LogEvent e) {
+                if (e.getLoggerName().contains("geolosys")) lines.add(e.getMessage().getFormattedMessage());
+            }
+        };
+        appender.start();
+        logger.addAppender(appender);
+        try {
+            var repository = server.getPackRepository();
+            repository.reload();
+            List<String> selected = new ArrayList<>(repository.getSelectedIds());
+            selected.removeIf(p -> p.startsWith("file/"));
+            for (String p : packs) selected.add("file/" + p);
+            var done = server.reloadResources(selected);
+            server.managedBlock(done::isDone);
+            done.join();
+        } finally {
+            logger.removeAppender(appender);
+        }
+        return String.join("\n", lines);
     }
 
     private static AbstractDeposit dense(String json) {

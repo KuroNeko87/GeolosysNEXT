@@ -58,6 +58,7 @@ import java.util.stream.Collectors;
 @Mod("geolosys_verify")
 public class Platform {
     static final String COMMON = "c", RECIPES = "recipe";
+    static final int PACK_FORMAT = 48;
     static final List<String> MESSAGES = new ArrayList<>();
 
     public Platform(IEventBus modBus) {

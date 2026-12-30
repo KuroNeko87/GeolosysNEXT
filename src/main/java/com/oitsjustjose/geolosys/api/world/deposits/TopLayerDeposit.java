@@ -12,8 +12,6 @@ import com.oitsjustjose.geolosys.common.data.serializer.SerializerUtils;
 import com.oitsjustjose.geolosys.common.utils.Utils;
 import com.oitsjustjose.geolosys.common.world.feature.FeatureUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.WorldGenLevel;
@@ -117,32 +115,38 @@ public class TopLayerDeposit extends AbstractDeposit {
         }
     }
 
+    /** @return the deposit, or null with an error in the log if something is wrong with it */
     public static TopLayerDeposit deserialize(JsonObject json) {
         if (json == null) {
             return null;
         }
 
         try {
-            // Plutons 101 -- basics and intro to getting one gen'd
-            HashMap<String, HashMap<BlockState, Float>> oreBlocks = SerializerUtils.buildMultiBlockMatcherMap(json.get("blocks").getAsJsonObject());
-            HashMap<BlockState, Float> sampleBlocks = SerializerUtils.buildMultiBlockMap(json, "samples");
-            int radius = json.get("radius").getAsInt();
-            int depth = json.get("depth").getAsInt();
-            float sampleChance = json.get("chanceForSample").getAsFloat();
-            int genWt = json.get("generationWeight").getAsInt();
-            TagKey<Biome> biomeTag = TagKey.create(Registries.BIOME, ResourceLocation.parse(json.get("biomeTag").getAsString().replace("#", "")));
-
-            // Block State Matchers
-            HashSet<BlockState> blockStateMatchers = DepositUtils.getDefaultMatchers();
-            if (json.has("blockStateMatchers")) {
-                blockStateMatchers = SerializerUtils.toBlockStateList(json.get("blockStateMatchers").getAsJsonArray());
-            }
-
-            return new TopLayerDeposit(oreBlocks, sampleBlocks, radius, depth, sampleChance, genWt, biomeTag, blockStateMatchers);
+            return parse(json);
         } catch (Exception e) {
             Geolosys.getInstance().LOGGER.error("Failed to parse: {}", e.getMessage());
             return null;
         }
+    }
+
+    /** @throws RuntimeException saying what is wrong with the deposit */
+    public static TopLayerDeposit parse(JsonObject json) {
+        // Plutons 101 -- basics and intro to getting one gen'd
+        HashMap<String, HashMap<BlockState, Float>> oreBlocks = SerializerUtils.buildMultiBlockMatcherMap(SerializerUtils.requireObject(json, "blocks"));
+        HashMap<BlockState, Float> sampleBlocks = SerializerUtils.buildMultiBlockMap(json, "samples");
+        int radius = SerializerUtils.requireInt(json, "radius");
+        int depth = SerializerUtils.requireInt(json, "depth");
+        float sampleChance = SerializerUtils.require(json, "chanceForSample", "a number", JsonElement::getAsFloat);
+        int genWt = SerializerUtils.requireWeight(json);
+        TagKey<Biome> biomeTag = SerializerUtils.requireBiomeTag(json);
+
+        // Block State Matchers
+        HashSet<BlockState> blockStateMatchers = DepositUtils.getDefaultMatchers();
+        if (json.has("blockStateMatchers")) {
+            blockStateMatchers = SerializerUtils.require(json, "blockStateMatchers", "a list of block ids", e -> SerializerUtils.toBlockStateList(e.getAsJsonArray()));
+        }
+
+        return new TopLayerDeposit(oreBlocks, sampleBlocks, radius, depth, sampleChance, genWt, biomeTag, blockStateMatchers);
     }
 
     public JsonElement serialize() {
