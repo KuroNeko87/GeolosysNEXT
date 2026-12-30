@@ -6,6 +6,8 @@ python scripts/verify.py server client packaged
 
 Needs Java 21. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
+**7.3.1:** build, docs and client checks pass, 7 of 7 (run `20261230T074344Z`, source `7a419d6f`). Apart from the version, the jar differs from 7.3.0 only in the removed vanilla textures, so the server checks below still apply.
+
 **7.3.0, 45 of 45 pass.** Tested source `4b74d4b542a3e153f34ed382a2b00ef9ca0aac82` from a clean checkout. Run `20261230T072011Z`, 45 of 45, server checks against the finished jar. Later commits change one line of test code and the records.
 
 | Test | What | Result |
