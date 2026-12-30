@@ -5,13 +5,13 @@
 - [ ] [N2](../milestones/N2.md) passed
 - [x] Vanilla texture overrides removed (D-R1-02)
 - [ ] Dedicated server started once with the finished jar
-- [ ] Final jar rebuilt from the tagged commit, checksum recorded
+- [x] Final jar rebuilt from the tagged commit, checksum in the [release notes](RELEASE_NOTES.md)
 - [x] A person installed the example datapack with only the guide (N2)
 - [x] Two builds give the same jar
 - [x] [Comparison with the original](../audits/PARITY_GATE.md) written
-- [ ] KuroNeko87 accepts the comparison
-- [ ] Wiki copy and example ZIP rebuilt with `scripts/package_docs.py`
-- [ ] KuroNeko87 approves tagging and publication
+- [x] KuroNeko87 accepts the comparison
+- [x] Wiki copy and example ZIP rebuilt with `scripts/package_docs.py`
+- [x] KuroNeko87 approves tagging and publication (2026-12-30)
 
 ## Known limitations for the release page
 

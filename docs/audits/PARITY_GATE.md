@@ -2,7 +2,7 @@
 
 2026-12-30 UTC · original `b701f0e4` · candidate 7.3.2 `477fb170` · jar SHA-256 `5987270775aa5f903731930a4e8a8d2cc7c22b58f8e4ead0cf8531fee180849b`
 
-**Recommendation: accept.** Not accepted by KuroNeko87 yet.
+**Recommendation: accept.** Accepted by KuroNeko87 on 2026-12-30 as the baseline for later versions.
 
 ## Result
 

@@ -33,3 +33,4 @@
 | D-M4-05 | The home of the fork is `KuroNeko87/GeolosysNEXT`. The mod is still called Geolosys Unofficial | Rename the mod | Repository chosen by KuroNeko87 | Links in the mod and the guide point there |
 | D-R1-02 | The restyled vanilla textures are removed | Keep them | KuroNeko87: they changed vanilla's look for everyone with the mod | Differs from the original Geolosys |
 | D-R1-03 | No sponsor button | Keep the original author's | KuroNeko87: it could look like an endorsement of the fork. The README still credits him | |
+| D-R1-04 | 7.3.2 is the accepted baseline and is released on GitHub as `1.21.1-7.3.2` | Wait for the untested items | KuroNeko87: they are listed in the release notes | Later changes are compared with it |
