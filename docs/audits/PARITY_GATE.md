@@ -22,7 +22,7 @@
 | At least 3 samples per deposit, more for big ones | BUG-M2-06 |
 | 20 more deposits share the same chunks, so each original deposit is less common than before | D-M1-03 |
 | Autunite places no air pockets; no experience with Silk Touch; faulty deposits are skipped with a clear message | Faults of the original |
-| `raw_materials/yellorium` tag removed | It was empty of anything usable and broke the whole raw materials tag |
+| `raw_materials/yellorium` tag removed | Its entry stopped the whole raw materials tag from loading (BUG-M1-01) |
 | Options without effect removed | D-M4-03 |
 | Vanilla textures no longer restyled | D-R1-02 |
 
