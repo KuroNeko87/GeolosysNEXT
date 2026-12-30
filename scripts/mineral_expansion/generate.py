@@ -232,6 +232,18 @@ def textures():
     out.save(tex / "item/sulfur.png")
 
 
+def picks():
+    """The iron pick's art with another metal. Its head is pure grey, the handle isn't."""
+    tex = ASSETS / "textures/item"
+    for name, col in (("copper", "d8714a"), ("golden", "f2c53d")):
+        im = Image.open(tex / "prospectors_pick.png").convert("RGBA")
+        px = {(x, y): im.getpixel((x, y)) for x in range(16) for y in range(16)}
+        px = {k: v for k, v in px.items() if v[3] and max(v[:3]) == min(v[:3])}
+        for xy, v in recolour(px, col).items():
+            im.putpixel(xy, v)
+        im.save(tex / f"{name}_prospectors_pick.png")
+
+
 # ---------------------------------------------------------------- models, language
 def models():
     cube = lambda t: {"from": [0, 0, 0], "to": [16, 16, 16], "faces": {f: {"texture": t, "cullface": f} for f in ("down", "up", "north", "south", "west", "east")}}
@@ -342,5 +354,5 @@ def deposits():
 
 if __name__ == "__main__":
     assert len(ORES) == 30 and {o for d in DEPOSITS.values() for o in d[6]} == set(ORES)
-    textures(), models(), drops(), recipes(), tags(), deposits()
+    textures(), picks(), models(), drops(), recipes(), tags(), deposits()
     print(f"{len(ORES)} ores, {len(DEPOSITS)} deposits, {len(METALS)} metals")

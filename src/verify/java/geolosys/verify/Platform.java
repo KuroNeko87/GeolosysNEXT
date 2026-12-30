@@ -17,6 +17,7 @@ import net.minecraft.nbt.NbtAccounter;
 import net.minecraft.nbt.NbtIo;
 import net.minecraft.network.Connection;
 import net.minecraft.network.PacketSendListener;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.PacketFlow;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
@@ -88,6 +89,10 @@ public class Platform {
         return EnchantmentHelper.processBlockExperience(level, tool, b.defaultBlockState().getExpDrop(level, BlockPos.ZERO, null, null, tool));
     }
 
+    static boolean canEnchant(ServerLevel level, ItemStack s, String ench) {
+        return s.supportsEnchantment(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(ResourceKey.create(Registries.ENCHANTMENT, rl(ench))));
+    }
+
     static Set<String> recipeIds(MinecraftServer s) {
         return s.getRecipeManager().getRecipeIds().map(Object::toString).collect(Collectors.toSet());
     }
@@ -102,6 +107,10 @@ public class Platform {
     static ServerPlayer player(ServerLevel level) {
         GameProfile profile = new GameProfile(UUID.nameUUIDFromBytes("verify".getBytes()), "verify");
         ServerPlayer p = new FakePlayer(level, profile) {
+            @Override
+            public void displayClientMessage(Component message, boolean actionBar) {
+                MESSAGES.add(Verify.keys(message));
+            }
         };
         p.connection = new ServerGamePacketListenerImpl(level.getServer(), new Connection(PacketFlow.SERVERBOUND), p, CommonListenerCookie.createInitial(profile, false)) {
             @Override
@@ -142,8 +151,9 @@ public class Platform {
         ServerLevel level = server.getLevel(Level.NETHER);
         BlockPos far = new BlockPos(100000, 40, 100000);
         Attachments.deposits(level).putPendingBlock(far, Blocks.STONE.defaultBlockState());
-        server.saveEverything(true, true, true);
         var file = server.getWorldPath(LevelResource.ROOT).resolve("DIM-1/data/neoforge_data_attachments.dat");
+        Files.deleteIfExists(file); // a world kept from an earlier run must not count
+        server.saveEverything(true, true, true);
         // written by a background thread
         for (int i = 0; i < 100 && !Files.exists(file); i++) Thread.sleep(100);
         level.getDataStorage().save();

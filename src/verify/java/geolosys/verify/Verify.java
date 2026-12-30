@@ -50,6 +50,7 @@ public final class Verify {
             deposits();
             malformed();
             interactions(server.overworld());
+            picks(server.overworld());
             Platform.extraChecks(server);
             generation(server);
             Platform.persistence(server);
@@ -257,6 +258,14 @@ public final class Verify {
         checkEmpty("T-DEP-2", "no deposit places air", bad);
         Set<String> unused = new TreeSet<>(blocks(p -> p.endsWith("_sample")).stream().map(Verify::id).toList());
         all.forEach(d -> unused.removeAll(samples(d)));
+        List<String> count = new ArrayList<>();
+        for (AbstractDeposit d : all) {
+            int n = d instanceof DenseDeposit x ? x.getSampleCount() : d instanceof SparseDeposit x ? x.getSampleCount() : d instanceof DikeDeposit x ? x.getSampleCount() : d instanceof LayerDeposit x ? x.getSampleCount() : 3;
+            if (n < 3 || n > 30) count.add(d + " leaves " + n);
+            if (samples(d).contains("geolosys:nickel_ore_sample") && n != 8) count.add("nickel leaves " + n);
+            if (samples(d).contains("geolosys:sheldonite_ore_sample") && n != 4) count.add("sheldonite leaves " + n);
+        }
+        checkEmpty("T-DEP-4", "sample counts follow deposit size", count);
         checkEmpty("T-DEP-3", "every sample block belongs to a deposit", unused);
     }
 
@@ -317,6 +326,116 @@ public final class Verify {
         level.setBlock(s.below(), Blocks.WATER.defaultBlockState(), 3);
         level.setBlock(base, Blocks.AIR.defaultBlockState(), 3);
         level.setBlock(base.below(3), Blocks.AIR.defaultBlockState(), 3);
+    }
+
+    // T-PICK: the three picks: uses, reach, chunk signal, repair and enchantments
+    private static void picks(ServerLevel level) {
+        ItemStack copper = stack("geolosys:copper_prospectors_pick"), iron = stack("geolosys:prospectors_pick"), gold = stack("geolosys:golden_prospectors_pick");
+        check("T-PICK-1", copper.getMaxDamage() == 190 && iron.getMaxDamage() == 250 && gold.getMaxDamage() == 32, "uses " + copper.getMaxDamage() + ", " + iron.getMaxDamage() + ", " + gold.getMaxDamage());
+
+        ServerPlayer player = Platform.player(level);
+        // far from other checks, in the middle of a chunk
+        BlockPos rock = new BlockPos(1000 * 16 + 8, 60, 1000 * 16 + 8);
+        for (int x = -2; x <= 2; x++) for (int z = -2; z <= 2; z++) level.getChunk(1000 + x, 1000 + z);
+        // no natural ore may disturb the measurements
+        for (int x = -2; x <= 2; x++)
+            for (int z = -2; z <= 2; z++)
+                for (var section : level.getChunk(1000 + x, 1000 + z).getSections())
+                    if (section.maybeHas(b -> id(b.getBlock()).startsWith("geolosys:")))
+                        for (int i = 0; i < 4096; i++)
+                            if (id(section.getBlockState(i & 15, i >> 8, i >> 4 & 15).getBlock()).startsWith("geolosys:")) section.setBlockState(i & 15, i >> 8, i >> 4 & 15, Blocks.STONE.defaultBlockState());
+        level.setBlock(rock, Blocks.STONE.defaultBlockState(), 2);
+        List<String> bad = new ArrayList<>();
+        // straight down: copper reaches 8, iron and gold 12
+        near(bad, player, level, rock, copper, rock.below(8), true);
+        near(bad, player, level, rock, copper, rock.below(9), false);
+        near(bad, player, level, rock, iron, rock.below(12), true);
+        near(bad, player, level, rock, iron, rock.below(13), false);
+        near(bad, player, level, rock, gold, rock.below(12), true);
+        // to the side: 5 wide is 2 each way, 9 wide is 4 each way
+        near(bad, player, level, rock, iron, rock.offset(2, -3, 0), true);
+        near(bad, player, level, rock, iron, rock.offset(3, -3, 0), false);
+        near(bad, player, level, rock, gold, rock.offset(-4, -3, 4), true);
+        near(bad, player, level, rock, gold, rock.offset(5, -3, 0), false);
+        near(bad, player, level, rock, iron, rock.above(1), false);
+        checkEmpty("T-PICK-2", "close scan reach", bad);
+
+        bad.clear();
+        expect(bad, use(player, level, rock, gold), "nonefound_surface");
+        ore(level, rock.offset(4, -40, 4), 10, true);
+        expect(bad, use(player, level, rock, iron), "signal.here", "strength.faint", "depth.below");
+        ore(level, rock.offset(4, -40, 4), 10, false);
+        ore(level, rock.offset(4, -110, 4), 40, true);
+        expect(bad, use(player, level, rock, copper), "signal.here", "strength.moderate", "depth.deep");
+        // more ore one chunk to the north-east: only gold notices
+        ore(level, rock.offset(16, -40, -16), 100, true);
+        expect(bad, use(player, level, rock, iron), "signal.here", "strength.moderate");
+        expect(bad, use(player, level, rock, gold), "signal.away", "strength.strong", "direction.northeast", "depth.below");
+        ore(level, rock.offset(16, -40, -16), 100, false);
+        // two chunks away is out of reach
+        ore(level, rock.offset(4, -110, 4), 40, false);
+        ore(level, rock.offset(32, -40, 0), 100, true);
+        expect(bad, use(player, level, rock, gold), "nonefound_surface");
+        ore(level, rock.offset(32, -40, 0), 100, false);
+        ore(level, rock.offset(4, -40, 4), 10, true);
+        CommonConfig.CHUNK_SCAN_NAMES_ORES.set(true);
+        String named = use(player, level, rock, iron);
+        CommonConfig.CHUNK_SCAN_NAMES_ORES.set(false);
+        if (named.contains("signal")) bad.add("chunkScanNamesOres ignored: " + named);
+        ore(level, rock.offset(4, -40, 4), 10, false);
+        checkEmpty("T-PICK-3", "chunk signal: strength, depth, direction, reach, never the name", bad);
+
+        gold = stack("geolosys:golden_prospectors_pick");
+        for (int i = 0; i < 31; i++) use(player, level, rock, gold);
+        boolean lasted = !gold.isEmpty() && gold.getDamageValue() == 31;
+        use(player, level, rock, gold);
+        check("T-PICK-4", lasted && gold.isEmpty(), "a gold pick breaks on use 32");
+
+        bad.clear();
+        for (String[] r : new String[][]{{"copper_prospectors_pick", "minecraft:copper_ingot"}, {"prospectors_pick", "minecraft:iron_ingot"}, {"golden_prospectors_pick", "minecraft:gold_ingot"}}) {
+            ItemStack p = stack("geolosys:" + r[0]);
+            if (!p.getItem().isValidRepairItem(p, stack(r[1]))) bad.add(r[0] + " not repaired by " + r[1]);
+            if (p.getItem().isValidRepairItem(p, new ItemStack(Items.DIAMOND))) bad.add(r[0] + " repaired by diamond");
+            if (!Platform.canEnchant(level, p, "unbreaking")) bad.add(r[0] + " refuses Unbreaking");
+            if (Platform.canEnchant(level, p, "mending") == r[0].startsWith("golden")) bad.add(r[0] + " Mending is wrong");
+        }
+        checkEmpty("T-PICK-5", "repair, Unbreaking and Mending", bad);
+    }
+
+    private static void near(List<String> bad, ServerPlayer player, ServerLevel level, BlockPos rock, ItemStack pick, BlockPos ore, boolean found) {
+        level.setBlock(ore, BuiltInRegistries.BLOCK.get(Platform.rl("geolosys:ruby_ore")).defaultBlockState(), 2);
+        String m = use(player, level, rock, pick);
+        // a hit in the close scan is a named report, a miss falls back to the chunk signal
+        if (m.contains("signal") == found) bad.add(pick.getItem() + " ore at " + ore.subtract(rock) + ": " + m);
+        level.setBlock(ore, Blocks.AIR.defaultBlockState(), 2);
+    }
+
+    /** Fills or clears a block of ore, 4 wide and long. */
+    private static void ore(ServerLevel level, BlockPos from, int count, boolean place) {
+        BlockState s = place ? BuiltInRegistries.BLOCK.get(Platform.rl("geolosys:ruby_ore")).defaultBlockState() : Blocks.AIR.defaultBlockState();
+        for (int i = 0; i < count; i++) level.setBlock(from.offset(i % 2, i / 4, i / 2 % 2), s, 2);
+    }
+
+    private static void expect(List<String> bad, String message, String... parts) {
+        for (String p : parts) if (!message.contains(p)) bad.add("expected " + p + " in " + message);
+        if (message.contains("ruby")) bad.add("names the ore: " + message);
+    }
+
+    private static String use(ServerPlayer player, ServerLevel level, BlockPos rock, ItemStack pick) {
+        Platform.MESSAGES.clear();
+        player.setItemInHand(InteractionHand.MAIN_HAND, pick);
+        pick.useOn(new UseOnContext(player, InteractionHand.MAIN_HAND, new BlockHitResult(Vec3.atCenterOf(rock), Direction.UP, rock, false)));
+        return Platform.MESSAGES.toString();
+    }
+
+    /** A message the player saw, written as translation keys. */
+    static String keys(net.minecraft.network.chat.Component c) {
+        if (c.getContents() instanceof net.minecraft.network.chat.contents.TranslatableContents t) {
+            StringBuilder b = new StringBuilder(t.getKey());
+            for (Object o : t.getArgs()) b.append(' ').append(o instanceof net.minecraft.network.chat.Component x ? keys(x) : o);
+            return b.toString();
+        }
+        return c.getString();
     }
 
     // T-GEN: real chunks. Coverage forces a deposit in every chunk; density uses the shipped defaults

@@ -96,7 +96,24 @@ public class ClientVerify {
             Verify.check("T-CLIENT-4", mc.player.getMainHandItem().getItem() instanceof ProPickItem, "pick in hand for the depth display picture");
             shot(mc, "pick");
         }
-        if (ticks == 235) finish();
+        if (ticks == 230) mc.getSingleplayerServer().execute(() -> {
+            // the signal is sent as a translatable message, so this checks what a player really reads
+            ServerPlayer p = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
+            BlockPos rock = new BlockPos(8, -40, 72);
+            p.serverLevel().setBlock(rock, Blocks.STONE.defaultBlockState(), 3);
+            for (int i = 0; i < 100; i++) p.serverLevel().setBlock(rock.offset(16 + i % 5, 40 + i / 25, i / 5 % 5), BuiltInRegistries.BLOCK.get(Platform.rl("geolosys:ruby_ore")).defaultBlockState(), 3);
+            ItemStack pick = Verify.stack("geolosys:golden_prospectors_pick");
+            p.setItemInHand(InteractionHand.MAIN_HAND, pick);
+            pick.useOn(new net.minecraft.world.item.context.UseOnContext(p, InteractionHand.MAIN_HAND, new net.minecraft.world.phys.BlockHitResult(rock.getCenter(), Direction.UP, rock, false)));
+        });
+        if (ticks == 245) {
+            var f = net.minecraft.client.gui.Gui.class.getDeclaredField("overlayMessageString");
+            f.setAccessible(true);
+            String text = ((Component) f.get(mc.gui)).getString();
+            Verify.check("T-CLIENT-5", text.equals("Strong signal to the east, above you"), "client shows: " + text);
+            shot(mc, "signal");
+        }
+        if (ticks == 255) finish();
     }
 
     private static void finish() {

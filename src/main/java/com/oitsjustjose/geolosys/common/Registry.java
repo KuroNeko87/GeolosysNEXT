@@ -7,6 +7,7 @@ import com.oitsjustjose.geolosys.common.blocks.PlantBlock;
 import com.oitsjustjose.geolosys.common.blocks.SampleBlock;
 import com.oitsjustjose.geolosys.common.items.FuelItem;
 import com.oitsjustjose.geolosys.common.items.ProPickItem;
+import com.oitsjustjose.geolosys.common.items.ProPickTier;
 import com.oitsjustjose.geolosys.common.utils.Constants;
 import com.oitsjustjose.geolosys.common.world.feature.DepositFeature;
 import com.oitsjustjose.geolosys.common.world.feature.RemoveVeinsFeature;
@@ -42,7 +43,7 @@ public class Registry {
 
     // Creative tab registry things
     public DeferredHolder<CreativeModeTab, CreativeModeTab> CreativeTab;
-    public final DeferredHolder<Item, Item> proPick = ItemRegistry.register("prospectors_pick", ProPickItem::new);
+    public final DeferredHolder<Item, Item> proPick = ItemRegistry.register("prospectors_pick", () -> new ProPickItem(ProPickTier.IRON));
 
     private final List<DeferredHolder<Block, Block>> NeedItemBlocks = Lists.newArrayList();
     private final HashMap<String, Integer> UniversalMaterials = new HashMap<>() {{
@@ -135,6 +136,9 @@ public class Registry {
     }
 
     private void RegisterItems() {
+        ItemRegistry.register("copper_prospectors_pick", () -> new ProPickItem(ProPickTier.COPPER));
+        ItemRegistry.register("golden_prospectors_pick", () -> new ProPickItem(ProPickTier.GOLD));
+
         Item.Properties baseProps = new Item.Properties();
 
         // Register Block Items

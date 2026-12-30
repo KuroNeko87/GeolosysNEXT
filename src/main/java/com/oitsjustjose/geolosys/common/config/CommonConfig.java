@@ -1,8 +1,11 @@
 package com.oitsjustjose.geolosys.common.config;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 import com.google.common.collect.Lists;
+import com.oitsjustjose.geolosys.common.items.ProPickTier;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 import net.neoforged.neoforge.common.ModConfigSpec.Builder;
@@ -16,10 +19,9 @@ public class CommonConfig {
     public static ModConfigSpec.DoubleValue CHUNK_SKIP_CHANCE;
     public static ModConfigSpec.IntValue MAX_SAMPLES_PER_CHUNK;
     public static ModConfigSpec.IntValue NUMBER_PLUTONS_PER_CHUNK;
-    public static ModConfigSpec.BooleanValue ENABLE_PRO_PICK_DMG;
-    public static ModConfigSpec.IntValue PRO_PICK_DURABILITY;
-    public static ModConfigSpec.IntValue PRO_PICK_RANGE;
-    public static ModConfigSpec.IntValue PRO_PICK_DIAMETER;
+    public static ModConfigSpec.BooleanValue PICKS_WEAR_OUT;
+    public static ModConfigSpec.BooleanValue CHUNK_SCAN_NAMES_ORES;
+    public static final Map<ProPickTier, PickSettings> PICKS = new EnumMap<>(ProPickTier.class);
     public static ModConfigSpec.ConfigValue<List<? extends String>> PRO_PICK_DETECTION_BLACKLIST;
     public static ModConfigSpec.ConfigValue<List<? extends String>> DEFAULT_REPLACEMENT_MATS;
     private static final String CATEGORY_FEATURE_CONTROL = "feature control";
@@ -44,11 +46,25 @@ public class CommonConfig {
         MAX_SAMPLES_PER_CHUNK = COMMON_BUILDER.comment("Maximum samples that can generate with each pluton within a chunk").defineInRange("maxSamplesPerChunk", 10, 1, 256);
         NUMBER_PLUTONS_PER_CHUNK = COMMON_BUILDER.comment("The number of times Geolosys will attempt to place plutons in a given chunk").defineInRange("numPlutonsPerChunk", 2, 1, Integer.MAX_VALUE);
         CHUNK_SKIP_CHANCE = COMMON_BUILDER.comment("The upper limit of RNG for generating any pluton in a given chunk.\nLarger values indicate further distance between plutons.").defineInRange("chunkSkipChance", 0.84, 0.0, 1.0);
-        ENABLE_PRO_PICK_DMG = COMMON_BUILDER.comment("Allow the prospector's pick to get damaged").define("enableProPickDmg", false);
-        PRO_PICK_DURABILITY = COMMON_BUILDER.comment("Max durability of a prospector's pick if damage is enabled").defineInRange("proPickDurability", 1024, 1, Integer.MAX_VALUE);
-        PRO_PICK_RANGE = COMMON_BUILDER.comment("The range (depth) of the prospector's pick prospecting cycle").defineInRange("proPickRange", 5, 1, Integer.MAX_VALUE);
-        PRO_PICK_DIAMETER = COMMON_BUILDER.comment("The diameter of the prospector's pick prospecting cycle").defineInRange("proPickDiameter", 5, 1, Integer.MAX_VALUE);
+        PICKS_WEAR_OUT = COMMON_BUILDER.comment("Prospector's picks wear out. Needs a restart").define("picksWearOut", true);
+        CHUNK_SCAN_NAMES_ORES = COMMON_BUILDER.comment("When a pick finds nothing nearby, name every ore in the chunk instead of only telling how strong and deep the signal is").define("chunkScanNamesOres", false);
         PRO_PICK_DETECTION_BLACKLIST = COMMON_BUILDER.comment("A list of blocks to always ignore when prospecting, even if they're in a deposit.").defineList("proPickDetectionBlacklist", stoneIshMaterials, rawName -> rawName instanceof String);
+        definePick(ProPickTier.COPPER, 190, 8, 5, 0);
+        definePick(ProPickTier.IRON, 250, 12, 5, 0);
+        definePick(ProPickTier.GOLD, 32, 12, 9, 1);
         COMMON_BUILDER.pop();
+    }
+
+    private static void definePick(ProPickTier tier, int durability, int range, int width, int chunkRadius) {
+        COMMON_BUILDER.push(tier.metal + " pick");
+        PICKS.put(tier, new PickSettings(
+                COMMON_BUILDER.comment("Uses, if picks wear out. Needs a restart").defineInRange("durability", durability, 1, 100000),
+                COMMON_BUILDER.comment("How many blocks deep the close scan reaches").defineInRange("range", range, 1, 64),
+                COMMON_BUILDER.comment("How many blocks wide the close scan is").defineInRange("width", width, 1, 33),
+                COMMON_BUILDER.comment("How many chunks in each direction the chunk scan looks at besides the current one").defineInRange("chunkRadius", chunkRadius, 0, 4)));
+        COMMON_BUILDER.pop();
+    }
+
+    public record PickSettings(ModConfigSpec.IntValue durability, ModConfigSpec.IntValue range, ModConfigSpec.IntValue width, ModConfigSpec.IntValue chunkRadius) {
     }
 }

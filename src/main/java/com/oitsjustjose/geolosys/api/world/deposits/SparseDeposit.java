@@ -137,6 +137,11 @@ public class SparseDeposit extends AbstractDeposit {
         return totlPlaced + totlPnding;
     }
 
+    /** How many samples to place. Widely scattered deposits leave more. */
+    public int getSampleCount() {
+        return (int) (DepositUtils.sampleCount(this.size / 5F) * Math.max(1F, this.spread / 16F));
+    }
+
     @Override
     public void afterGen(WorldGenLevel level, BlockPos pos, IDepositCapability deposits, IChunkGennedCapability chunksGenerated) {
         // Debug the pluton
@@ -145,9 +150,7 @@ public class SparseDeposit extends AbstractDeposit {
         }
 
         ChunkPos thisChunk = new ChunkPos(pos);
-        int maxSampleCnt = (int) ((float) Math.min(CommonConfig.MAX_SAMPLES_PER_CHUNK.get(), (this.size / CommonConfig.MAX_SAMPLES_PER_CHUNK.get()) + (this.size % CommonConfig.MAX_SAMPLES_PER_CHUNK.get())) * ((float) spread / 16.0F));
-
-        for (int i = 0; i < maxSampleCnt; i++) {
+        for (int i = 0; i < this.getSampleCount(); i++) {
             BlockState tmp = this.getSample(level.getRandom());
             if (tmp == null) {
                 continue;
