@@ -24,3 +24,5 @@
 | D-M4-03 | Options that nothing reads are removed | Keep them, or make them work | A setting without effect misleads. Making them work would change the game | Old lines disappear from the config file |
 | D-M4-04 | The guide lives in `docs/wiki`, the same text on both branches, and is exported to the GitHub wiki | Write in the GitHub wiki | Readable without the wiki and checked by T-DOC-1 | Change it on both branches |
 | D-M4-05 | The home of the fork is `KuroNeko87/GeolosysNEXT`. The mod is still called Geolosys Unofficial | Rename the mod | Repository chosen by KuroNeko87 | Links in the mod and the guide point there |
+| D-R1-02 | The restyled vanilla textures are removed | Keep them | KuroNeko87: they changed vanilla's look for everyone with the mod | Differs from the original Geolosys |
+| D-R1-03 | No sponsor button | Keep the original author's | KuroNeko87: it could look like an endorsement of the fork. The README still credits him | |

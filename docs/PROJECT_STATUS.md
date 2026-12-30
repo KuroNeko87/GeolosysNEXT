@@ -1,6 +1,6 @@
 # Project status: 1.20.1
 
-Updated 2026-12-30 UTC. This branch: `fork/1.20.1`. Version 7.3.0, Forge 47.1.106.
+Updated 2026-12-30 UTC. This branch: `fork/1.20.1`. Version 7.3.1, Forge 47.1.106.
 
 | | |
 |---|---|

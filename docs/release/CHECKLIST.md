@@ -1,9 +1,9 @@
-# Release checklist: 1.20.1 7.3.0
+# Release checklist: 1.20.1 7.3.1
 
 - [x] Clean checkout builds and passes the automated checks
 - [x] Licence, credits and changelog are current
 - [ ] [R1](../milestones/R1.md) passed
-- [ ] Decide on the vanilla texture overrides, see LICENSE_AUDIT.md
+- [x] Vanilla texture overrides removed (D-R1-02)
 - [ ] Dedicated server started once with the finished jar
 - [ ] Final jar rebuilt from the tagged commit, checksum recorded
 - [ ] A person followed the guide unaided (T-AUTHOR)
