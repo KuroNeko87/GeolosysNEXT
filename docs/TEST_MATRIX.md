@@ -6,7 +6,7 @@ python scripts/verify.py server client
 
 Needs Java 17. `client` opens the game window for about a minute and closes it again. Each run writes `verification/<UTC time>/summary.md`, logs and pictures (not tracked by Git).
 
-Recorded run: `20261230T062830Z`, source `fa87d62cc14391ef1711d9c752730764fa0da008` from a clean checkout, Linux x86_64, Forge 47.1.106, 3.5 GB heap, software rendering. Result: **40 of 40 pass** (server checks ran against compiled classes, not the finished jar).
+Recorded run: `20261230T062830Z`, source `99705266c7897e73cccbe921171f92daab7d3c66` from a clean checkout, Linux x86_64, Forge 47.1.106, 3.5 GB heap, software rendering. Result: **40 of 40 pass** (server checks ran against compiled classes, not the finished jar).
 
 | Test | What | Result |
 |---|---|---|

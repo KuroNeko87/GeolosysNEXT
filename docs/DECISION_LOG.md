@@ -18,3 +18,4 @@
 | D-M3-03 | The chunk scan tells strength and depth, not the ore; gold also the direction within 3x3 chunks | Name every ore, as upstream | Samples stay worth looking for | `chunkScanNamesOres` restores the names |
 | D-M3-04 | No cooldown; no Mending on gold | Cooldown | Wear is cost enough. Mending would remove gold's only drawback | |
 | D-M3-05 | New names for the pick options | Keep the names | Old config files would keep the old values, such as picks that never wear out | Old pick options are dropped from the file |
+| D-R1-01 | All commits of this fork carry the owner's GitHub no-reply address with its number | Correct only new commits | Nothing had been pushed yet, so history could be corrected safely | Commit ids changed, contents didn't. Test logs name the old ids: d94f3d51 is now 11758786; fa87d62c is now 99705266 |
